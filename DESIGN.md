@@ -26,3 +26,5 @@ Content is constrained to 1240 CSS pixels. Work covers are paired at 3:2 on desk
 Use plain hyphens in titles and copy. Try demo opens a separate tab with an accessible label. OpenWebX previews and prompt text are served by the separate project site. Project pages prioritize the demo and use a native prompt disclosure with a direct text-file link. Type and industry filters are independent. Project links remain in the HTML so the gallery is browsable without scripting.
 
 The EN / ไทย switch sits beside navigation, above the links on smaller screens. Thai labels use normal tracking and generous line height. Navigation arrows point horizontally. The Vortex symbol uses concentric mint outlines and respects motion preferences.
+
+The public landing page keeps the original canvas. To compare animated variations use `/?wave=a`. The optional preview controls switch between Original, Silk, Orbit, Tide and Veil. The URL preserves the selection. All use the same pause and reduced motion controls. Preview queries canonicalize to the home page.

@@ -186,3 +186,9 @@ svg { flex: none; }
   .hero-simple { padding-right:0; }
   .hero::after { background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(3,4,3,.91),transparent); }
 }
+.wave-picker {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 4px 18px}
+.wave-picker button {font:500 13px system-ui;color:#cbd9d1;background:#0b1410;border:1px solid #304037;border-radius:24px;padding:8px 14px;cursor:pointer}
+.wave-picker button:hover {color:#82ffc5;border-color:#82ffc5}
+.wave-picker button[aria-pressed="true"] {background:#88fbc2;color:#06120c}
+.wave-picker button:focus-visible {outline:2px solid white;outline-offset:3px}
+@media(max-width:580px){.wave-picker button{font-size:11px;padding:8px 7px}}

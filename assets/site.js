@@ -37,6 +37,93 @@ function drawHero(canvas) {
   grainContext.putImageData(pixels, 0, 0);
   const texture = context.createPattern(grain, "repeat");
 
+  const options = ["Original", "Silk", "Orbit", "Tide", "Veil"];
+  const requested = new URLSearchParams(location.search).get("wave")?.toUpperCase();
+  let style = "ABCDE".indexOf(requested || "-");
+  if (style >= 0 && requested.length === 1) {
+    const bar = document.createElement("div");
+    bar.className = "wave-picker";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Preview wave");
+    const refresh = () => Array.from(bar.children).forEach((btn, i) => {
+      btn.setAttribute("aria-pressed", String(i === style));
+    });
+    options.forEach((name, i) => {
+      const button = document.createElement("button");
+      button.textContent = "ABCDE"[i] + " " + name;
+      button.onclick = () => {
+        style = i;
+        const url = new URL(location.href);
+        url.searchParams.set("wave", "ABCDE"[i].toLowerCase());
+        history.replaceState(null, "", url);
+        refresh();
+        render();
+      };
+      bar.append(button);
+    });
+    refresh();
+    document.querySelector(".hero").after(bar);
+  } else style = 0;
+
+  function rounded(compact) {
+    const ink = context.createLinearGradient(0, 0, 1440, 0);
+    for (const [x, alpha] of [[0,0],[.07,.09],[.17,.78],[.24,.99],[.4,.23],[.5,.055],
+                                [.61,.2],[.77,.95],[.85,.76],[.93,.1],[1,0]]) {
+      ink.addColorStop(x, "rgba(101,249,180," + alpha + ")");
+    }
+    context.strokeStyle = ink;
+    const count = compact ? 26 : 46;
+    const breeze = Math.sin(time) * 14;
+    for (let i = 0; i < count; i++) {
+      const u = i / (count - 1);
+      const v = 2 * u - 1;
+      const arc = Math.sin(Math.PI * u);
+      const sway = 17 * Math.sin(time + 3 * u);
+      context.globalAlpha = .58 + arc * .32;
+      context.beginPath();
+      if (style === 1) {
+        const y = 195 + 131 * v + sway;
+        const z = 360 + 127 * v - sway;
+        const x = 325 - 64 * arc + 52 * v + breeze;
+        const r = 1115 + 78 * arc + 45 * v + breeze;
+        context.moveTo(0, 302 + 105 * v);
+        context.bezierCurveTo(140, 311 + 116 * v, x - 152, y, x, y);
+        context.bezierCurveTo(x + 179, y, 490, 337 + 105 * v, 720, 280 + 48 * v);
+        context.bezierCurveTo(950, 223 - 9 * v, r - 176, z, r, z);
+        context.bezierCurveTo(r + 144, z, 1300, 249 + 113 * v, 1440, 252 + 100 * v);
+      } else if (style === 2) {
+        for (const side of [-1, 1]) {
+          context.save();
+          context.translate(720 + side * (352 + sway * .75), 280 + side * (35 + 54 * v));
+          context.rotate(-.36 + .37 * v + .06 * Math.cos(time));
+          context.moveTo(283 + 58 * v, 0);
+          context.ellipse(0, 0, 283 + 58 * v, 139 + 19 * v, 0, 0, Math.PI * 2);
+          context.restore();
+        }
+      } else if (style === 3) {
+        const a = 340 + 104 * v + sway;
+        const h = 150 + 80 * v + breeze;
+        context.moveTo(0, 181 + 165 * v);
+        context.bezierCurveTo(129, 165 + 145 * v, a - 210, 494 - 71 * u, a, 449 - 120 * u);
+        context.bezierCurveTo(a + 170, 416 - 140 * u, 519, h, 720, 235 + 72 * v);
+        context.bezierCurveTo(926, 324 + 60 * v, 967 + sway, 77 + 132 * u, 1170 - 65 * v, 93 + 160 * u);
+        context.bezierCurveTo(1290, 104 + 163 * u, 1330, 370 + 72 * v, 1440, 345 + 142 * v);
+      } else {
+        for (const layer of [-1, 1]) {
+          const phase = u * 2.35 + .32 * Math.sin(time + layer);
+          for (let x = 0; x <= 1440; x += 6) {
+            const y = 274 + 78 * v + 46 * layer + 86 * Math.sin(x / 153 + phase + 1.72 * layer)
+              + 26 * Math.sin(x / 79 - phase + layer);
+            if (x) context.lineTo(x, y);
+            else context.moveTo(x, y);
+          }
+        }
+        context.globalAlpha *= .66;
+      }
+      context.stroke();
+    }
+  }
+
   function ribbon(compact) {
     const lines = compact ? 32 : 56;
     const ink = context.createLinearGradient(0, 0, 1440, 0);
@@ -91,7 +178,8 @@ function drawHero(canvas) {
     context.lineWidth = (compact ? .58 : .81) / Math.sqrt(scale * verticalScale);
     context.lineCap = "round";
     context.lineJoin = "round";
-    ribbon(compact);
+    if (style === 0) ribbon(compact);
+    else rounded(compact);
     context.restore();
 
     context.fillStyle = texture;
