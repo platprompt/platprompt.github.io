@@ -265,7 +265,50 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
   const content = details.querySelector(".prompt-content");
   const copy = details.querySelector(".prompt-copy");
   const status = details.querySelector(".prompt-status");
+  const format = details.querySelector(".prompt-client");
+  const methodField = details.querySelector(".prompt-method");
+  const method = methodField.querySelector("select");
+  const slug = new URL(details.dataset.prompt, location.href).pathname.split("/").pop().replace(/\.txt$/, "");
+  const revision = "73ebf018f7de3fa39afe7dc666b6443ac665870f";
+  const baseline = `Use the original OpenWebX demo "${slug}" as the baseline. Preserve the exact implementation before making any changes.
+
+01 / Get the source
+Use a clean checkout of https://github.com/platprompt/openwebx.git at revision ${revision}. Verify the checkout with git rev-parse HEAD. The source directory is docs/demos/${slug}/. If unavailable, request the original files. Do not generate a substitute.
+
+02 / Copy the complete demo
+From the repository root, run python scripts/copy_demo.py ${slug} ../${slug}-preview using Python 3.10 or newer. Choose a fresh destination if it already exists. Retain assets, credits and licenses. Verify each file against the pinned source. Keep the original untouched.
+
+03 / Prove the match
+Serve both versions locally. Use fresh browser contexts with matching fonts, device scale, pointer, reduced motion and sample state. Wait for images and fonts. Compare screenshots at 390px and 1440px for the opening page, a detail and a completed action. Check the demo's journey in DEMO-AUDIT.md. Report pixel differences, broken links, steps run and any missing evidence.
+
+04 / Handoff
+Return the local preview, verified revision and comparison results. Keep a clean baseline for future edits. Confirm changes separately before adapting branding or integrations. Do not deploy.`;
+  const selector = format.querySelector("select");
+  const prefixes = new Map([
+    ["codex", "$web-studio --full\n"],
+    ["claude", "/openwebx:web-studio --full\n"]
+  ]);
+  let source = "";
   let state = "idle";
+
+  function renderPrompt() {
+    details.querySelector(".prompt-actions a").hidden = method.value === "source";
+    const text = (prefixes.get(selector.value) || "") + (method.value === "source" ? baseline : source);
+    content.replaceChildren();
+    for (const line of text.split(/^(\d{2} \/ [^\n]+)$/gm)) {
+      if (/^\d{2} \/ /.test(line)) {
+        const title = document.createElement("strong");
+        title.textContent = line;
+        content.append(title);
+      } else {
+        content.append(line);
+      }
+    }
+    content.scrollTop = 0;
+    status.textContent = "";
+  }
+  selector.addEventListener("change", renderPrompt);
+  method.addEventListener("change", renderPrompt);
 
   function openLinkedPrompt() {
     if (location.hash === "#prompt") details.open = true;
@@ -289,7 +332,9 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
       }
       const text = await response.text();
       if (!text.trim()) throw new Error("Prompt is empty");
-      content.textContent = text;
+      source = text.replace(/\r\n?/g, "\n");
+      renderPrompt();
+      format.hidden = methodField.hidden = false;
       content.hidden = false;
       copy.hidden = false;
       state = "ready";
@@ -301,8 +346,11 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
   });
 
   copy.addEventListener("click", async () => {
+    if (state !== "ready") return;
+    const payload = content.textContent;
+    selector.disabled = method.disabled = copy.disabled = true;
     try {
-      await navigator.clipboard.writeText(content.textContent);
+      await navigator.clipboard.writeText(payload);
       status.textContent = "Prompt copied.";
     } catch {
       const selection = window.getSelection();
@@ -311,6 +359,8 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
       selection.removeAllRanges();
       selection.addRange(range);
       status.textContent = "Prompt selected. Use your device copy command.";
+    } finally {
+      selector.disabled = method.disabled = copy.disabled = false;
     }
   });
 }
