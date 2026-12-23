@@ -1,4 +1,8 @@
 const thaiCopy = {
+  "The same prompt can produce different layouts, motion and interactions across models, versions and effort settings. Test your result on desktop and mobile.": "แม้ใช้พรอมป์เดียวกัน การจัดหน้า ภาพเคลื่อนไหว และปุ่มต่าง ๆ อาจทำงานต่างกันตามโมเดล รุ่น และระดับการคิดที่ใช้ ควรลองบนคอมพิวเตอร์และมือถือ",
+  "Suggested settings": "ค่าแนะนำสำหรับสร้างซ้ำ",
+  "Model": "โมเดล",
+  "Effort": "ระดับการคิด",
   "Race car engineering": "รถแข่งแบบล้อเปิด",
   "Rotate an open-wheel racer, separate its assemblies and save a track build.": "หมุนรถแข่ง แยกส่วนประกอบ และบันทึกชุดแต่งสนาม",
   "Vanta - Race car engineering | PlatPrompt": "Vanta - รถแข่งแบบล้อเปิด | PlatPrompt",
