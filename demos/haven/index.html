@@ -28,7 +28,7 @@
 <nav aria-label="Primary"><a href="#homes" data-nav="homes">Find a home</a><a href="#saved" data-nav="saved">Saved <span class="count" id="saved-count">0</span></a></nav>
 </div></header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><span>Haven · Fictional real estate demo · <a href="CREDITS.md">Photo credits</a></span><a href="/work/haven/">Project overview ↗</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Haven · Fictional real estate demo · <a href="CREDITS.md">Photo credits</a></span><a href="/work/haven/">Project overview →</a></div></footer>
 <script>
 const homes = [
  {id:'alder',name:'Alder House',area:'Inverness',price:925000,beds:3,baths:2,size:'1,840',photo:'Timber and glass cabin among autumn trees',position:'50% 59%',description:'A timber retreat framed by trees. A wall of glass overlooks the woods, and a broad deck draws the living space outdoors.'},
@@ -63,18 +63,18 @@ function results(){
  document.querySelector('#results').innerHTML=list.length?cards(list):'<p class="empty">No homes match. Try a higher budget or a different area.</p>';
 }
 function listings(hero){
- return `${hero?`<section class="hero"><figure class="hero-art">${photo(homes[0],'hero')}</figure><div class="wrap hero-body"><div class="hero-copy"><span class="eyebrow">California coast &amp; country</span><h1>Find your<br><em>kind of quiet.</em></h1><p>Considered homes between the rolling hills and the Pacific.</p><a class="btn" href="#homes">Explore homes <span aria-hidden="true">↗</span></a></div><a class="featured" href="#home/alder"><span>Featured home · Inverness</span>Alder House ↗</a></div></section>`:''}
+ return `${hero?`<section class="hero"><figure class="hero-art">${photo(homes[0],'hero')}</figure><div class="wrap hero-body"><div class="hero-copy"><span class="eyebrow">California coast &amp; country</span><h1>Find your<br><em>kind of quiet.</em></h1><p>Considered homes between the rolling hills and the Pacific.</p><a class="btn" href="#homes">Explore homes <span aria-hidden="true">→</span></a></div><a class="featured" href="#home/alder"><span>Featured home · Inverness</span>Alder House →</a></div></section>`:''}
  <section class="wrap ${hero?'collection':'inner'}"><div class="section-head"><div><p class="eyebrow">The coastal collection</p><${hero?'h2':'h1'}>Homes to make your own</${hero?'h2':'h1'}></div></div>
  <div class="filter"><label for="area">Area<select id="area">${['All areas',...homes.map(h=>h.area)].map(a=>`<option ${state.area===a?'selected':''}>${a}</option>`).join('')}</select></label><label for="budget">Maximum budget <output id="budget-value" for="budget"></output><input id="budget" type="range" min="600000" max="1300000" step="5000" value="${state.budget}"></label><p id="result-count" role="status"></p></div><div class="grid" id="results"></div></section>`;
 }
 function property(h){
- return `<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><div class="detail"><figure class="detail-art">${photo(h,'detail')}</figure><div><span class="eyebrow">${h.area}, California</span><h1>${h.name}</h1><p class="price">${money(h.price)}</p><div class="specs"><span>${h.beds} beds</span><span>${h.baths} baths</span><span>${h.size} sq ft</span></div><p>${h.description}</p><a class="btn" href="#${state.visits[h.id]?'confirmed':'visit'}/${h.id}">${state.visits[h.id]?'View tour confirmation':'Schedule a tour'} ↗</a> ${saveButton(h)}<p class="image-note">Reference photography for a fictional listing.</p></div></div></section>`;
+ return `<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><div class="detail"><figure class="detail-art">${photo(h,'detail')}</figure><div><span class="eyebrow">${h.area}, California</span><h1>${h.name}</h1><p class="price">${money(h.price)}</p><div class="specs"><span>${h.beds} beds</span><span>${h.baths} baths</span><span>${h.size} sq ft</span></div><p>${h.description}</p><a class="btn" href="#${state.visits[h.id]?'confirmed':'visit'}/${h.id}">${state.visits[h.id]?'View tour confirmation':'Schedule a tour'} →</a> ${saveButton(h)}<p class="image-note">Reference photography for a fictional listing.</p></div></div></section>`;
 }
 function tour(h,confirmed){
  const selected=state.visits[h.id];
  return `<section class="wrap inner"><a class="back text-link" href="#home/${h.id}">← ${h.name}</a><p class="eyebrow">${h.area} · ${h.name}</p><h1>${confirmed?'Tour confirmed':'Schedule a tour'}</h1>${confirmed?
- `<div class="slot"><p class="muted">Your demo appointment</p><h2>${slots[selected]}</h2><p>Pacific time · ${h.name}</p><p>This is a simulated appointment.</p><a class="btn" href="#homes">Explore more homes ↗</a> <a class="btn alt" href="#visit/${h.id}">Change time</a></div>`:
- `<form class="slot" data-tour="${h.id}"><p>Choose a sample viewing time in Pacific time.</p><label for="time">Available times<select required id="time" name="time"><option value="" ${selected===undefined?'selected':''}>Choose a time</option>${slots.map((s,i)=>`<option value="${i}" ${selected===i?'selected':''}>${s}</option>`).join('')}</select></label><button class="btn">Confirm demo tour ↗</button></form>`}</section>`;
+ `<div class="slot"><p class="muted">Your demo appointment</p><h2>${slots[selected]}</h2><p>Pacific time · ${h.name}</p><p>This is a simulated appointment.</p><a class="btn" href="#homes">Explore more homes →</a> <a class="btn alt" href="#visit/${h.id}">Change time</a></div>`:
+ `<form class="slot" data-tour="${h.id}"><p>Choose a sample viewing time in Pacific time.</p><label for="time">Available times<select required id="time" name="time"><option value="" ${selected===undefined?'selected':''}>Choose a time</option>${slots.map((s,i)=>`<option value="${i}" ${selected===i?'selected':''}>${s}</option>`).join('')}</select></label><button class="btn">Confirm demo tour →</button></form>`}</section>`;
 }
 function render(){
  const [route,id]=location.hash.slice(1).split('/');
@@ -83,11 +83,11 @@ function render(){
  document.querySelectorAll('[data-nav]').forEach(link=>link.dataset.nav===route?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
  if(route==='saved'){
    const saved=homes.filter(home=>state.saved.includes(home.id));
-   app.innerHTML=`<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><h1>Saved homes</h1>${saved.length?`<div class="grid">${cards(saved)}</div>`:'<div class="empty"><p>Save a home to keep it handy here.</p><a class="btn" href="#homes">Explore homes ↗</a></div>'}</section>`;
+   app.innerHTML=`<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><h1>Saved homes</h1>${saved.length?`<div class="grid">${cards(saved)}</div>`:'<div class="empty"><p>Save a home to keep it handy here.</p><a class="btn" href="#homes">Explore homes →</a></div>'}</section>`;
  }else if(route==='home'&&h){app.innerHTML=property(h);}
  else if((route==='visit'||route==='confirmed')&&h){app.innerHTML=tour(h,route==='confirmed'&&Number.isInteger(state.visits[h.id]));}
  else if(!route||route==='homes'){app.innerHTML=listings(!route);results();}
- else{app.innerHTML='<section class="wrap inner"><h1>Page unavailable</h1><a class="btn" href="#homes">Explore homes ↗</a></section>';}
+ else{app.innerHTML='<section class="wrap inner"><h1>Page unavailable</h1><a class="btn" href="#homes">Explore homes →</a></section>';}
 }
 app.addEventListener('input',event=>{
  if(event.target.id==='budget')state.budget=Number(event.target.value);

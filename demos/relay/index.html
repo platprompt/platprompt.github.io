@@ -58,18 +58,18 @@
 <body>
 <div class="top"><header class="wrap">
 <a class="mark" href="#home" aria-label="Relay home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="7" fill="#173934"/><path d="m9 18 9-8 9 8M12 17v9h12v-9m-6 4v5" stroke="#f7f3e7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 9h4m-2-2v4" stroke="#f6ab8a" stroke-width="1.4"/></svg>Relay</a>
-<nav class="nav" aria-label="Main navigation"><a href="#visits">My visits</a><a class="btn" href="#service">Book a visit <span class="arrow" aria-hidden="true">↗</span></a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#visits">My visits</a><a class="btn" href="#service">Book a visit <span class="arrow" aria-hidden="true">→</span></a></nav>
 </header></div>
 <main class="wrap" id="app"></main>
 <p id="status" role="status"></p>
-<footer><div class="wrap"><span>Relay is a portfolio demo. No technician is dispatched.</span><a href="/work/relay/">Back to the Relay project ↗</a></div></footer>
+<footer><div class="wrap"><span>Relay is a portfolio demo. No technician is dispatched.</span><a href="/work/relay/">Back to the Relay project →</a></div></footer>
 <template id="home">
 <section class="hero">
   <div class="copy">
     <p class="tag">Home repair visits</p>
     <h1 tabindex="-1">Get it fixed.<br><em>Get on with it.</em></h1>
     <p class="lead">Pick the job, see what it could cost, and choose a time that works for you.</p>
-    <a class="btn" href="#service">Find a repair <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="btn" href="#service">Find a repair <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <figure class="repair-photo">
     <picture>
@@ -145,21 +145,21 @@ function render(focus=false){
   });
   if(route==='home'){
     app.replaceChildren(document.querySelector('#home').content.cloneNode(true));
-    app.querySelector('#featured').innerHTML=Object.entries(services).map(([id,s])=>`<a class="service-card" href="#estimate" data-service="${id}">${icon(s)}<span class="arrow" aria-hidden="true">↗</span><strong>${s.label}</strong><small>${s.job}</small><span class="starting-price">From ${money(s.price[0])}</span></a>`).join('');
+    app.querySelector('#featured').innerHTML=Object.entries(services).map(([id,s])=>`<a class="service-card" href="#estimate" data-service="${id}">${icon(s)}<span class="arrow" aria-hidden="true">→</span><strong>${s.label}</strong><small>${s.job}</small><span class="starting-price">From ${money(s.price[0])}</span></a>`).join('');
   }else if(route==='service'){
-    app.innerHTML=layout('Choose the repair','Select the job that best fits the repair you have in mind.',`<div class="panel"><div class="options" role="group" aria-label="Repair service">${Object.entries(services).map(([id,s])=>choice('service',id,icon(s)+'<strong>'+s.label+'</strong>',s.job)).join('')}</div><div class="controls"><button class="btn" data-next="estimate" ${draft.service?'':'disabled'}>See estimate ↗</button></div></div>`,draft,0);
+    app.innerHTML=layout('Choose the repair','Select the job that best fits the repair you have in mind.',`<div class="panel"><div class="options" role="group" aria-label="Repair service">${Object.entries(services).map(([id,s])=>choice('service',id,icon(s)+'<strong>'+s.label+'</strong>',s.job)).join('')}</div><div class="controls"><button class="btn" data-next="estimate" ${draft.service?'':'disabled'}>See estimate →</button></div></div>`,draft,0);
   }else if(route==='estimate'){
-    app.innerHTML=layout('Your estimate','Review the typical range for this repair before choosing your visit.',`<div class="panel"><h2>${services[draft.service].job}</h2><p class="estimate">${estimate(draft)} <small style="font-size:.36em">USD</small></p><p>Includes a standard visit and typical repair labor. Specialty parts may change the final quote.</p><div class="controls"><a class="btn secondary" href="#service">Change repair</a><a class="btn" href="#visit">Choose area and time ↗</a></div></div>`,draft,1);
+    app.innerHTML=layout('Your estimate','Review the typical range for this repair before choosing your visit.',`<div class="panel"><h2>${services[draft.service].job}</h2><p class="estimate">${estimate(draft)} <small style="font-size:.36em">USD</small></p><p>Includes a standard visit and typical repair labor. Specialty parts may change the final quote.</p><div class="controls"><a class="btn secondary" href="#service">Change repair</a><a class="btn" href="#visit">Choose area and time →</a></div></div>`,draft,1);
   }else if(route==='visit'){
-    app.innerHTML=layout('Choose your visit','Pick a service area and an arrival window.',`<div class="panel"><h3 class="subhead">Service area</h3><div class="options" role="group" aria-label="Service area">${Object.entries(areas).map(([id,a])=>choice('area',id,'<strong>'+a.name+'</strong>',a.fee?'+ '+money(a.fee):'Included')).join('')}</div>${draft.area?`<h3 class="subhead">Day</h3><div class="dates" role="group" aria-label="Day">${nextDays().map(day=>choice('day',day,dateLabel(day))).join('')}</div>`:''}${draft.area&&nextDays().includes(draft.day)?`<h3 class="subhead">Arrival window</h3><div class="slots" role="group" aria-label="Arrival window">${slots.map(slot=>choice('slot',slot,slot+(taken(draft,slot)?' · Booked':''),'',draft.slot===slot,taken(draft,slot))).join('')}</div>`:''}<div class="controls"><a class="btn secondary" href="#estimate">Back to estimate</a><button class="btn" data-next="review" ${ready()?'':'disabled'}>Review visit ↗</button></div></div>`,draft,2);
+    app.innerHTML=layout('Choose your visit','Pick a service area and an arrival window.',`<div class="panel"><h3 class="subhead">Service area</h3><div class="options" role="group" aria-label="Service area">${Object.entries(areas).map(([id,a])=>choice('area',id,'<strong>'+a.name+'</strong>',a.fee?'+ '+money(a.fee):'Included')).join('')}</div>${draft.area?`<h3 class="subhead">Day</h3><div class="dates" role="group" aria-label="Day">${nextDays().map(day=>choice('day',day,dateLabel(day))).join('')}</div>`:''}${draft.area&&nextDays().includes(draft.day)?`<h3 class="subhead">Arrival window</h3><div class="slots" role="group" aria-label="Arrival window">${slots.map(slot=>choice('slot',slot,slot+(taken(draft,slot)?' · Booked':''),'',draft.slot===slot,taken(draft,slot))).join('')}</div>`:''}<div class="controls"><a class="btn secondary" href="#estimate">Back to estimate</a><button class="btn" data-next="review" ${ready()?'':'disabled'}>Review visit →</button></div></div>`,draft,2);
   }else if(route==='review'){
-    app.innerHTML=layout('Review your visit','Check the repair, estimate and arrival window before confirming.',`<div class="panel"><h2>${services[draft.service].job}</h2><p class="note">Confirming saves a sample appointment in this browser.</p><div class="controls"><a class="btn secondary" href="#visit">Change area or time</a><button class="btn" data-action="confirm">Confirm appointment ↗</button></div></div>`,draft,3);
+    app.innerHTML=layout('Review your visit','Check the repair, estimate and arrival window before confirming.',`<div class="panel"><h2>${services[draft.service].job}</h2><p class="note">Confirming saves a sample appointment in this browser.</p><div class="controls"><a class="btn secondary" href="#visit">Change area or time</a><button class="btn" data-action="confirm">Confirm appointment →</button></div></div>`,draft,3);
   }else if(route==='appointment'&&visits.some(visit=>visit.id===id)){
     const visit=visits.find(visit=>visit.id===id);
-    app.innerHTML=layout('Visit confirmed','Your sample appointment is saved in this browser.',`<div class="panel"><p class="tag">Appointment ${visit.id}</p><h2>${services[visit.service].job}</h2><div class="controls"><a class="btn" href="#visits">View my visits ↗</a><a class="btn secondary" href="#home">Back to Relay</a></div></div>`,visit);
+    app.innerHTML=layout('Visit confirmed','Your sample appointment is saved in this browser.',`<div class="panel"><p class="tag">Appointment ${visit.id}</p><h2>${services[visit.service].job}</h2><div class="controls"><a class="btn" href="#visits">View my visits →</a><a class="btn secondary" href="#home">Back to Relay</a></div></div>`,visit);
   }else if(route==='visits'){
-    app.innerHTML=layout('My visits',visits.length?'View your saved repair visits.':'There are no saved repair visits yet.',visits.length?visits.map(visit=>`<article class="panel appointment"><h3>${services[visit.service].job}</h3><p>${areas[visit.area].name} · ${dateLabel(visit.day)} · ${visit.slot}</p><a class="btn secondary" href="#appointment/${visit.id}">View appointment ↗</a></article>`).join(''):'<a class="btn" href="#service">Book a visit ↗</a>',null);
-  }else app.innerHTML=layout('Page unavailable','You can start a repair visit or view your saved appointments.','<a href="#home" class="btn">Back to Relay ↗</a>',null);
+    app.innerHTML=layout('My visits',visits.length?'View your saved repair visits.':'There are no saved repair visits yet.',visits.length?visits.map(visit=>`<article class="panel appointment"><h3>${services[visit.service].job}</h3><p>${areas[visit.area].name} · ${dateLabel(visit.day)} · ${visit.slot}</p><a class="btn secondary" href="#appointment/${visit.id}">View appointment →</a></article>`).join(''):'<a class="btn" href="#service">Book a visit →</a>',null);
+  }else app.innerHTML=layout('Page unavailable','You can start a repair visit or view your saved appointments.','<a href="#home" class="btn">Back to Relay →</a>',null);
   if(focus){window.scrollTo(0,0);app.querySelector('h1')?.focus({preventScroll:true})}
 }
 app.addEventListener('click',event=>{

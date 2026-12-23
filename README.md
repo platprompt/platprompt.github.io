@@ -4,7 +4,7 @@
 
 **Create. Automate. Innovate.** Try 12 original websites, then open the prompt behind each one. Compare the user journeys, take a brief apart or run the complete examples locally.
 
-[Explore the gallery ↗](https://platprompt.github.io/#work) · [Projects](https://platprompt.github.io/repos/) · [Research](https://platprompt.github.io/research/) · [PAPAYIW](https://papayiw-git.github.io/)
+[Explore the gallery →](https://platprompt.github.io/#work) · [Projects](https://platprompt.github.io/repos/) · [Research](https://platprompt.github.io/research/) · [PAPAYIW](https://papayiwlab.github.io/)
 
 ## Creative, 3D & interactive
 
@@ -12,7 +12,7 @@
 | :--- | :--- |
 | [![Knotroom preview](covers/knotroom.webp)](https://platprompt.github.io/demos/knotroom/) | [![Daymark preview](covers/daymark.webp)](https://platprompt.github.io/demos/daymark/) |
 | **Art & culture** · Rotate an original kinetic sculpture and switch camera angles. | **Daylight & travel** · Compare the same day in four cities. Try both solstices. |
-| [Live demo ↗](https://platprompt.github.io/demos/knotroom/) · [Prompt](prompts/knotroom.txt) · [Source](demos/knotroom/index.html) | [Live demo ↗](https://platprompt.github.io/demos/daymark/) · [Prompt](prompts/daymark.txt) · [Source](demos/daymark/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/knotroom/) · [Prompt](prompts/knotroom.txt) · [Source](demos/knotroom/index.html) | [Live demo →](https://platprompt.github.io/demos/daymark/) · [Prompt](prompts/daymark.txt) · [Source](demos/daymark/index.html) |
 
 ## Websites & e-commerce
 
@@ -20,7 +20,7 @@
 | :--- | :--- |
 | [![Nestwood preview](covers/nestwood.webp)](https://platprompt.github.io/demos/nestwood/) | [![Haven preview](covers/haven.webp)](https://platprompt.github.io/demos/haven/) |
 | **Furniture** · Choose a finish and take the order from cart to checkout. | **Real estate** · Filter homes by budget, save a favourite and arrange a viewing. |
-| [Live demo ↗](https://platprompt.github.io/demos/nestwood/) · [Prompt](prompts/nestwood.txt) · [Source](demos/nestwood/index.html) | [Live demo ↗](https://platprompt.github.io/demos/haven/) · [Prompt](prompts/haven.txt) · [Source](demos/haven/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/nestwood/) · [Prompt](prompts/nestwood.txt) · [Source](demos/nestwood/index.html) | [Live demo →](https://platprompt.github.io/demos/haven/) · [Prompt](prompts/haven.txt) · [Source](demos/haven/index.html) |
 
 ## SaaS, dashboards & web apps
 
@@ -28,7 +28,7 @@
 | :--- | :--- |
 | [![Pulse preview](covers/pulse.webp)](https://platprompt.github.io/demos/pulse/) | [![Sprig preview](covers/sprig.webp)](https://platprompt.github.io/demos/sprig/) |
 | **Energy analytics** · Inspect a room, change the reporting period and export a CSV. | **Gardening** · Match a plant to your room and save its care sheet. |
-| [Live demo ↗](https://platprompt.github.io/demos/pulse/) · [Prompt](prompts/pulse.txt) · [Source](demos/pulse/index.html) | [Live demo ↗](https://platprompt.github.io/demos/sprig/) · [Prompt](prompts/sprig.txt) · [Source](demos/sprig/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/pulse/) · [Prompt](prompts/pulse.txt) · [Source](demos/pulse/index.html) | [Live demo →](https://platprompt.github.io/demos/sprig/) · [Prompt](prompts/sprig.txt) · [Source](demos/sprig/index.html) |
 
 ## Hotels & dining
 
@@ -36,7 +36,7 @@
 | :--- | :--- |
 | [![Tide preview](covers/tide.webp)](https://platprompt.github.io/demos/tide/) | [![Ember preview](covers/ember.webp)](https://platprompt.github.io/demos/ember/) |
 | **Hospitality** · Compare suites and price a stay with valid dates. | **Restaurants** · Explore a grill menu and reserve a table for a group. |
-| [Live demo ↗](https://platprompt.github.io/demos/tide/) · [Prompt](prompts/tide.txt) · [Source](demos/tide/index.html) | [Live demo ↗](https://platprompt.github.io/demos/ember/) · [Prompt](prompts/ember.txt) · [Source](demos/ember/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/tide/) · [Prompt](prompts/tide.txt) · [Source](demos/tide/index.html) | [Live demo →](https://platprompt.github.io/demos/ember/) · [Prompt](prompts/ember.txt) · [Source](demos/ember/index.html) |
 
 ## Healthcare & home services
 
@@ -44,7 +44,7 @@
 | :--- | :--- |
 | [![Kindred preview](covers/kindred.webp)](https://platprompt.github.io/demos/kindred/) | [![Relay preview](covers/relay.webp)](https://platprompt.github.io/demos/relay/) |
 | **Dental care** · Choose a service, clinician and compatible appointment. | **Home repairs** · Estimate an on-site job and choose a visit window. |
-| [Live demo ↗](https://platprompt.github.io/demos/kindred/) · [Prompt](prompts/kindred.txt) · [Source](demos/kindred/index.html) | [Live demo ↗](https://platprompt.github.io/demos/relay/) · [Prompt](prompts/relay.txt) · [Source](demos/relay/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/kindred/) · [Prompt](prompts/kindred.txt) · [Source](demos/kindred/index.html) | [Live demo →](https://platprompt.github.io/demos/relay/) · [Prompt](prompts/relay.txt) · [Source](demos/relay/index.html) |
 
 ## Learning & fitness
 
@@ -52,7 +52,7 @@
 | :--- | :--- |
 | [![Fieldwork preview](covers/fieldwork.webp)](https://platprompt.github.io/demos/fieldwork/) | [![Tempo preview](covers/tempo.webp)](https://platprompt.github.io/demos/tempo/) |
 | **Education** · Browse design courses, enrol and try the first lesson. | **Group training** · Explore a class schedule, reserve a place and cancel it. |
-| [Live demo ↗](https://platprompt.github.io/demos/fieldwork/) · [Prompt](prompts/fieldwork.txt) · [Source](demos/fieldwork/index.html) | [Live demo ↗](https://platprompt.github.io/demos/tempo/) · [Prompt](prompts/tempo.txt) · [Source](demos/tempo/index.html) |
+| [Live demo →](https://platprompt.github.io/demos/fieldwork/) · [Prompt](prompts/fieldwork.txt) · [Source](demos/fieldwork/index.html) | [Live demo →](https://platprompt.github.io/demos/tempo/) · [Prompt](prompts/tempo.txt) · [Source](demos/tempo/index.html) |
 
 ## How the demos work
 

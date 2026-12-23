@@ -52,7 +52,7 @@
 </header></div>
 <main class="wrap" id="app"></main>
 <p id="status" role="status"></p>
-<footer><div class="wrap"><span>Tempo is a portfolio demo. No real reservations or payments.</span><a href="/work/tempo/">Back to the Tempo project ↗</a></div></footer>
+<footer><div class="wrap"><span>Tempo is a portfolio demo. No real reservations or payments.</span><a href="/work/tempo/">Back to the Tempo project →</a></div></footer>
 <template id="home">
 <section class="hero">
   <picture class="hero-photo">
@@ -63,11 +63,11 @@
     <p class="label"><i></i> Group training club</p>
     <h1 tabindex="-1">Move<br><em>together.</em></h1>
     <p class="intro">Strength, sweat and a room full of people in your corner. Find a session that moves you.</p>
-    <a href="#schedule" class="btn">View the schedule <span aria-hidden="true">↗</span></a>
+    <a href="#schedule" class="btn">View the schedule <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<div class="band wrap"><a href="#schedule">Weekly schedule <span aria-hidden="true">↗</span></a><a href="#classes">Find your class <span aria-hidden="true">↗</span></a><a href="#coaches">Meet the coaches <span aria-hidden="true">↗</span></a></div>
-<section class="section wrap"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2></div><a class="btn ghost" href="#classes">All classes ↗</a></div><div class="cards" id="featured"></div></section>
+<div class="band wrap"><a href="#schedule">Weekly schedule <span aria-hidden="true">→</span></a><a href="#classes">Find your class <span aria-hidden="true">→</span></a><a href="#coaches">Meet the coaches <span aria-hidden="true">→</span></a></div>
+<section class="section wrap"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2></div><a class="btn ghost" href="#classes">All classes →</a></div><div class="cards" id="featured"></div></section>
 </template>
 <script>
 const classes = {
@@ -104,10 +104,10 @@ try{
 }catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function section(label,title,body){return `<section class="section"><p class="label">${label}</p><h1 tabindex="-1">${title}</h1>${body}</section>`}
-function classCards(){return Object.entries(classes).map(([id,c])=>`<article class="card"><p class="label">${c.type} / ${c.duration} min</p><h3>${c.name}</h3><p>${c.description}</p><a class="btn ghost" href="#class/${id}">Class details ↗</a></article>`).join('')}
+function classCards(){return Object.entries(classes).map(([id,c])=>`<article class="card"><p class="label">${c.type} / ${c.duration} min</p><h3>${c.name}</h3><p>${c.description}</p><a class="btn ghost" href="#class/${id}">Class details →</a></article>`).join('')}
 function row(s,manage=false,showDay=manage){
   const c=classes[s.kind], booked=state.bookings.includes(s.id);
-  return `<article class="schedule-row"><time class="time" datetime="${s.time}">${showDay?days[s.day].slice(0,3)+' ':''}${s.time}</time><div><h3><a href="#class/${s.kind}">${c.name}</a></h3><p>${c.type} · ${c.duration} min${booked?' · Booked':''}</p></div><a class="coach-link" href="#coach/${s.coach}">${coaches[s.coach].name}</a><a class="btn ${manage||booked?'ghost':''}" href="#${manage?'cancel':'session'}/${s.id}">${manage?'Cancel':booked?'View booking':'View session'} <span aria-hidden="true">↗</span></a></article>`;
+  return `<article class="schedule-row"><time class="time" datetime="${s.time}">${showDay?days[s.day].slice(0,3)+' ':''}${s.time}</time><div><h3><a href="#class/${s.kind}">${c.name}</a></h3><p>${c.type} · ${c.duration} min${booked?' · Booked':''}</p></div><a class="coach-link" href="#coach/${s.coach}">${coaches[s.coach].name}</a><a class="btn ${manage||booked?'ghost':''}" href="#${manage?'cancel':'session'}/${s.id}">${manage?'Cancel':booked?'View booking':'View session'} <span aria-hidden="true">→</span></a></article>`;
 }
 function showSchedule(){
   const buttons=(items,field,selected)=>items.map(([value,label])=>`<button class="chip" data-${field}="${value}" aria-pressed="${value===selected}">${label}</button>`).join('');
@@ -128,13 +128,13 @@ function render(focus=false){
   }else if(route==='schedule')app.innerHTML=showSchedule();
   else if(route==='classes')app.innerHTML=section('Training formats','Classes',`<div class="cards">${classCards()}</div>`);
   else if(route==='class'&&c)app.innerHTML=section(c.type,c.name,`<div class="detail"><p class="sub">${c.description} · ${c.duration} min</p><h2>On the schedule</h2><div class="sub">${sessions.filter(s=>s.kind===id).map(s=>row(s,false,true)).join('')}</div></div>`);
-  else if(route==='coaches')app.innerHTML=section('The coaching team','Coaches',`<div class="cards">${Object.entries(coaches).map(([slug,item])=>`<article class="card"><p class="label">${item.focus}</p><h3>${item.name}</h3><p>${item.bio}</p><a class="btn ghost" href="#coach/${slug}">Meet ${item.name.split(' ')[0]} ↗</a></article>`).join('')}</div>`);
+  else if(route==='coaches')app.innerHTML=section('The coaching team','Coaches',`<div class="cards">${Object.entries(coaches).map(([slug,item])=>`<article class="card"><p class="label">${item.focus}</p><h3>${item.name}</h3><p>${item.bio}</p><a class="btn ghost" href="#coach/${slug}">Meet ${item.name.split(' ')[0]} →</a></article>`).join('')}</div>`);
   else if(route==='coach'&&coach)app.innerHTML=section(coach.focus,coach.name,`<div class="detail"><p class="sub">${coach.bio}</p><h2>Train with ${coach.name.split(' ')[0]}</h2><div class="sub">${sessions.filter(s=>s.coach===id).map(s=>row(s,false,true)).join('')}</div></div>`);
-  else if(route==='bookings')app.innerHTML=section('Your sessions','My bookings',`<div class="sub">${state.bookings.length?sessions.filter(s=>state.bookings.includes(s.id)).map(s=>row(s,true)).join(''):'<p class="empty">You have no booked sessions.</p><a class="btn" href="#schedule">Find a session ↗</a>'}</div>`);
+  else if(route==='bookings')app.innerHTML=section('Your sessions','My bookings',`<div class="sub">${state.bookings.length?sessions.filter(s=>state.bookings.includes(s.id)).map(s=>row(s,true)).join(''):'<p class="empty">You have no booked sessions.</p><a class="btn" href="#schedule">Find a session →</a>'}</div>`);
   else if(['session','cancel'].includes(route)&&session){
     const type=classes[session.kind], booked=state.bookings.includes(id), cancelling=route==='cancel';
     const details=`<p class="sub">${days[session.day]} · ${session.time} · ${type.duration} min · <a class="coach-link" href="#coach/${session.coach}">${coaches[session.coach].name}</a></p>`;
-    const action=cancelling?(booked?`<button class="btn" data-action="cancel" data-id="${id}">Cancel this booking</button> <a class="btn ghost" href="#bookings">Keep my booking</a>`:'<p>This session is no longer booked.</p>'):(booked?'<a class="btn" href="#bookings">Manage my bookings ↗</a>':`<button class="btn" data-action="book" data-id="${id}">Book this session ↗</button>`);
+    const action=cancelling?(booked?`<button class="btn" data-action="cancel" data-id="${id}">Cancel this booking</button> <a class="btn ghost" href="#bookings">Keep my booking</a>`:'<p>This session is no longer booked.</p>'):(booked?'<a class="btn" href="#bookings">Manage my bookings →</a>':`<button class="btn" data-action="book" data-id="${id}">Book this session →</button>`);
     app.innerHTML=section(cancelling?'Manage reservation':booked?'Booked':'Session details',cancelling?'Cancel booking?':type.name,`<div class="detail">${details}<p>${cancelling?'This removes the session from My bookings.':type.description}</p>${action}<p class="sub"><a class="back" href="#${cancelling?'bookings':'schedule'}">← ${cancelling?'My bookings':'Schedule'}</a></p></div>`);
   }else app.innerHTML=section('Tempo','Page unavailable','<p class="sub"><a class="btn" href="#home">Return to Tempo</a></p>');
   if(focus){window.scrollTo(0,0);app.querySelector('h1')?.focus({preventScroll:true})}

@@ -87,7 +87,7 @@ dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px soli
     <noscript>Swiss Cheese Plant · Golden Pothos · Prayer Plant · ZZ Plant · Snake Plant. Enable JavaScript to filter and save plants.</noscript>
   </section>
 </main>
-<footer class="wrap"><span>Sprig is a portfolio demo. Saved plants stay in this browser.</span><a href="/work/sprig/">Project notes ↗</a></footer>
+<footer class="wrap"><span>Sprig is a portfolio demo. Saved plants stay in this browser.</span><a href="/work/sprig/">Project notes →</a></footer>
 <dialog id="detail" aria-labelledby="dialog-title"></dialog>
 <script>
 const plants = [
@@ -119,7 +119,7 @@ function lightRange(plant) {
 }
 function row(plant, compact = false) {
   const traits = '<span class="row-traits"><span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span></span>';
-  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '-thumb.webp" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">↗</span></a>';
+  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '-thumb.webp" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">→</span></a>';
 }
 function updateResults() {
   const matches = plants.filter(plant => (!light.value || plant.lights.includes(light.value)) && (!care.value || plant.care === care.value));

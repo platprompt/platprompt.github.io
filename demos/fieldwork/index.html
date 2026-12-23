@@ -22,9 +22,9 @@
 </style>
 <header class="top"><div class="shell bar"><a href="#" class="brand" aria-label="Fieldwork home">
 <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 0h6v11l8-8 4 4-8 8h9v5H21l8 8-4 4-8-8v8h-5V21l-8 8-4-4 8-8H0v-5h11L3 4l4-4 6 7z"/></svg>fieldwork.</a>
-<nav aria-label="Primary"><a href="#courses" data-nav="courses">Courses</a><a href="#studio" data-nav="studio">My studio ↗</a></nav></div></header>
+<nav aria-label="Primary"><a href="#courses" data-nav="courses">Courses</a><a href="#studio" data-nav="studio">My studio →</a></nav></div></header>
 <main id="app"></main>
-<footer class="foot"><div class="shell"><span>Fieldwork · Fictional design school demo · <a href="CREDITS.md">Photo credit</a></span><a href="/work/fieldwork/">Project overview ↗</a></div></footer>
+<footer class="foot"><div class="shell"><span>Fieldwork · Fictional design school demo · <a href="CREDITS.md">Photo credit</a></span><a href="/work/fieldwork/">Project overview →</a></div></footer>
 <script>
 const courses=[
  {id:'type',name:'Type in Motion',category:'Typography',level:'Beginner',color:'#f6a1bc',description:'Find out how a few deliberate decisions about type can change the way a page moves, reads and feels.',lessons:[
@@ -73,12 +73,12 @@ const hasCourse=c=>state.enrolled.includes(c.id);
 const completed=c=>state.done[c.id]||[];
 const next=c=>c.lessons.findIndex((_,i)=>!completed(c).includes(i));
 const lessonUrl=(c,i)=>`#lesson/${c.id}/${i+1}`;
-function link(text,href,kind=''){return `<a class="button ${kind}" href="${href}">${text} <span aria-hidden="true">↗</span></a>`;}
+function link(text,href,kind=''){return `<a class="button ${kind}" href="${href}">${text} <span aria-hidden="true">→</span></a>`;}
 function courseCards(){
- return courses.filter(c=>state.filter==='All'||c.category===state.filter).map(c=>`<article class="card"><a href="#course/${c.id}"><figure class="card-art">${art(c)}</figure><div class="card-info"><span class="mono">${c.category} / ${c.level}</span><h3>${c.name}</h3><p>${c.lessons.length} lessons</p><span class="jump" aria-hidden="true">↗</span></div></a></article>`).join('');
+ return courses.filter(c=>state.filter==='All'||c.category===state.filter).map(c=>`<article class="card"><a href="#course/${c.id}"><figure class="card-art">${art(c)}</figure><div class="card-info"><span class="mono">${c.category} / ${c.level}</span><h3>${c.name}</h3><p>${c.lessons.length} lessons</p><span class="jump" aria-hidden="true">→</span></div></a></article>`).join('');
 }
 function catalog(home){
- return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p><div class="hero-actions">${link('Browse courses','#courses','yellow')}<a class="lab-link" href="#type-lab">Try the type lab ↗</a></div></div><figure class="hero-art">${poster}</figure></div></section>
+ return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p><div class="hero-actions">${link('Browse courses','#courses','yellow')}<a class="lab-link" href="#type-lab">Try the type lab →</a></div></div><figure class="hero-art">${poster}</figure></div></section>
  <div class="ribbon"><div class="shell mono"><span>✳ &nbsp; Learn by making</span><span>Self-paced · Studio exercises</span></div></div>`:''}
  <section class="shell catalog"><div class="heading"><div><${home?'h2':'h1'}>The course catalog</${home?'h2':'h1'}></div><div class="filters" role="group" aria-label="Filter courses">${['All',...courses.map(c=>c.category)].map(f=>`<button class="filter" type="button" data-filter="${f}" aria-pressed="${state.filter===f}">${f}</button>`).join('')}</div></div><div class="cards" id="catalog-results">${courseCards()}</div></section>`;
 }
@@ -86,12 +86,12 @@ function curriculum(c){
  return `<ol class="lesson-list">${c.lessons.map((l,i)=>`<li><span><span class="num">0${i+1}</span>${i===0||hasCourse(c)?`<a href="${lessonUrl(c,i)}">${l.title}</a>`:l.title}</span><span class="mono">${completed(c).includes(i)?'Complete':i===0?'Preview · '+l.time:l.time}</span></li>`).join('')}</ol>`;
 }
 function overview(c){
- return `<section class="shell page"><a class="back" href="#courses">← Course catalog</a><div class="course-top"><div><p class="mono">${c.category} / ${c.level}</p><h1>${c.name}</h1><p>${c.description}</p><div class="actions">${hasCourse(c)?link(next(c)<0?'Review lessons':'Continue course',lessonUrl(c,Math.max(0,next(c)))):`<button class="button" type="button" data-enroll="${c.id}">Enroll for free ↗</button>${link('Try lesson one',lessonUrl(c,0),'outline')}`}</div></div><figure class="course-art">${art(c)}</figure></div><h2>Curriculum</h2>${curriculum(c)}</section>`;
+ return `<section class="shell page"><a class="back" href="#courses">← Course catalog</a><div class="course-top"><div><p class="mono">${c.category} / ${c.level}</p><h1>${c.name}</h1><p>${c.description}</p><div class="actions">${hasCourse(c)?link(next(c)<0?'Review lessons':'Continue course',lessonUrl(c,Math.max(0,next(c)))):`<button class="button" type="button" data-enroll="${c.id}">Enroll for free →</button>${link('Try lesson one',lessonUrl(c,0),'outline')}`}</div></div><figure class="course-art">${art(c)}</figure></div><h2>Curriculum</h2>${curriculum(c)}</section>`;
 }
 function progress(c){return `<p>${completed(c).length} of ${c.lessons.length} lessons complete</p><progress aria-label="${c.name} progress" class="meter" value="${completed(c).length}" max="${c.lessons.length}"></progress>`;}
 function lesson(c,i){
  const l=c.lessons[i],done=completed(c).includes(i);
- return `<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><p class="mono">${!hasCourse(c)?'Free preview · ':''}Lesson 0${i+1} / ${l.time}</p><h1>${l.title}</h1><div class="lesson-grid"><div class="lesson-body">${l.body.map(p=>`<p>${p}</p>`).join('')}<div class="exercise"><h2>Studio exercise</h2><p>${l.task}</p>${c.id==='type'&&i===0?'<a class="lab-link" href="#type-lab">Set the phrase in Type Lab ↗</a>':''}</div><div class="actions">${done?`<p role="status">✓ Lesson complete</p>`:`<button class="button" type="button" data-complete="${i}" data-course="${c.id}">Mark lesson complete</button>`}${hasCourse(c)?i<c.lessons.length-1?link('Next lesson',lessonUrl(c,i+1),'outline'):link('My studio','#studio','outline'):`<button class="button outline" type="button" data-enroll="${c.id}">Enroll for free ↗</button>`}</div></div><aside class="lesson-side"><h2>Course progress</h2>${progress(c)}${curriculum(c)}</aside></div></section>`;
+ return `<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><p class="mono">${!hasCourse(c)?'Free preview · ':''}Lesson 0${i+1} / ${l.time}</p><h1>${l.title}</h1><div class="lesson-grid"><div class="lesson-body">${l.body.map(p=>`<p>${p}</p>`).join('')}<div class="exercise"><h2>Studio exercise</h2><p>${l.task}</p>${c.id==='type'&&i===0?'<a class="lab-link" href="#type-lab">Set the phrase in Type Lab →</a>':''}</div><div class="actions">${done?`<p role="status">✓ Lesson complete</p>`:`<button class="button" type="button" data-complete="${i}" data-course="${c.id}">Mark lesson complete</button>`}${hasCourse(c)?i<c.lessons.length-1?link('Next lesson',lessonUrl(c,i+1),'outline'):link('My studio','#studio','outline'):`<button class="button outline" type="button" data-enroll="${c.id}">Enroll for free →</button>`}</div></div><aside class="lesson-side"><h2>Course progress</h2>${progress(c)}${curriculum(c)}</aside></div></section>`;
 }
 const scales=[
  {id:'scale',name:'Type size',min:8,max:15,unit:'%'},
@@ -134,7 +134,7 @@ function render(){
  else if(route==='studio')app.innerHTML=studio();
  else if(route==='course'&&c)app.innerHTML=overview(c);
  else if(route==='lesson'&&c?.lessons[i]){
-   app.innerHTML=i===0||hasCourse(c)?lesson(c,i):`<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><h1>Enroll to keep learning.</h1><div class="actions"><button class="button" type="button" data-enroll="${c.id}">Enroll for free ↗</button>${link('Try lesson one',lessonUrl(c,0),'outline')}</div></section>`;
+   app.innerHTML=i===0||hasCourse(c)?lesson(c,i):`<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><h1>Enroll to keep learning.</h1><div class="actions"><button class="button" type="button" data-enroll="${c.id}">Enroll for free →</button>${link('Try lesson one',lessonUrl(c,0),'outline')}</div></section>`;
  } else app.innerHTML=`<section class="shell page"><h1>Page unavailable</h1>${link('Browse courses','#courses')}</section>`;
 }
 app.addEventListener('click',event=>{

@@ -60,7 +60,7 @@ fieldset{padding:0;margin:0 0 22px;border:0;min-width:0}legend{margin-bottom:8px
 </style>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="header"><div class="wrap"><a class="wordmark" href="#home" aria-label="Ember home">Ember<span>.</span></a><nav class="nav" aria-label="Main navigation"><a class="home-link" href="#home">Home</a><a href="#menu">Menu</a><a href="#reserve">Reservations</a></nav><a class="button" href="#reserve">Book a table ↗</a></div></header>
+<header class="header"><div class="wrap"><a class="wordmark" href="#home" aria-label="Ember home">Ember<span>.</span></a><nav class="nav" aria-label="Main navigation"><a class="home-link" href="#home">Home</a><a href="#menu">Menu</a><a href="#reserve">Reservations</a></nav><a class="button" href="#reserve">Book a table →</a></div></header>
 <main id="content" tabindex="-1">
 <section data-view="home">
   <div class="hero">
@@ -69,7 +69,7 @@ fieldset{padding:0;margin:0 0 22px;border:0;min-width:0}legend{margin-bottom:8px
       <p class="eyebrow">Wood-fired kitchen</p>
       <h1 tabindex="-1">Where there’s<br><em>smoke.</em></h1>
       <p class="lead">Big cuts, blistered vegetables and the good kind of smoke. Come hungry and pull up a chair.</p>
-      <div class="actions"><a class="button" href="#reserve">Book a table ↗</a><a class="button alt" href="#menu">Explore the menu</a></div>
+      <div class="actions"><a class="button" href="#reserve">Book a table →</a><a class="button alt" href="#menu">Explore the menu</a></div>
     </div>
   </div>
   <div class="hours wrap"><span><strong>Dinner</strong> Tue–Sun, 5–10 pm</span><span>Reservations for 1–8 guests</span></div>
@@ -84,7 +84,7 @@ fieldset{padding:0;margin:0 0 22px;border:0;min-width:0}legend{margin-bottom:8px
 <section class="screen wrap" data-view="review" hidden><p class="eyebrow">Reservation</p><h1 tabindex="-1">Check your table.</h1><div class="receipt"><h3>Ember dinner</h3><dl id="review-details"></dl><p class="note">This demo won’t contact a restaurant or take a payment.</p><div class="actions"><button class="button" id="confirm" type="button">Confirm demo reservation</button><a href="#reserve" class="text-link">Edit table</a></div></div></section>
 <section class="screen wrap" data-view="confirmed" hidden><p class="eyebrow">Demo reservation confirmed</p><h1 tabindex="-1">See you by<br>the fire.</h1><div class="receipt"><h3>Your table</h3><dl id="confirmed-details"></dl><p class="note">This confirmation is saved in this browser for the demo.</p><div class="actions"><a class="button" href="#menu">Explore the menu</a><button class="button alt" id="reset" type="button">New reservation</button></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>Ember · Fictional restaurant demo</span><a href="/work/ember/">Back to project ↗</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Ember · Fictional restaurant demo</span><a href="/work/ember/">Back to project →</a></div></footer>
 <script>
 const categories={all:'All dishes',fire:'From the fire',sides:'Sides',sweet:'Something sweet'};
 const dishes=[
@@ -134,7 +134,7 @@ function choice(container,label,select){
 }
 function menu(){
   for(const button of $('tabs').children) button.setAttribute('aria-pressed',String(button.dataset.category===state.category));
-  $('dishes').innerHTML=dishes.filter((dish)=>state.category==='all'||dish.category===state.category).map((dish)=>'<a class="dish" href="#dish/'+dish.id+'"><div><h3>'+dish.name+'</h3><p>'+dish.summary+'</p></div><span class="price">$'+dish.price+' <span aria-hidden="true">↗</span></span></a>').join('');
+  $('dishes').innerHTML=dishes.filter((dish)=>state.category==='all'||dish.category===state.category).map((dish)=>'<a class="dish" href="#dish/'+dish.id+'"><div><h3>'+dish.name+'</h3><p>'+dish.summary+'</p></div><span class="price">$'+dish.price+' <span aria-hidden="true">→</span></span></a>').join('');
 }
 for(const [id,label] of Object.entries(categories)){
   const button=choice('tabs',label,()=>{state.category=id;save();menu();});

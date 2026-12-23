@@ -17,7 +17,7 @@
 @media(max-width:420px){header,nav{gap:11px}#hero h1{font-size:15.5vw}#hero p{font-size:16px}}
 </style>
 <header><strong><a href="#home">Tide.</a></strong><nav><a href="#rooms">Suites</a><a href="#island">Island</a><a class="cta" href="#dates">Book a stay</a></nav></header>
-<main tabindex="-1"></main><footer><a href="/work/tide/">↖ PlatPrompt</a><span>Fictional retreat · Demo bookings only</span></footer>
+<main tabindex="-1"></main><footer><a href="/work/tide/">← PlatPrompt</a><span>Fictional retreat · Demo bookings only</span></footer>
 
 <script>
 const main=document.querySelector('main')
@@ -29,7 +29,7 @@ const day=86400000, today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangko
 const plus=(date,n)=>new Date(Date.parse(date)+day*n).toISOString().slice(0,10)
 const state=JSON.parse(sessionStorage.getItem('tide')||'null')||{room:0,start:today,end:plus(today,2),guests:2}
 const save=()=>sessionStorage.setItem('tide',JSON.stringify(state))
-const link=(url,title)=>'<a class="cta" href="#'+url+'">'+title+' ↗</a>'
+const link=(url,title)=>'<a class="cta" href="#'+url+'">'+title+' →</a>'
 function render(){
  let view=location.hash.slice(1)||'home'
  if(view==='guest'&&!state.dated)view='dates'
@@ -38,13 +38,13 @@ function render(){
  const summary=name+' · '+state.start+' to '+state.end+' · '+state.guests+' guests · ฿'+(nights*price).toLocaleString('en')
  let html=''
  if(view==='home')html='<section id="hero"><picture><source media="(max-width: 720px)" srcset="shore-small.webp"><img fetchpriority="high" src="shore.webp" alt=""></picture><div><small>Koh Lanta &nbsp; / &nbsp; Thailand</small><h1>Keep island<br><i>time.</i></h1><p>Three quiet suites, a cove to yourself and long breakfasts under the palms.</p>'+link('rooms','Find your suite')+'</div></section>'
- else if(view==='rooms')html='<section><small>01 / Suites</small><h2>Choose your view.</h2><div class="rooms">'+rooms.map(([label,d,p],i)=>'<article>'+photo(i)+'<h3>'+label+'</h3><p>'+d+'</p><p>฿'+p.toLocaleString('en')+' / night</p><button data-room="'+i+'">Stay in '+label+' ↗</button></article>').join('')+'</div></section>'
+ else if(view==='rooms')html='<section><small>01 / Suites</small><h2>Choose your view.</h2><div class="rooms">'+rooms.map(([label,d,p],i)=>'<article>'+photo(i)+'<h3>'+label+'</h3><p>'+d+'</p><p>฿'+p.toLocaleString('en')+' / night</p><button data-room="'+i+'">Stay in '+label+' →</button></article>').join('')+'</div></section>'
  else {
  let content=''
  if(view==='island')content='<h2>At the cove.</h2><p>Start the day on the east terrace. Borrow a paddleboard at sunrise and walk to the village for lunch.</p><h3>Arriving by boat</h3><p>Our imaginary pier is a short stroll from the suites. Check-in from 3 pm. Depart by 11 am.</p>'+link('rooms','View suites')
- else if(view==='guest')content='<a class="back" href="#dates">← Edit dates</a><h2>Guest details</h2><p>'+summary+'</p><form><label>Guest alias · use a fictional name<input required maxlength="36" pattern=".*\\S.*" autocomplete="off"></label><label>Arrival<select><option>15:00 – 17:00</option><option>17:00 – 19:00</option><option>After 19:00</option></select></label><p>This demo sends nothing and takes no payment.</p><button>Confirm demo stay ↗</button></form>'
+ else if(view==='guest')content='<a class="back" href="#dates">← Edit dates</a><h2>Guest details</h2><p>'+summary+'</p><form><label>Guest alias · use a fictional name<input required maxlength="36" pattern=".*\\S.*" autocomplete="off"></label><label>Arrival<select><option>15:00 – 17:00</option><option>17:00 – 19:00</option><option>After 19:00</option></select></label><p>This demo sends nothing and takes no payment.</p><button>Confirm demo stay →</button></form>'
  else if(view==='confirmed')content='<small>Demo confirmation</small><h2>See you by<br>the sea.</h2><p id="receipt"></p><p>No room has been reserved or charged.</p>'+link('rooms','Explore another stay')
- else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><button>Guest details ↗</button></form>'
+ else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><button>Guest details →</button></form>'
  html='<section class="side"><div>'+content+'</div>'+photo(view==='island'?0:state.room)+'</section>'
  }
  document.body.classList.toggle('arrival',view==='home')

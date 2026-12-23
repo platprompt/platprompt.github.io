@@ -59,7 +59,7 @@ h1{font-size:clamp(53px,7.1vw,105px);margin-bottom:17px}h2{font-size:clamp(33px,
 </style>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="header"><div class="wrap"><a class="logo" href="#home" aria-label="Kindred home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 5v20m17-20L6 19m6-5 11 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="23" cy="5" r="2" fill="currentColor"/></svg>kindred</a><nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#team">Our team</a></nav><a class="button" href="#book">Book a visit ↗</a></div></header>
+<header class="header"><div class="wrap"><a class="logo" href="#home" aria-label="Kindred home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 5v20m17-20L6 19m6-5 11 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="23" cy="5" r="2" fill="currentColor"/></svg>kindred</a><nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#team">Our team</a></nav><a class="button" href="#book">Book a visit →</a></div></header>
 <main id="content" tabindex="-1">
 <section data-view="home">
   <div class="studio wrap">
@@ -71,7 +71,7 @@ h1{font-size:clamp(53px,7.1vw,105px);margin-bottom:17px}h2{font-size:clamp(33px,
       <p class="caption">Kindred Dental Studio</p>
       <h1 tabindex="-1">Feel at ease.</h1>
       <p class="lead">A neighborhood dental studio where you have time to ask questions and know what to expect.</p>
-      <div class="actions"><a href="#book" class="button">Book a visit <span aria-hidden="true">↗</span></a><a href="#services" class="button soft">Explore services</a></div>
+      <div class="actions"><a href="#book" class="button">Book a visit <span aria-hidden="true">→</span></a><a href="#services" class="button soft">Explore services</a></div>
     </div>
   </div>
   <div class="home-links"><div class="wrap">
@@ -101,7 +101,7 @@ h1{font-size:clamp(53px,7.1vw,105px);margin-bottom:17px}h2{font-size:clamp(33px,
 <section class="page wrap" data-view="review" hidden><p class="caption">Appointment demo</p><h1 tabindex="-1">Review your visit.</h1><div class="summary"><h3>Kindred Dental Studio</h3><dl id="review-details"></dl><p class="note">This confirms a sample appointment in this browser only.</p><div class="actions"><button class="button" id="confirm" type="button">Confirm demo visit</button><a class="text-link" href="#book">Edit visit</a></div></div></section>
 <section class="page wrap" data-view="confirmed" hidden><p class="caption">Demo visit confirmed</p><h1 tabindex="-1">You’re all set.</h1><div class="summary"><h3>Appointment summary</h3><dl id="confirmed-details"></dl><p class="note">Your sample appointment is saved in this browser.</p><div class="actions"><a class="button" href="#home">Back to home</a><button class="button soft" id="reset" type="button">Book another demo</button></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><span>Kindred · Fictional dental studio demo</span><a href="/work/kindred/">Back to project ↗</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Kindred · Fictional dental studio demo</span><a href="/work/kindred/">Back to project →</a></div></footer>
 <script>
 const services=[
  {id:'new',name:'New patient visit',description:'An introductory appointment with time to meet the dental team and discuss what to expect.'},
@@ -142,7 +142,7 @@ try{
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 const complete=()=>available(state.date).includes(state.time);
 $('team-list').innerHTML=people.map((person)=>'<article class="profile"><span class="initials" aria-hidden="true">'+person.initials+'</span><div><h3>'+person.name+'</h3><strong>'+person.role+'</strong><p>'+person.blurb+'</p></div></article>').join('');
-$('services-list').innerHTML=services.map((service)=>'<article class="service"><div><h3>'+service.name+'</h3><p>'+service.description+'</p></div><a class="button soft" href="#book/'+service.id+'">Choose visit<span aria-hidden="true">↗</span></a></article>').join('');
+$('services-list').innerHTML=services.map((service)=>'<article class="service"><div><h3>'+service.name+'</h3><p>'+service.description+'</p></div><a class="button soft" href="#book/'+service.id+'">Choose visit<span aria-hidden="true">→</span></a></article>').join('');
 for(const [index,link] of [...$('services-list').querySelectorAll('a')].entries()) link.setAttribute('aria-label','Choose '+services[index].name.toLowerCase());
 function summary(id){
   const visit=services.find((service)=>service.id===state.visit).name;

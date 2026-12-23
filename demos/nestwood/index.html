@@ -68,7 +68,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;padding:0;width:min(100
       <span class="eyebrow">Furniture &amp; objects</span>
       <h1 id="title">Room to<br><em>slow down.</em></h1>
       <p>Generous shapes, honest materials, and a softer place to land.</p>
-      <a class="cta" href="#collection">Explore the collection <span aria-hidden="true">↘</span></a>
+      <a class="cta" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
     </div>
     <figure class="hero-image"><img src="field-chair.webp" srcset="field-chair-small.webp 690w, field-chair.webp 1180w" sizes="(max-width:720px) calc(100vw - 32px), 57vw" alt="Sunlight falls across a deep upholstered armchair and matching ottoman" width="1180" height="1770" fetchpriority="high"><figcaption>Field Chair · Lounge seating</figcaption></figure>
   </section>
@@ -78,7 +78,7 @@ dialog{background:var(--paper);color:var(--ink);border:0;padding:0;width:min(100
     <noscript>Field Chair · $840 / Mesa Table · $620 / Husk Lamp · $295. Enable JavaScript to choose a finish and use the demo bag.</noscript>
   </section>
 </main>
-<footer class="wrap"><span>NESTWOOD is a portfolio demo. No payments are taken.</span><a href="/work/nestwood/">Project notes ↗</a></footer>
+<footer class="wrap"><span>NESTWOOD is a portfolio demo. No payments are taken.</span><a href="/work/nestwood/">Project notes →</a></footer>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <script>
 const products = [
@@ -216,7 +216,7 @@ function showOrder() {
   open('Order summary',body + '<button type="button" class="primary" id="continue">Back to collection</button>');
   dialog.querySelector('#continue').onclick = finishBrowsing;
 }
-document.querySelector('#items').innerHTML = products.map(product => '<button type="button" class="item" data-product="' + product.id + '">' + art(product) + '<span class="item-copy"><strong>' + product.name + '</strong><span class="price">' + money.format(product.price) + '</span><small>' + product.type + '</small><span class="arrow" aria-hidden="true">↗</span></span></button>').join('');
+document.querySelector('#items').innerHTML = products.map(product => '<button type="button" class="item" data-product="' + product.id + '">' + art(product) + '<span class="item-copy"><strong>' + product.name + '</strong><span class="price">' + money.format(product.price) + '</span><small>' + product.type + '</small><span class="arrow" aria-hidden="true">→</span></span></button>').join('');
 document.querySelectorAll('[data-product]').forEach(button => button.onclick = () => navigate('product-' + button.dataset.product));
 bag.onclick = () => navigate('bag');
 dialog.addEventListener('cancel',event => {event.preventDefault();goBack();});

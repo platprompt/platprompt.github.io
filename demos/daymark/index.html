@@ -112,7 +112,7 @@
       Array.from(city.options).forEach(o=>{
         city.value=o.value;refresh()
         const b=document.createElement('button')
-        b.textContent=o.text+'  ·  '+find('output').textContent+'  ↗'
+        b.textContent=o.text+'  ·  '+find('output').textContent+'  →'
         b.onclick=()=>{city.value=o.value;refresh();location.hash='calculator'}
         extra.append(b)
       })
