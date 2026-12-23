@@ -134,6 +134,12 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
   const status = details.querySelector(".prompt-status");
   let state = "idle";
 
+  function openLinkedPrompt() {
+    if (location.hash === "#prompt") details.open = true;
+  }
+  window.addEventListener("hashchange", openLinkedPrompt);
+  openLinkedPrompt();
+
   document.querySelector("[data-prompt-jump]")?.addEventListener("click", () => {
     details.open = true;
     details.querySelector("summary").focus({ preventScroll: true });
