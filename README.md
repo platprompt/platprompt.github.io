@@ -54,6 +54,10 @@
 | **Education** · Browse design courses, enrol and try the first lesson. | **Group training** · Explore a class schedule, reserve a place and cancel it. |
 | [Live demo →](https://platprompt.github.io/demos/fieldwork/) · [Prompt](prompts/fieldwork.txt) · [Source](demos/fieldwork/index.html) | [Live demo →](https://platprompt.github.io/demos/tempo/) · [Prompt](prompts/tempo.txt) · [Source](demos/tempo/index.html) |
 
+## Research
+
+[Compare Thai and English SEO writing](https://platprompt.github.io/research/writing/) across four models and four fictional briefs. Switch the article language and task independently. Only aggregate results are published here.
+
 ## How the demos work
 
 The gallery runs on static HTML, CSS and JavaScript. Knotroom uses interactive 3D rendering, Daymark maps solar position and Pulse exports local sample data. The other demos pair photography with practical flows such as filtering a listing, booking a table or editing a basket. Browse the [demo folders](demos/) for local assets and photo credits.
