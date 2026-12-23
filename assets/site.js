@@ -1,35 +1,37 @@
-for (const image of document.querySelectorAll(".cover img")) {
-  const original = new URL(image.src);
-  let retries = 0;
-  let timer;
-  function retry() {
-    if (timer || image.naturalWidth) return;
-    if (retries >= 2) {
+for (const image of document.querySelectorAll(".cover img[data-backup]")) {
+  const primary = image.src;
+  const backup = new URL(image.dataset.backup, location.href).href;
+  function recover() {
+    if (image.naturalWidth || !image.complete) return;
+    if (image.src === primary) {
+      image.loading = "eager";
+      image.src = backup;
+    } else {
       image.hidden = true;
-      return;
     }
-    timer = setTimeout(() => {
-      timer = undefined;
-      if (image.naturalWidth) return;
-      const src = new URL(original);
-      src.searchParams.set("retry", String(++retries));
-      image.src = src.href;
-    }, retries ? 2100 : 400);
   }
-  image.addEventListener("load", () => {
-    clearTimeout(timer);
-    timer = undefined;
-    image.hidden = false;
-  });
-  image.addEventListener("error", retry);
+  image.addEventListener("load", () => { image.hidden = false; });
+  image.addEventListener("error", recover);
   window.addEventListener("online", () => {
     if (!image.naturalWidth && image.complete) {
-      retries = 0;
-      retry();
+      image.hidden = false;
+      image.src = primary;
     }
   });
-  if (image.complete && !image.naturalWidth) retry();
+  recover();
 }
+
+window.addEventListener("load", async () => {
+  if (navigator.connection?.saveData) return;
+  const pending = [...document.querySelectorAll(".work-card img[loading=lazy]")];
+  while (pending.length) {
+    await Promise.allSettled(pending.splice(0, 5).map(image => {
+      image.fetchPriority = "low";
+      image.loading = "eager";
+      return image.decode();
+    }));
+  }
+}, { once: true });
 
 const canvas = document.querySelector(".hero-wave");
 if (canvas) drawHero(canvas);
