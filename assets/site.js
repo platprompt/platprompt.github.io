@@ -63,7 +63,7 @@ function drawHero(canvas) {
     });
     refresh();
     document.querySelector(".hero").after(bar);
-  } else style = 0;
+  } else style = options.indexOf("Veil");
 
   function rounded(compact) {
     const ink = context.createLinearGradient(0, 0, 1440, 0);
