@@ -8,15 +8,57 @@
 <style>
 :root{--paper:#f7f3e6;--ink:#273c2d;--muted:#505f49;--green:#284b38;--rule:#bebfac;--sage:#dce2c8;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,sans-serif}html{scroll-behavior:smooth}img,svg{display:block}.wrap{width:min(1120px,calc(100% - 72px));margin:auto}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #9b4c2b;outline-offset:4px}.top{min-height:77px;display:flex;justify-content:space-between;align-items:center;gap:19px;border-bottom:1px solid var(--rule)}.brand{display:inline-flex;align-items:center;gap:8px;font:700 33px/.9 var(--serif);letter-spacing:-.075em}.brand svg{width:27px;height:30px}.top nav{display:flex;align-items:center;gap:26px}.top nav>a{font-size:14px}.save-link{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--green);padding:3px 0}.save-link svg{width:14px;height:16px}.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.saved-count{font-size:11px;background:#e5e8d1;padding:1px 5px;min-width:18px;text-align:center}
-.hero{display:grid;grid-template-columns:1fr .92fr;align-items:stretch;margin-top:20px;border-bottom:1px solid var(--rule)}.hero-copy{padding:50px 24px 46px 0;align-self:center}.eyebrow{font:700 10px/1.35 Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0 0 18px}.hero h1{font:400 clamp(54px,7.1vw,105px)/.87 var(--serif);letter-spacing:-.082em;margin:0 0 23px}.hero h1 em{display:block;font-weight:400;color:#536d45}.hero-copy p:last-child{max-width:35ch;color:var(--muted);font-size:16px;margin:0}.plate{margin:0;background-color:#dbe0c5;background-image:radial-gradient(ellipse at 50% 50%,#f2efda 0%,transparent 71%),linear-gradient(#576d4624 1px,transparent 1px),linear-gradient(90deg,#576d4624 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #b1bc9a;border-bottom:0;min-height:340px}.plate:before{content:"";width:56%;aspect-ratio:1;border:1px solid #667a4e77;border-radius:50%;position:absolute}.plate:after{content:"";position:absolute;inset:11px;border:1px solid #53674755;pointer-events:none}.plate img{width:min(95%,420px);max-height:395px;object-fit:contain;filter:drop-shadow(9px 10px 8px #354a3530);z-index:1}.plate figcaption{position:absolute;left:23px;bottom:19px;font:italic 14px var(--serif);z-index:2}.plate-mark{position:absolute;right:22px;top:22px;width:32px;height:32px;z-index:2;color:#5a744c}
-.finder{position:relative;scroll-margin-top:15px;margin-top:20px;padding:19px 23px 22px;background:var(--green);color:#fbf6e6;display:grid;grid-template-columns:.82fr 1fr 1fr auto;align-items:end;gap:18px}.finder h2{font:400 24px/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 7px}.finder label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.05em}.finder select{width:100%;min-height:43px;background:#f8f3e4;color:var(--ink);border:1px solid #a4b490;border-radius:0;padding:7px 30px 7px 10px}.finder .reset{background:transparent;color:#fbf6e6;border:1px solid #a4b490;min-height:43px;padding:7px 12px}.finder select:focus-visible,.finder button:focus-visible{outline-color:#ead8a0}.finder .reset:hover{background:#385c43}
-.results{padding:35px 0 55px}.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}.result-head h2{font:400 clamp(29px,4vw,44px)/1 var(--serif);letter-spacing:-.052em;margin:0}.result-head p{margin:0;color:var(--muted);font-size:13px}.row{display:grid;grid-template-columns:98px minmax(0,1fr) minmax(104px,.55fr) minmax(82px,.45fr) 39px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule)}.row:hover{background:#e9ebd9}.row-photo{display:grid;place-items:center;background:#e5e8d1;height:75px}.row-photo img{height:75px;width:75px;object-fit:contain}.row strong{display:block;font:400 27px/1.1 var(--serif);letter-spacing:-.04em}.row em{display:block;font:italic 13px/1.4 var(--serif);color:var(--muted);margin-top:3px}.row-meta{font-size:13px;color:var(--muted)}.row-meta b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}.row-open{justify-self:end;font-size:22px}.empty{padding:23px 0;color:var(--muted);margin:0}
+main{display:block}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#233528;color:#f9f3e0;min-height:clamp(375px,37vw,550px);display:grid;align-items:center;margin-top:14px}
+.hero-copy{width:min(1120px,calc(100% - 72px));margin:0 auto;position:relative;z-index:2;padding:44px 0 57px}
+.eyebrow{font:700 10px/1.35 Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#d1d7ae;margin:0 0 19px}
+.hero h1{font:400 clamp(55px,7vw,107px)/.89 var(--serif);letter-spacing:-.076em;margin:0 0 19px;max-width:10ch}
+.hero h1 em{display:block;font-weight:400;color:#e1e4b9}
+.hero-copy p:last-child{max-width:36ch;color:#f0ead6;font-size:15px;margin:0}
+.plate{position:absolute;inset:0;margin:0;z-index:0;background:#26362b}
+.plate img{position:absolute;inset:0 0 0 auto;width:75%;height:100%;object-fit:cover;object-position:center 49%}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#233528 17%,#233528f5 29%,#233528a6 47%,#182a1e1f 72%),linear-gradient(0deg,#17261b9c,transparent 37%);pointer-events:none}
+.plate figcaption{position:absolute;right:max(36px,calc((100vw - 1120px)/2));bottom:42px;background:#f4edda;color:#283d2e;padding:7px 11px;font:italic 13px var(--serif);z-index:1}
+.finder{position:relative;scroll-margin-top:14px;margin-top:-21px;padding:16px 20px 17px;background:#f0eddf;color:var(--ink);display:grid;grid-template-columns:.89fr 1fr 1fr auto;align-items:end;gap:17px;border:1px solid #aeb29c;box-shadow:0 4px 14px #273c2d14;z-index:3}
+.finder h2{font:400 25px/1.05 var(--serif);letter-spacing:-.037em;margin:0 0 8px}
+.finder label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.04em}
+.finder select{width:100%;min-height:42px;background:#faf6eb;color:var(--ink);border:1px solid #afb39c;border-radius:0;padding:7px 25px 7px 9px}
+.finder .reset{background:transparent;color:var(--green);border:1px solid #afb39c;min-height:42px;padding:7px 12px}
+.finder .reset:hover{background:#e1e5d1}
+.results{padding:35px 0 52px}
+.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.result-head h2{font:400 clamp(29px,4vw,44px)/1 var(--serif);letter-spacing:-.052em;margin:0}
+.result-head p{margin:0;color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:116px minmax(0,1fr) minmax(185px,.8fr) 33px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule);transition:background .18s}
+.row:hover,.row:focus-visible{background:#eaecdb}
+.row-photo{display:block;background:#dce2cc;height:90px;overflow:hidden}
+.row-photo img{height:100%;width:100%;object-fit:cover;object-position:var(--crop,center);transition:transform .4s}
+.row:hover img,.row:focus-visible img{transform:scale(1.07)}
+.row strong{display:block;font:400 27px/1.1 var(--serif);letter-spacing:-.04em}
+.row em{display:block;font:italic 13px/1.4 var(--serif);color:var(--muted);margin-top:3px}
+.row-traits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row-meta{font-size:13px;color:var(--muted)}
+.row-meta b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.row-open{justify-self:end;font-size:21px;transition:transform .2s}
+.row:hover .row-open,.row:focus-visible .row-open{transform:translate(3px,-3px)}
+.empty{padding:23px 0;color:var(--muted);margin:0}
 footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;padding:18px 0 26px;color:var(--muted);font-size:13px}footer a{font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;top:3px;left:5px;background:var(--paper);padding:9px;z-index:3}
-dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px solid var(--rule);padding:0;background:var(--paper);color:var(--ink);box-shadow:0 18px 70px #17261c6b}dialog::backdrop{background:#17261ca8}.panel{padding:clamp(18px,4vw,32px)}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:12px}.panel h2{font:400 37px/1 var(--serif);letter-spacing:-.055em;margin:0}.panel .latin{margin:3px 0 0;color:var(--muted);font:italic 15px var(--serif)}.close{background:transparent;border:1px solid var(--rule);min-width:42px;min-height:42px;font-size:22px}.close:hover{background:#e5e8d1}.detail-art{background:#dfe4cc;width:100%;height:180px;object-fit:contain}.care{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0;border-block:1px solid var(--rule);padding:10px 0}.care dt{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.12em}.care dd{margin:5px 0 0;color:var(--muted)}.primary{display:block;width:100%;text-align:center;background:var(--green);color:#fff9e9;border:0;padding:12px;font-weight:700}.primary:hover{background:#385c43}.panel .row{grid-template-columns:68px 1fr auto;gap:11px}.panel .row-photo,.panel .row-photo img{width:68px;height:61px}.panel .row strong{font-size:22px}
-@media(max-width:720px){.wrap{width:calc(100% - 32px)}.top{min-height:65px}.top nav{gap:15px}.top nav>a{font-size:13px}.hero-copy{padding:25px 0 25px}.hero{display:flex;flex-direction:column;margin-top:6px}.hero h1{font-size:clamp(55px,13.2vw,81px);margin-bottom:14px}.hero-copy .eyebrow{margin-bottom:12px}.plate{min-height:0;aspect-ratio:1.65}.plate img{width:70%;height:100%;position:absolute;inset:0;margin:auto}.plate:before{width:42%}.plate-mark{width:24px;height:24px}.plate figcaption{font-size:12px}.finder{grid-template-columns:1fr 1fr;gap:11px;align-items:end;padding:13px;margin-top:15px}.finder h2{grid-column:1/-1;margin:0}.finder .reset{grid-column:1/-1;justify-self:start;min-height:34px;padding:5px 10px}.results{padding:27px 0 36px}.row{grid-template-columns:64px minmax(0,1fr) auto 17px;gap:8px}.row-photo,.row-photo img{width:64px;height:63px}.row strong{font-size:21px}.row-meta{font-size:11px}.row-meta:nth-last-child(2){display:none}.row-open{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:720px){.finder select{font-size:13px;padding-right:14px}.top nav>a,.save-link{min-height:44px;display:inline-flex;align-items:center}}
-@media(max-width:350px){.finder{grid-template-columns:1fr}.finder .reset,.finder h2{grid-column:auto}}
+dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px solid var(--rule);padding:0;background:var(--paper);color:var(--ink);box-shadow:0 18px 70px #17261c6b}dialog::backdrop{background:#17261ca8}.panel{padding:clamp(18px,4vw,32px)}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:12px}.panel h2{font:400 37px/1 var(--serif);letter-spacing:-.055em;margin:0}.panel .latin{margin:3px 0 0;color:var(--muted);font:italic 15px var(--serif)}.close{background:transparent;border:1px solid var(--rule);min-width:42px;min-height:42px;font-size:22px}.close:hover{background:#e5e8d1}.detail-art{background:#3b513b;width:100%;height:clamp(145px,28vh,240px);object-fit:cover;object-position:var(--crop,center)}.care{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0;border-block:1px solid var(--rule);padding:10px 0}.care dt{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.12em}.care dd{margin:5px 0 0;color:var(--muted)}.primary{display:block;width:100%;text-align:center;background:var(--green);color:#fff9e9;border:0;padding:12px;font-weight:700}.primary:hover{background:#385c43}.panel .row{grid-template-columns:68px 1fr auto;gap:11px}.panel .row-photo{width:68px;height:61px}.panel .row strong{font-size:22px}
+@media(max-width:720px){
+  .wrap,.hero-copy{width:calc(100% - 32px)}.top{min-height:62px}.top nav{gap:15px}.top nav>a{font-size:13px}
+  .top nav>a,.save-link{min-height:44px;display:inline-flex;align-items:center}
+  .hero{min-height:0;margin-top:0}.hero-copy{padding:37px 7px 68px}.hero h1{font-size:clamp(45px,12vw,79px);margin-bottom:14px}
+  .hero-copy .eyebrow{margin-bottom:12px}.plate img{width:100%;object-position:center 49%}
+  .plate:after{background:linear-gradient(90deg,#182e20f0,#1d3122bc 54%,#17271b45),linear-gradient(0deg,#17261bc0,transparent 38%)}
+  .plate figcaption{font-size:11px;right:16px;bottom:32px;padding:4px 7px}
+  .finder{grid-template-columns:1fr 1fr;gap:9px 11px;align-items:end;padding:12px;margin-top:-16px}.finder h2{grid-column:1/-1;margin:0}
+  .finder .reset{grid-column:1/-1;justify-self:start;min-height:36px;padding:5px 9px}
+  .finder select{font-size:13px;padding-right:14px}
+  .results{padding:24px 0 36px}.row{grid-template-columns:68px minmax(0,1fr) auto 14px;gap:8px}.row-photo{height:66px}
+  .row strong{font-size:21px}.row-traits{display:block}.row-meta{font-size:11px}.row-meta:nth-child(2){display:none}.row-open{font-size:15px}
+}
+@media(max-width:350px){.finder{grid-template-columns:1fr}.finder .reset,.finder h2{grid-column:auto}.row{grid-template-columns:60px minmax(0,1fr) 14px}.row-traits{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -25,22 +67,21 @@ dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px soli
   <a class="brand" href="./index.html" aria-label="Sprig home"><svg viewBox="0 0 28 34" fill="none" aria-hidden="true"><path d="M14 33C14 21 12 15 14 5M14 23C7 24 2 20 2 12c7 0 11 4 12 11Zm0-7C14 7 19 2 26 1c0 8-4 14-12 15Zm0 13c1-7 6-10 12-10-1 7-5 11-12 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Sprig</a>
   <nav aria-label="Main navigation"><a href="#finder">Plant finder</a><a class="save-link" href="#saved" data-view="saved"><svg viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M3 2h10v14l-5-4-5 4V2Z" stroke="currentColor" stroke-width="1.5"/></svg>Saved <span class="saved-count" id="saved-count">0</span></a></nav>
 </header>
-<main class="wrap">
+<main>
   <section class="hero" aria-labelledby="title">
     <div class="hero-copy"><p class="eyebrow">An indoor plant field guide</p><h1 id="title">Find a plant <em>for your space.</em></h1><p>Pick the light in your room and the care you can give. We’ll narrow the field.</p></div>
     <figure class="plate">
-      <img src="monstera.svg" alt="Botanical illustration of a Swiss cheese plant with split, veined leaves" width="400" height="400">
-      <svg class="plate-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="7"/><path d="M16 0v8m0 16v8M0 16h8m16 0h8M5 5l6 6m10 10 6 6M5 27l6-6m10-10 6-6"/></svg>
-      <figcaption>Monstera deliciosa</figcaption>
+      <img src="leaf-macro.webp" srcset="leaf-macro-small.webp 540w, leaf-macro.webp 880w" sizes="(max-width:720px) 100vw, 75vw" alt="Close-up of a green monstera leaf showing its veins and natural openings" width="880" height="1320" fetchpriority="high">
+      <figcaption>Monstera · Leaf detail</figcaption>
     </figure>
   </section>
-  <form class="finder" id="finder" aria-labelledby="finder-title">
+  <form class="wrap finder" id="finder" aria-labelledby="finder-title">
     <h2 id="finder-title">Match your room</h2>
     <div><label for="light">Available light</label><select id="light"><option value="">Any light</option><option value="low">Low light</option><option value="medium">Medium indirect</option><option value="bright">Bright indirect</option></select></div>
     <div><label for="care">Care routine</label><select id="care"><option value="">Any routine</option><option value="easy">Low maintenance</option><option value="regular">Regular attention</option></select></div>
     <button type="reset" class="reset">Clear filters</button>
   </form>
-  <section class="results" aria-labelledby="results-title">
+  <section class="wrap results" aria-labelledby="results-title">
     <div class="result-head"><h2 id="results-title">Your matches</h2><p id="result-count" role="status" aria-atomic="true"></p></div>
     <div id="results"></div>
     <noscript>Swiss Cheese Plant · Golden Pothos · Prayer Plant · ZZ Plant · Snake Plant. Enable JavaScript to filter and save plants.</noscript>
@@ -50,11 +91,11 @@ dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px soli
 <dialog id="detail" aria-labelledby="dialog-title"></dialog>
 <script>
 const plants = [
-  {id:'monstera', name:'Swiss Cheese Plant', latin:'Monstera deliciosa', lights:['medium','bright'], care:'regular', summary:'A climbing plant with large, split leaves and room to grow.', water:'Water when the top few centimetres of potting mix feel dry.'},
-  {id:'pothos', name:'Golden Pothos', latin:'Epipremnum aureum', lights:['medium','bright'], care:'easy', summary:'A trailing vine with heart-shaped leaves and golden variegation.', water:'Let the top of the mix dry between waterings.'},
-  {id:'prayer', name:'Prayer Plant', latin:'Maranta leuconeura', lights:['medium','bright'], care:'regular', summary:'Striped leaves fold upward in the evening. Keep it out of direct sun.', water:'Keep the mix lightly moist and let excess water drain freely.'},
-  {id:'zz', name:'ZZ Plant', latin:'Zamioculcas zamiifolia', lights:['low','medium','bright'], care:'easy', summary:'Glossy upright stems make a compact silhouette. Growth is slower in low light.', water:'Let the mix dry well before watering again.'},
-  {id:'snake', name:'Snake Plant', latin:'Dracaena trifasciata', lights:['low','medium','bright'], care:'easy', summary:'Tall, banded leaves suit a narrow floor or shelf footprint.', water:'Allow the mix to dry out between waterings.'}
+  {id:'monstera', crop:'38% center', name:'Swiss Cheese Plant', latin:'Monstera deliciosa', lights:['medium','bright'], care:'regular', summary:'A climbing plant with large, split leaves and room to grow.', water:'Water when the top few centimetres of potting mix feel dry.'},
+  {id:'pothos', crop:'center 42%', name:'Golden Pothos', latin:'Epipremnum aureum', lights:['medium','bright'], care:'easy', summary:'A trailing vine with heart-shaped leaves and golden variegation.', water:'Let the top of the mix dry between waterings.'},
+  {id:'prayer', crop:'center 45%', name:'Prayer Plant', latin:'Maranta leuconeura', lights:['medium','bright'], care:'regular', summary:'Striped leaves fold upward in the evening. Keep it out of direct sun.', water:'Keep the mix lightly moist and let excess water drain freely.'},
+  {id:'zz', crop:'49% 38%', name:'ZZ Plant', latin:'Zamioculcas zamiifolia', lights:['low','medium','bright'], care:'easy', summary:'Glossy upright stems make a compact silhouette. Growth is slower in low light.', water:'Let the mix dry well before watering again.'},
+  {id:'snake', crop:'center 34%', name:'Snake Plant', latin:'Dracaena trifasciata', lights:['low','medium','bright'], care:'easy', summary:'Tall, banded leaves suit a narrow floor or shelf footprint.', water:'Allow the mix to dry out between waterings.'}
 ];
 const lightLabel = {low:'Low', medium:'Medium', bright:'Bright'};
 const careLabel = {easy:'Low maintenance', regular:'Regular attention'};
@@ -77,8 +118,8 @@ function lightRange(plant) {
   return lightLabel[plant.lights[0]] + ' to ' + lightLabel[plant.lights.at(-1)].toLowerCase() + ' indirect';
 }
 function row(plant, compact = false) {
-  const traits = '<span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span>';
-  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '.svg" alt="" width="75" height="75"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">↗</span></a>';
+  const traits = '<span class="row-traits"><span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span></span>';
+  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '-thumb.webp" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">↗</span></a>';
 }
 function updateResults() {
   const matches = plants.filter(plant => (!light.value || plant.lights.includes(light.value)) && (!care.value || plant.care === care.value));
@@ -108,7 +149,7 @@ function renderRoute() {
   const view = location.hash.slice(1);
   const plant = plants.find(item => view === 'plant-' + item.id);
   if (plant) {
-    showPanel(plant.name, '<p class="latin">' + plant.latin + '</p>', '<img class="detail-art" src="' + plant.id + '.svg" alt="Botanical drawing of ' + plant.name + '"><p>' + plant.summary + '</p><dl class="care"><div><dt>Light</dt><dd>' + lightRange(plant) + '</dd></div><div><dt>Care</dt><dd>' + careLabel[plant.care] + '</dd></div></dl><p>' + plant.water + '</p><button type="button" class="primary" id="toggle-save"></button>');
+    showPanel(plant.name, '<p class="latin">' + plant.latin + '</p>', '<img class="detail-art" src="' + plant.id + '.webp" alt="' + plant.name + '" style="--crop:' + plant.crop + '"><p>' + plant.summary + '</p><dl class="care"><div><dt>Light</dt><dd>' + lightRange(plant) + '</dd></div><div><dt>Care</dt><dd>' + careLabel[plant.care] + '</dd></div></dl><p>' + plant.water + '</p><button type="button" class="primary" id="toggle-save"></button>');
     const button = dialog.querySelector('#toggle-save');
     function updateButton() {
       const isSaved = saved.includes(plant.id);

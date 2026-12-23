@@ -6,8 +6,42 @@
 <meta name="theme-color" content="#131513">
 <title>Tempo — Group training club</title>
 <style>
-:root{color-scheme:dark;--ink:#131513;--paper:#f2f2e7;--dim:#bdbfb3;--line:#404338;--volt:#dcff54;--blue:#a8d9ff;font-family:system-ui,sans-serif;background:var(--ink);color:var(--paper)}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:4px}button:disabled{opacity:.58;cursor:default}.wrap{width:min(1280px,calc(100% - 112px));margin:auto}.bar{border-bottom:1px solid var(--line)}header{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:24px}.logo{font-size:33px;font-weight:950;letter-spacing:-.1em;font-style:italic;line-height:1}.logo span{color:var(--volt)}nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:700}nav a[aria-current]{color:var(--volt)}.btn{border:1px solid var(--volt);display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--volt);color:var(--ink);min-height:48px;padding:0 19px;font-weight:850;font-size:14px}.btn:hover{background:#edff9e}.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.ghost:hover{color:var(--ink);background:var(--paper)}.hero{display:grid;grid-template-columns:.88fr 1.12fr;align-items:center;min-height:579px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero-copy{z-index:1;padding:55px 0 56px}.label{font:750 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--volt);margin:0 0 20px}.label i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:8px;transform:skew(-13deg)}h1,h2,h3,p{margin:0}h1,h2{font-weight:950;letter-spacing:-.075em;line-height:.91}h1{font-size:clamp(67px,7.65vw,117px);text-transform:uppercase}.hero h1 em{font-weight:900;color:var(--volt)}.intro{max-width:365px;font-size:17px;color:var(--dim);line-height:1.55;margin:24px 0 25px}.hero-art{display:block;height:auto;width:113%;margin-left:-10%;align-self:center;overflow:visible}.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.band a{padding:24px 19px 24px 0;display:flex;align-items:center;gap:13px;border-right:1px solid var(--line);font-size:17px;font-weight:850}.band a+a{padding-left:22px}.band a:last-child{border:0}.band a:hover{color:var(--volt)}.band b{font:700 11px ui-monospace,monospace;color:var(--volt)}.band span{margin-left:auto}.section{padding:58px 0 70px;min-height:480px}.section h1{font-size:clamp(52px,8vw,100px)}h2{font-size:clamp(34px,5vw,66px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:26px}.section p:not(.label){color:var(--dim);line-height:1.55}.sub{margin:14px 0 25px}.days,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:transparent;border:1px solid var(--line);padding:9px 14px;min-height:44px;font-size:14px}.chip[aria-pressed="true"]{background:var(--volt);color:var(--ink);border-color:var(--volt);font-weight:800}.chip:hover:not([aria-pressed="true"]){border-color:var(--volt)}.schedule-row{border-top:1px solid var(--line);display:grid;grid-template-columns:104px 1fr 165px auto;gap:18px;align-items:center;padding:18px 0}.schedule-row:last-child{border-bottom:1px solid var(--line)}.time{font:750 14px ui-monospace,monospace;color:var(--volt)}.schedule-row h3{font-size:24px;letter-spacing:-.04em}.schedule-row p{font-size:14px}.coach-link{text-decoration:underline;text-underline-offset:4px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.card{border:1px solid var(--line);padding:25px}.card h3{font-size:27px;margin:15px 0 7px}.card .btn{margin-top:19px}.coach-art{width:100%;height:140px;display:block;background:var(--volt)}.back{display:inline-block;margin-bottom:24px;color:var(--volt);font-weight:750}.detail{max-width:690px}.detail .btn{margin-top:18px}.empty{padding:24px 0;border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim)}footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:22px 0}footer a{text-decoration:underline;text-underline-offset:4px}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:900px){.wrap{width:calc(100% - 54px)}.hero{min-height:480px}h1{font-size:clamp(58px,9vw,89px)}.hero-art{width:117%;margin-left:-14%}}@media(max-width:660px){.wrap{width:calc(100% - 32px)}header{min-height:0;padding:16px 0 10px;flex-wrap:wrap;gap:12px}.logo{font-size:29px}nav{order:3;width:100%;justify-content:space-between;gap:10px;min-height:42px}header>.btn{min-height:40px;padding:0 11px}.hero{display:block;min-height:0}.hero-copy{padding:37px 0 0}h1{font-size:clamp(56px,14vw,81px)}.label{margin-bottom:15px}.intro{margin:17px 0 20px;font-size:15px}.hero-art{width:106%;margin:-4px 0 -7px -3%;max-height:365px}.band a,.band a+a{padding:15px 6px;font-size:12px;gap:4px}.band a:first-child{padding-left:0}.band b{display:none}.section{padding:40px 0}.section-head{align-items:start}.cards{grid-template-columns:1fr}.schedule-row{grid-template-columns:1fr auto;gap:8px}.schedule-row>div:nth-child(2){grid-row:2;grid-column:1}.schedule-row .coach-link{grid-row:3}.schedule-row>.btn{grid-row:2/4;grid-column:2;align-self:center}.schedule-row .btn{padding:0 11px}footer .wrap{flex-wrap:wrap}}
+:root{color-scheme:dark;--ink:#131513;--paper:#f2f2e7;--dim:#bdbfb3;--line:#404338;--volt:#dcff54;--blue:#a8d9ff;font-family:system-ui,sans-serif;background:var(--ink);color:var(--paper)}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:4px}button:disabled{opacity:.58;cursor:default}.wrap{width:min(1280px,calc(100% - 112px));margin:auto}.bar{border-bottom:1px solid var(--line)}header{display:flex;justify-content:space-between;align-items:center;min-height:82px;gap:24px}.logo{font-size:33px;font-weight:950;letter-spacing:-.1em;font-style:italic;line-height:1}.logo span{color:var(--volt)}nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:700}nav a[aria-current]{color:var(--volt)}.btn{border:1px solid var(--volt);display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--volt);color:var(--ink);min-height:48px;padding:0 19px;font-weight:850;font-size:14px}.btn:hover{background:#edff9e}.ghost{background:transparent;color:var(--paper);border-color:var(--line)}.ghost:hover{color:var(--ink);background:var(--paper)}.label{font:750 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--volt);margin:0 0 20px}.label i{display:inline-block;width:8px;height:8px;background:currentColor;margin-right:8px;transform:skew(-13deg)}h1,h2,h3,p{margin:0}h1,h2{font-weight:950;letter-spacing:-.075em;line-height:.91}h1{font-size:clamp(67px,7.65vw,117px);text-transform:uppercase}.hero h1 em{font-weight:900;color:var(--volt)}.intro{max-width:365px;font-size:17px;color:var(--dim);line-height:1.55;margin:24px 0 25px}.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.band a{padding:24px 19px 24px 0;display:flex;align-items:center;gap:13px;border-right:1px solid var(--line);font-size:17px;font-weight:850}.band a+a{padding-left:22px}.band a:last-child{border:0}.band a:hover{color:var(--volt)}.band span{margin-left:auto}.section{padding:58px 0 70px;min-height:480px}.section h1{font-size:clamp(52px,8vw,100px)}h2{font-size:clamp(34px,5vw,66px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:26px}.section p:not(.label){color:var(--dim);line-height:1.55}.sub{margin:14px 0 25px}.days,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:transparent;border:1px solid var(--line);padding:9px 14px;min-height:44px;font-size:14px}.chip[aria-pressed="true"]{background:var(--volt);color:var(--ink);border-color:var(--volt);font-weight:800}.chip:hover:not([aria-pressed="true"]){border-color:var(--volt)}.schedule-row{border-top:1px solid var(--line);display:grid;grid-template-columns:104px 1fr 165px auto;gap:18px;align-items:center;padding:18px 0}.schedule-row:last-child{border-bottom:1px solid var(--line)}.time{font:750 14px ui-monospace,monospace;color:var(--volt)}.schedule-row h3{font-size:24px;letter-spacing:-.04em}.schedule-row p{font-size:14px}.coach-link{text-decoration:underline;text-underline-offset:4px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.card{border:1px solid var(--line);padding:25px}.card h3{font-size:27px;margin:15px 0 7px}.card .btn{margin-top:19px}.back{display:inline-block;margin-bottom:24px;color:var(--volt);font-weight:750}.detail{max-width:690px}.detail .btn{margin-top:18px}.empty{padding:24px 0;border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim)}footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:22px 0}footer a{text-decoration:underline;text-underline-offset:4px}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.wrap{width:calc(100% - 54px)}h1{font-size:clamp(58px,9vw,89px)}}@media(max-width:660px){.wrap{width:calc(100% - 32px)}header{min-height:0;padding:16px 0 10px;flex-wrap:wrap;gap:12px}.logo{font-size:29px}nav{order:3;width:100%;justify-content:space-between;gap:10px;min-height:42px}header>.btn{min-height:40px;padding:0 11px}h1{font-size:clamp(56px,14vw,81px)}.label{margin-bottom:15px}.intro{margin:17px 0 20px;font-size:15px}.band a,.band a+a{padding:15px 6px;font-size:12px;gap:4px}.band a:first-child{padding-left:0}.section{padding:40px 0}.section-head{align-items:start}.cards{grid-template-columns:1fr}.schedule-row{grid-template-columns:1fr auto;gap:8px}.schedule-row>div:nth-child(2){grid-row:2;grid-column:1}.schedule-row .coach-link{grid-row:3}.schedule-row>.btn{grid-row:2/4;grid-column:2;align-self:center}.schedule-row .btn{padding:0 11px}footer .wrap{flex-wrap:wrap}}
+
+
+#app:has(>.hero){width:100%;max-width:none}
+.hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(600px,49vw,760px);overflow:hidden;background:#10120f;border-bottom:1px solid var(--line)}
+.hero-photo{position:absolute;inset:0 0 0 16%;z-index:-2;display:block}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:contrast(1.12) saturate(.78)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10120f 5%,#10120f 16%,#10120fae 35%,#10120f00 66%),linear-gradient(0deg,#10120f 0%,#10120fb8 12%,#10120f00 62%)}
+.hero-copy{padding-block:90px 62px}
+.hero .label{color:#f2f2e7}
+.hero .label i{color:var(--volt)}
+.hero h1{font-size:clamp(76px,10vw,160px);line-height:.8;letter-spacing:-.07em}
+.hero h1 em{display:inline-block;margin-top:.08em}
+.hero .intro{color:#ecece2;margin-top:26px}
+.hero .btn{min-height:52px}
+.btn,.band a,.band a span{transition:background-color .18s,color .18s,border-color .18s,transform .18s}
+.btn:active{transform:translateY(1px)}
+.band a:hover span,.band a:focus-visible span{transform:translate(2px,-2px)}
+@media(max-width:850px){
+  .hero{min-height:610px}
+  .hero h1{font-size:clamp(68px,10.5vw,103px)}
+  .hero-photo{left:8%}
+}
+@media(max-width:660px){
+  .hero{min-height:0}
+  .hero-photo{inset:0 0 auto;height:77%}
+  .hero-photo img{object-position:49% 30%}
+  .hero::after{background:linear-gradient(0deg,#10120f 12%,#10120ffd 28%,#10120f99 47%,#10120f00 73%)}
+  .hero-copy{padding-block:clamp(240px,66vw,350px) 28px}
+  .hero h1{font-size:clamp(50px,13.2vw,83px)}
+  .hero .intro{max-width:310px;margin-top:18px}
+  .hero .btn{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.band a,.band a span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -21,18 +55,19 @@
 <footer><div class="wrap"><span>Tempo is a portfolio demo. No real reservations or payments.</span><a href="/work/tempo/">Back to the Tempo project ↗</a></div></footer>
 <template id="home">
 <section class="hero">
-<div class="hero-copy"><p class="label"><i></i> Group training club</p><h1 tabindex="-1">Move<br><em>together.</em></h1><p class="intro">Strength, sweat and a room full of people in your corner. Find a session that moves you.</p><a href="#schedule" class="btn">View the schedule <span aria-hidden="true">↗</span></a></div>
-<svg class="hero-art" viewBox="0 0 770 575" role="img" aria-label="Illustration of a sprinter flying across slanted electric yellow track lanes">
-<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#565b49"/></pattern><clipPath id="track"><path d="M185 51H751L676 527H112Z"/></clipPath></defs>
-<path d="M192 29H769L690 548H108Z" fill="url(#dots)"/><path d="M185 51H751L676 527H112Z" fill="#222921" stroke="#505647"/>
-<g clip-path="url(#track)"><path d="M-20 554 770 102v44L-20 599Zm0 70 790-453v45L-20 670Zm0 71 790-453v44L-20 738Zm0 70 790-452v45L-20 808Z" fill="#dcff54"/><path d="M179 83h113m-120 19h66m458 387h54m-58-15h54" stroke="#dcff54" stroke-width="2"/><circle cx="465" cy="245" r="204" fill="none" stroke="#a8d9ff" stroke-dasharray="2 7" opacity=".65"/></g>
-<path d="m274 331 51-46 52-27 27-57 55-40 40 11 33 43 53-18 23-32 37 2 3 23-23 19-26 30-72 28-45-24-18 44 54 39 6 36-61 78-15 41-44 4-14-22 31-36 36-63-63-31-85 42-98 1-20 18-46-10-5-24 23-32 68 8 55-7 51-65-59 19-48-10-39 17-20-10 8-24 47-20 51 9Z" fill="#131513" stroke="#131513" stroke-width="14" stroke-linejoin="round"/>
-<path d="m274 331 51-46 52-27 27-57 55-40 40 11 33 43 53-18 23-32 37 2 3 23-23 19-26 30-72 28-45-24-18 44 54 39 6 36-61 78-15 41-44 4-14-22 31-36 36-63-63-31-85 42-98 1-20 18-46-10-5-24 23-32 68 8 55-7 51-65-59 19-48-10-39 17-20-10 8-24 47-20 51 9Z" fill="#a8d9ff" stroke="#131513" stroke-width="3" stroke-linejoin="round"/>
-<path d="m430 183 29-22 40 11 22 30-41 40-18 53-73-11 17-85Z" fill="#dcff54" stroke="#131513" stroke-width="3"/><path d="m388 283 74 12 22 20-46 40-45-23-53 27-25-37Z" fill="#131513"/><path d="m476 170 8-36 18-24 27-7 22 12 9 22-14 27-29 13-25 17Z" fill="#a8d9ff" stroke="#131513" stroke-width="4"/><path d="m487 140 2-24 17-22 27-6 27 13 10 24-44-4-25 24Z" fill="#131513" stroke="#a8d9ff" stroke-width="3"/><path d="m521 142 19-4m-96 50-31 38-8 30m67 91 26 10-45 62m-225-44 74-1 37-18m197-112 58-19" fill="none" stroke="#131513" stroke-width="4"/><path d="m213 252 58-34m-45 7 104-60m198 279 84-48m-35 44 61-35" stroke="#a8d9ff" stroke-width="2"/>
-<path d="M217 72h38m-19-19v38m426 399h31m-15-15v31" stroke="#dcff54" stroke-width="2"/>
-</svg></section>
-<div class="band"><a href="#schedule">Weekly schedule <span aria-hidden="true">↗</span></a><a href="#classes">Find your class <span aria-hidden="true">↗</span></a><a href="#coaches">Meet the coaches <span aria-hidden="true">↗</span></a></div>
-<section class="section"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2></div><a class="btn ghost" href="#classes">All classes ↗</a></div><div class="cards" id="featured"></div></section>
+  <picture class="hero-photo">
+    <source media="(max-width: 660px)" srcset="./training-850.webp">
+    <img src="./training-1800.webp" width="1800" height="1200" fetchpriority="high" alt="An athlete holds a barbell at shoulder height while other gym members watch.">
+  </picture>
+  <div class="hero-copy wrap">
+    <p class="label"><i></i> Group training club</p>
+    <h1 tabindex="-1">Move<br><em>together.</em></h1>
+    <p class="intro">Strength, sweat and a room full of people in your corner. Find a session that moves you.</p>
+    <a href="#schedule" class="btn">View the schedule <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="band wrap"><a href="#schedule">Weekly schedule <span aria-hidden="true">↗</span></a><a href="#classes">Find your class <span aria-hidden="true">↗</span></a><a href="#coaches">Meet the coaches <span aria-hidden="true">↗</span></a></div>
+<section class="section wrap"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2></div><a class="btn ghost" href="#classes">All classes ↗</a></div><div class="cards" id="featured"></div></section>
 </template>
 <script>
 const classes = {
@@ -41,9 +76,9 @@ const classes = {
   reset:{name:'Reset Flow',type:'Mobility',duration:40,description:'A guided full-body mobility session with slow transitions and options for every range of motion.'}
 };
 const coaches = {
-  nia:{name:'Nia Brooks',focus:'Strength',bio:'Nia coaches simple lifts, steady progression and the confidence to finish your last rep well.',color:'#dcff54'},
-  marcus:{name:'Marcus Lee',focus:'Cardio',bio:'Marcus builds rides around repeatable intervals and a beat you can settle into.',color:'#a8d9ff'},
-  sofia:{name:'Sofia Flores',focus:'Mobility',bio:'Sofia makes space to slow down, build range and move at a pace that works for you.',color:'#edbd9a'}
+  nia:{name:'Nia Brooks',focus:'Strength',bio:'Nia coaches simple lifts, steady progression and the confidence to finish your last rep well.'},
+  marcus:{name:'Marcus Lee',focus:'Cardio',bio:'Marcus builds rides around repeatable intervals and a beat you can settle into.'},
+  sofia:{name:'Sofia Flores',focus:'Mobility',bio:'Sofia makes space to slow down, build range and move at a pace that works for you.'}
 };
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const plan=[
@@ -70,7 +105,6 @@ try{
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
 function section(label,title,body){return `<section class="section"><p class="label">${label}</p><h1 tabindex="-1">${title}</h1>${body}</section>`}
 function classCards(){return Object.entries(classes).map(([id,c])=>`<article class="card"><p class="label">${c.type} / ${c.duration} min</p><h3>${c.name}</h3><p>${c.description}</p><a class="btn ghost" href="#class/${id}">Class details ↗</a></article>`).join('')}
-function coachArt(coach,index){return `<svg class="coach-art" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${coach.color}"><path d="M0 138 145 0h31L38 140Zm67 2L222 0h31L104 140Zm79 0L299 0h31L183 140Z" fill="#131513" opacity=".18"/><path d="M77 140q13-52 55-56h36q43 4 55 56Z" fill="#131513"/><ellipse cx="150" cy="59" rx="${23+index*2}" ry="31" fill="#131513"/><path d="M138 64h24m-17 10h10M117 128l13-28m40 0 13 28" stroke="${coach.color}" stroke-width="3"/></svg>`}
 function row(s,manage=false,showDay=manage){
   const c=classes[s.kind], booked=state.bookings.includes(s.id);
   return `<article class="schedule-row"><time class="time" datetime="${s.time}">${showDay?days[s.day].slice(0,3)+' ':''}${s.time}</time><div><h3><a href="#class/${s.kind}">${c.name}</a></h3><p>${c.type} · ${c.duration} min${booked?' · Booked':''}</p></div><a class="coach-link" href="#coach/${s.coach}">${coaches[s.coach].name}</a><a class="btn ${manage||booked?'ghost':''}" href="#${manage?'cancel':'session'}/${s.id}">${manage?'Cancel':booked?'View booking':'View session'} <span aria-hidden="true">↗</span></a></article>`;
@@ -94,7 +128,7 @@ function render(focus=false){
   }else if(route==='schedule')app.innerHTML=showSchedule();
   else if(route==='classes')app.innerHTML=section('Training formats','Classes',`<div class="cards">${classCards()}</div>`);
   else if(route==='class'&&c)app.innerHTML=section(c.type,c.name,`<div class="detail"><p class="sub">${c.description} · ${c.duration} min</p><h2>On the schedule</h2><div class="sub">${sessions.filter(s=>s.kind===id).map(s=>row(s,false,true)).join('')}</div></div>`);
-  else if(route==='coaches')app.innerHTML=section('The coaching team','Coaches',`<div class="cards">${Object.entries(coaches).map(([slug,item],i)=>`<article class="card">${coachArt(item,i)}<h3>${item.name}</h3><p>${item.focus}</p><a class="btn ghost" href="#coach/${slug}">Meet ${item.name.split(' ')[0]} ↗</a></article>`).join('')}</div>`);
+  else if(route==='coaches')app.innerHTML=section('The coaching team','Coaches',`<div class="cards">${Object.entries(coaches).map(([slug,item])=>`<article class="card"><p class="label">${item.focus}</p><h3>${item.name}</h3><p>${item.bio}</p><a class="btn ghost" href="#coach/${slug}">Meet ${item.name.split(' ')[0]} ↗</a></article>`).join('')}</div>`);
   else if(route==='coach'&&coach)app.innerHTML=section(coach.focus,coach.name,`<div class="detail"><p class="sub">${coach.bio}</p><h2>Train with ${coach.name.split(' ')[0]}</h2><div class="sub">${sessions.filter(s=>s.coach===id).map(s=>row(s,false,true)).join('')}</div></div>`);
   else if(route==='bookings')app.innerHTML=section('Your sessions','My bookings',`<div class="sub">${state.bookings.length?sessions.filter(s=>state.bookings.includes(s.id)).map(s=>row(s,true)).join(''):'<p class="empty">You have no booked sessions.</p><a class="btn" href="#schedule">Find a session ↗</a>'}</div>`);
   else if(['session','cancel'].includes(route)&&session){

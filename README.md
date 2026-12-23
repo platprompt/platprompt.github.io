@@ -4,7 +4,7 @@
 
 **Create. Automate. Innovate.** Try 12 original websites, then open the prompt behind each one. Compare the user journeys, take a brief apart or run the complete examples locally.
 
-[Explore the gallery ↗](https://platprompt.github.io/#work) · [Free repositories](https://platprompt.github.io/repos/) · [PAPAYIW](https://papayiw-git.github.io/)
+[Explore the gallery ↗](https://platprompt.github.io/#work) · [Projects](https://platprompt.github.io/repos/) · [Research](https://platprompt.github.io/research/) · [PAPAYIW](https://papayiw-git.github.io/)
 
 ## Creative, 3D & interactive
 
@@ -53,6 +53,12 @@
 | [![Fieldwork preview](covers/fieldwork.webp)](https://platprompt.github.io/demos/fieldwork/) | [![Tempo preview](covers/tempo.webp)](https://platprompt.github.io/demos/tempo/) |
 | **Education** · Browse design courses, enrol and try the first lesson. | **Group training** · Explore a class schedule, reserve a place and cancel it. |
 | [Live demo ↗](https://platprompt.github.io/demos/fieldwork/) · [Prompt](prompts/fieldwork.txt) · [Source](demos/fieldwork/index.html) | [Live demo ↗](https://platprompt.github.io/demos/tempo/) · [Prompt](prompts/tempo.txt) · [Source](demos/tempo/index.html) |
+
+## How the demos work
+
+The gallery runs on static HTML, CSS and JavaScript. Knotroom uses interactive 3D rendering, Daymark maps solar position and Pulse exports local sample data. The other demos pair photography with practical flows such as filtering a listing, booking a table or editing a basket. Browse the [demo folders](demos/) for local assets and photo credits.
+
+Try [OpenWebX](https://github.com/platprompt/openwebx) to turn your own content into an interactive site with Claude Code or Codex. See [Projects](https://platprompt.github.io/repos/) for the difference between the published plugin and upcoming Web Studio features.
 
 ## Use a prompt
 

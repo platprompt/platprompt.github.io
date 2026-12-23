@@ -1,23 +1,26 @@
 # PlatPrompt
 
-The homepage follows the owner’s black-and-green reference. The oversized italic AI, lighter second line, and stacked verbs sit against two mirrored wireframe ribbons. Canvas keeps the files local and lightweight. The portfolio and repository catalogue use quiet typography and strong links so the projects carry their own visual identities.
+Black, mint and warm white give the homepage the controls and precision of an analog instrument. Fine contours cross a nearly black field, with sharper mint along the visible bends. The hero places the broad AI lettering over the quiet middle of the wave and keeps the gallery close below it.
 
 ## Color and typography
 
 | Role | Value |
 | --- | --- |
-| Page | `#0b0e0d` |
-| Gallery | `#101512` |
-| Divider | `#2b3730` |
-| Text | `#eef3ef` |
-| Secondary text | `#a7b4ab` |
-| Action and focus | `#6beaaf` |
+| Page and hero | `#030403` |
+| Gallery | `#090d0a` |
+| Divider | `#26352c` |
+| Text | `#edf0e7` |
+| Secondary text | `#a9b7ad` |
+| Action, mark and focus | `#7af0b5` |
 
-Use a local system sans with Thai fallbacks. The homepage word composition uses a heavier italic AI and a lighter lowercase companion. The main site defaults to English. Thai content inherits a Thai-capable fallback stack with room for diacritics.
+The hero uses the locally available DIN-like face first, with a system sans fallback. AI uses open tracking and a slight slant. The supporting verbs use small uppercase lettering. Elsewhere the site uses system sans with Thai-capable fallbacks and enough line height for diacritics.
+
+## Motion and surface
+
+Canvas projects two asymmetric elliptical ribbons. The line density, perspective and ink gradient define the folds. A fixed, low-opacity grain gives the dark field a barely visible texture. The artwork is still under reduced motion and suspends animation offscreen or when paused. The Vortex symbol doubles as the favicon. Eighteen rotating blades and a central dot form a mint silhouette (#6effaf) that stays legible at 16 px.
 
 ## Layout and interaction
 
-Content is constrained to 1240 CSS pixels. Use paired 3:2 work images on desktop and a single column at 660 pixels and below. The brand mark doubles as the favicon. Active navigation uses brighter type, with visible keyboard focus. Every project page prioritizes the demo, with a native prompt disclosure and a direct text-file link. The hero starts still under reduced motion and pauses offscreen or on request. Covers and prompts are supplied by the site owner.
+Content is constrained to 1240 CSS pixels. Work covers are paired at 3:2 on desktop and sit in one column at 660 pixels and below. At 375 pixels and below the header puts the brand above the navigation so four destinations can be reached comfortably. Active navigation uses brighter type and retains visible keyboard focus.
 
-
-The gallery supports independent type and industry filters. Keep all project links in the HTML so the gallery remains browsable when scripting is unavailable.
+Project pages prioritize the demo and use a native prompt disclosure with a direct text-file link. Type and industry filters are independent. Project links remain in the HTML so the gallery is browsable without scripting.

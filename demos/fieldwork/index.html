@@ -15,12 +15,16 @@
 @media(max-width:660px){.shell{width:calc(100% - 32px)}.bar{height:60px}.brand{font-size:29px}.brand .mark{width:22px;height:22px}.bar nav{gap:9px;font-size:12px}.bar nav a:last-child{padding:6px 7px}.hero-grid{grid-template-columns:1fr}.hero-copy{padding:32px 0 26px}.hero h1{font-size:clamp(65px,14vw,93px);margin:17px 0}.hero-copy p{margin-bottom:17px}.hero-art{aspect-ratio:1.53;border-top:1px solid #ffffff56}.ribbon .mono{font-size:10px}.heading{display:block}.filters{margin-top:14px}.catalog{padding-top:26px}.cards,.course-top,.lesson-grid{grid-template-columns:1fr}.card{border-right:1px solid var(--ink)}.card+.card{border-top:1px solid var(--ink)}.page{padding-top:23px}.course-art{grid-row:2}.lesson-grid{gap:22px}.lesson-side{order:2}.studio-row{gap:9px}.studio-row h2{font-size:26px}}
 @media(max-width:660px){.hero-art .poster-sheets{transform:scale(.76);transform-origin:center;transform-box:view-box}}
 @media(max-width:370px){.brand{font-size:25px;gap:5px}.bar{gap:6px}.bar nav{gap:7px}.hero h1{font-size:clamp(51px,16vw,60px)}}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.hero-actions .lab-link{color:white;padding:9px 0}.lab-link{font-weight:750;text-decoration:underline;text-underline-offset:5px}.exercise .lab-link{display:inline-block;margin-top:10px}
+.lab .intro{margin-bottom:22px}.lab h1{margin-top:3px}.lab-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(255px,.85fr);border:1px solid var(--ink);background:#211f25}.lab-preview{display:grid;align-items:center;container-type:inline-size;min-height:460px;padding:clamp(18px,4vw,56px);position:relative;isolation:isolate;overflow:hidden}.lab-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;z-index:-1}.proof{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;container-type:inline-size;align-content:space-between;min-height:345px;padding:25px clamp(15px,4.6cqi,46px);border:1px solid #24202a;background:#f5e5c6;color:#212025;box-shadow:7px 10px 0 #121014aa}.proof::before{content:"";position:absolute;inset:15px;border:1px solid #251e2799;pointer-events:none}.specimen{display:block;position:relative;font-weight:900;font-size:clamp(17px,calc(var(--scale, 13) * 1cqi),116px);letter-spacing:calc(var(--tracking, -5) * .01em);line-height:var(--leading,.86);transition:font-size .15s ease,letter-spacing .15s ease,line-height .15s ease}.specimen[data-face=serif]{font-family:Georgia,serif;font-weight:700}.specimen span{display:block;white-space:nowrap}.proof .mono{font-size:10px;letter-spacing:.05em}.lab-panel{padding:20px clamp(16px,2.2vw,32px);background:#ede9df;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--ink)}.lab-panel h2{margin:0 0 17px;font-size:32px}.lab-panel fieldset{margin:0 0 15px;padding:0;border:0}.lab-panel legend,.lab-control label{font-size:13px;font-weight:750;margin-bottom:5px}.lab-control{margin:0 0 16px}.lab-control label{display:flex;justify-content:space-between;gap:12px}.lab-control output{font:700 13px var(--mono)}.lab-control input{width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.lab-panel .button{align-self:start}.lab-next{margin-top:19px}
+@media(max-width:660px){.lab-grid{grid-template-columns:1fr}.lab-preview{min-height:295px}.proof{min-height:252px}.lab-panel{border-left:0;border-top:1px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){.specimen{transition:none}}
 </style>
 <header class="top"><div class="shell bar"><a href="#" class="brand" aria-label="Fieldwork home">
 <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 0h6v11l8-8 4 4-8 8h9v5H21l8 8-4 4-8-8v8h-5V21l-8 8-4-4 8-8H0v-5h11L3 4l4-4 6 7z"/></svg>fieldwork.</a>
 <nav aria-label="Primary"><a href="#courses" data-nav="courses">Courses</a><a href="#studio" data-nav="studio">My studio ↗</a></nav></div></header>
 <main id="app"></main>
-<footer class="foot"><div class="shell"><span>Fieldwork · Fictional design school demo</span><a href="/work/fieldwork/">Project overview ↗</a></div></footer>
+<footer class="foot"><div class="shell"><span>Fieldwork · Fictional design school demo · <a href="CREDITS.md">Photo credit</a></span><a href="/work/fieldwork/">Project overview ↗</a></div></footer>
 <script>
 const courses=[
  {id:'type',name:'Type in Motion',category:'Typography',level:'Beginner',color:'#f6a1bc',description:'Find out how a few deliberate decisions about type can change the way a page moves, reads and feels.',lessons:[
@@ -59,8 +63,10 @@ function art(c){
  return `<svg viewBox="0 0 440 202" role="img" aria-label="${c.category} study" xmlns="http://www.w3.org/2000/svg"><path fill="${c.color}" d="M0 0h440v202H0z"/>${image}</svg>`;
 }
 const key='fieldwork.demo.v1';
+const sampleDefaults={face:'sans',scale:13,tracking:-5,leading:86};
 function read(){try{return {enrolled:[],done:{},filter:'All',...JSON.parse(localStorage.getItem(key))};}catch{return {enrolled:[],done:{},filter:'All'};}}
 const state=read();
+state.specimen={...sampleDefaults,...state.specimen};
 function write(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 const app=document.querySelector('#app');
 const hasCourse=c=>state.enrolled.includes(c.id);
@@ -72,7 +78,7 @@ function courseCards(){
  return courses.filter(c=>state.filter==='All'||c.category===state.filter).map(c=>`<article class="card"><a href="#course/${c.id}"><figure class="card-art">${art(c)}</figure><div class="card-info"><span class="mono">${c.category} / ${c.level}</span><h3>${c.name}</h3><p>${c.lessons.length} lessons</p><span class="jump" aria-hidden="true">↗</span></div></a></article>`).join('');
 }
 function catalog(home){
- return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p>${link('Browse courses','#courses','yellow')}</div><figure class="hero-art">${poster}</figure></div></section>
+ return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p><div class="hero-actions">${link('Browse courses','#courses','yellow')}<a class="lab-link" href="#type-lab">Try the type lab ↗</a></div></div><figure class="hero-art">${poster}</figure></div></section>
  <div class="ribbon"><div class="shell mono"><span>✳ &nbsp; Learn by making</span><span>Self-paced · Studio exercises</span></div></div>`:''}
  <section class="shell catalog"><div class="heading"><div><${home?'h2':'h1'}>The course catalog</${home?'h2':'h1'}></div><div class="filters" role="group" aria-label="Filter courses">${['All',...courses.map(c=>c.category)].map(f=>`<button class="filter" type="button" data-filter="${f}" aria-pressed="${state.filter===f}">${f}</button>`).join('')}</div></div><div class="cards" id="catalog-results">${courseCards()}</div></section>`;
 }
@@ -85,7 +91,33 @@ function overview(c){
 function progress(c){return `<p>${completed(c).length} of ${c.lessons.length} lessons complete</p><progress aria-label="${c.name} progress" class="meter" value="${completed(c).length}" max="${c.lessons.length}"></progress>`;}
 function lesson(c,i){
  const l=c.lessons[i],done=completed(c).includes(i);
- return `<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><p class="mono">${!hasCourse(c)?'Free preview · ':''}Lesson 0${i+1} / ${l.time}</p><h1>${l.title}</h1><div class="lesson-grid"><div class="lesson-body">${l.body.map(p=>`<p>${p}</p>`).join('')}<div class="exercise"><h2>Studio exercise</h2><p>${l.task}</p></div><div class="actions">${done?`<p role="status">✓ Lesson complete</p>`:`<button class="button" type="button" data-complete="${i}" data-course="${c.id}">Mark lesson complete</button>`}${hasCourse(c)?i<c.lessons.length-1?link('Next lesson',lessonUrl(c,i+1),'outline'):link('My studio','#studio','outline'):`<button class="button outline" type="button" data-enroll="${c.id}">Enroll for free ↗</button>`}</div></div><aside class="lesson-side"><h2>Course progress</h2>${progress(c)}${curriculum(c)}</aside></div></section>`;
+ return `<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><p class="mono">${!hasCourse(c)?'Free preview · ':''}Lesson 0${i+1} / ${l.time}</p><h1>${l.title}</h1><div class="lesson-grid"><div class="lesson-body">${l.body.map(p=>`<p>${p}</p>`).join('')}<div class="exercise"><h2>Studio exercise</h2><p>${l.task}</p>${c.id==='type'&&i===0?'<a class="lab-link" href="#type-lab">Set the phrase in Type Lab ↗</a>':''}</div><div class="actions">${done?`<p role="status">✓ Lesson complete</p>`:`<button class="button" type="button" data-complete="${i}" data-course="${c.id}">Mark lesson complete</button>`}${hasCourse(c)?i<c.lessons.length-1?link('Next lesson',lessonUrl(c,i+1),'outline'):link('My studio','#studio','outline'):`<button class="button outline" type="button" data-enroll="${c.id}">Enroll for free ↗</button>`}</div></div><aside class="lesson-side"><h2>Course progress</h2>${progress(c)}${curriculum(c)}</aside></div></section>`;
+}
+const scales=[
+ {id:'scale',name:'Type size',min:8,max:15,unit:'%'},
+ {id:'tracking',name:'Letter spacing',min:-10,max:10,unit:'%'},
+ {id:'leading',name:'Line height',min:72,max:145,unit:'%'}
+];
+function typeLab(){
+ return `<section class="shell page lab"><a class="back" href="#">← Fieldwork home</a><h1>Type Lab</h1><p class="intro">Set the same phrase in two different moods. Change the spacing first, then switch the typeface and see what holds up.</p>
+ <div class="lab-grid"><figure class="lab-preview"><img src="images/letterpress.webp" alt="Metal letterpress type seen up close" width="840" height="560" decoding="async"><div class="proof"><p class="mono">Fieldwork · Type proof</p><div class="specimen" id="specimen"><span>Meet me</span><span>after dark.</span></div><p class="mono">Type in Motion</p></div></figure>
+ <section class="lab-panel" aria-label="Type controls"><h2>Set the type</h2><fieldset><legend>Typeface</legend><button class="filter" type="button" data-face="sans" aria-pressed="false">Sans</button> <button class="filter" type="button" data-face="serif" aria-pressed="false">Serif</button></fieldset>
+ ${scales.map(({id,name,min,max})=>`<div class="lab-control"><label for="${id}">${name}<output id="${id}-value" for="${id}"></output></label><input data-scale type="range" id="${id}" min="${min}" max="${max}"></div>`).join('')}
+ <button class="button outline" data-reset type="button">Reset settings</button></section></div>
+ <div class="lab-next">${link('Open the first lesson','#lesson/type/1','outline')}</div></section>`;
+}
+function updateSpecimen(){
+ const specimen=document.querySelector('#specimen');
+ const settings=state.specimen;
+ specimen.dataset.face=settings.face==='serif'?'serif':'sans';
+ app.querySelectorAll('button[data-face]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.face===specimen.dataset.face)));
+ for(const {id,min,max,unit} of scales){
+   const input=document.getElementById(id);
+   const value=Number(settings[id]);
+   input.value=Number.isFinite(value)?Math.max(min,Math.min(max,value)):sampleDefaults[id];
+   specimen.style.setProperty('--'+id,id==='leading'?Number(input.value)/100:input.value);
+   document.getElementById(id+'-value').value=input.value+unit;
+ }
 }
 function studio(){
  const active=courses.filter(c=>hasCourse(c)||completed(c).length);
@@ -98,6 +130,7 @@ function render(){
  const active=route==='course'||route==='lesson'?'courses':route;
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(!route||route==='courses')app.innerHTML=catalog(!route);
+ else if(route==='type-lab'){app.innerHTML=typeLab();updateSpecimen();}
  else if(route==='studio')app.innerHTML=studio();
  else if(route==='course'&&c)app.innerHTML=overview(c);
  else if(route==='lesson'&&c?.lessons[i]){
@@ -107,8 +140,11 @@ function render(){
 app.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button)return;
- const {filter,enroll,complete,course}=button.dataset;
- if(filter){
+ const {filter,enroll,complete,course,face,reset}=button.dataset;
+ if(face||reset!==undefined){
+   state.specimen=face?{...state.specimen,face}:{...sampleDefaults};
+   write();updateSpecimen();
+ }else if(filter){
    state.filter=filter;write();
    app.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    document.querySelector('#catalog-results').innerHTML=courseCards();
@@ -124,6 +160,11 @@ app.addEventListener('click',event=>{
    write();render();
    const feedback=app.querySelector('[role=status]');feedback.tabIndex=-1;feedback.focus({preventScroll:true});
  }
+});
+app.addEventListener('input',event=>{
+ if(!event.target.matches('[data-scale]'))return;
+ state.specimen[event.target.id]=Number(event.target.value);
+ write();updateSpecimen();
 });
 addEventListener('hashchange',()=>{render();scrollTo(0,0);const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});
 render();

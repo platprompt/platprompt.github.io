@@ -22,48 +22,75 @@ function drawHero(canvas) {
   let width = 0;
   let height = 0;
 
-  // Each wing is an open ribbon swept between two cubic silhouettes.
-  const top = [
-    [630, 320], [544, 199], [413, 176], [294, 169],
-    [196, 168], [173, 56], [113, 47],
-    [54, 34], [35, 103], [34, 167],
-    [27, 246], [75, 302], [134, 319]
-  ];
-  const bottom = [
-    [635, 352], [488, 450], [387, 407], [332, 348],
-    [260, 274], [352, 496], [230, 504],
-    [145, 518], [200, 463], [171, 412],
-    [142, 367], [110, 347], [134, 319]
-  ];
+  // Seeded grain stays fixed while the projected ribbons move underneath it.
+  const grain = document.createElement("canvas");
+  grain.width = grain.height = 160;
+  const grainContext = grain.getContext("2d");
+  const pixels = grainContext.createImageData(grain.width, grain.height);
+  let seed = 1907;
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    const level = seed >>> 24;
+    pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = 182;
+    pixels.data[i + 3] = level < 80 ? level >> 3 : 0;
+  }
+  grainContext.putImageData(pixels, 0, 0);
+  const texture = context.createPattern(grain, "repeat");
 
-  function point(index, mix, phase) {
-    const [x0, y0] = top[index];
-    const [x1, y1] = bottom[index];
-    const ripple = Math.sin(index * .55 + mix * 4 + phase);
-    return [
-      x0 + (x1 - x0) * mix + ripple * 9,
-      y0 + (y1 - y0) * mix + ripple * 15
-    ];
+  function bell(value, center, spread) {
+    const distance = (value - center) / spread;
+    return Math.exp(-distance * distance);
   }
 
-  function wing(flip, phase, lines) {
+  function wing(otherSide, phase, compact) {
+    const lines = compact ? 34 : 56;
+    const steps = compact ? 80 : 118;
     context.save();
-    if (flip) {
-      context.translate(1280, 590);
+    if (otherSide) {
+      context.translate(1165, 453);
       context.rotate(Math.PI);
-      context.scale(1.015, .87);
+      context.scale(1.05, .91);
+    } else {
+      context.translate(0, -14);
     }
-    const color = context.createLinearGradient(38, 10, 626, 325);
-    color.addColorStop(0, "rgba(81, 237, 163, .93)");
-    color.addColorStop(.42, "rgba(65, 192, 139, .62)");
-    color.addColorStop(1, "rgba(118, 173, 149, .07)");
-    context.strokeStyle = color;
+
+    // Build the center line and local elliptical frame once for each sample.
+    const spine = [];
+    for (let step = 0; step <= steps; step += 1) {
+      const u = step / steps;
+      const waft = Math.sin(phase + u * 4.2);
+      const envelope = Math.sin(Math.PI * u) ** .84 * (1 - .66 * u);
+      spine.push({
+        x: 104 + 502 * u - 87 * bell(u, .155, .175) + 11 * waft,
+        y: 202 - 81 * bell(u, .19, .16) + 77 * bell(u, .50, .24) + 17 * waft,
+        radius: 5 + 153 * envelope,
+        twist: -1.72 + 3.66 * u + .32 * Math.sin(u * Math.PI) + .14 * waft
+      });
+    }
+
+    const ink = context.createLinearGradient(12, 83, 600, 284);
+    ink.addColorStop(0, "rgba(84, 226, 156, .05)");
+    ink.addColorStop(.12, "rgba(133, 248, 186, .74)");
+    ink.addColorStop(.31, "rgba(84, 234, 156, .81)");
+    ink.addColorStop(.53, "rgba(70, 179, 127, .48)");
+    ink.addColorStop(.77, "rgba(64, 149, 111, .25)");
+    ink.addColorStop(1, "rgba(35, 91, 65, 0)");
+    context.strokeStyle = ink;
+
     for (let row = 0; row < lines; row += 1) {
-      const mix = row / (lines - 1);
+      const across = row / (lines - 1);
+      const profile = (across - .5) * 3.92;
+      context.globalAlpha = .44 + .47 * Math.sin(across * Math.PI) + (row % 7 === 0 ? .09 : 0);
       context.beginPath();
-      context.moveTo(...point(0, mix, phase));
-      for (let i = 1; i < top.length; i += 3) {
-        context.bezierCurveTo(...point(i, mix, phase), ...point(i + 1, mix, phase), ...point(i + 2, mix, phase));
+      for (let step = 0; step <= steps; step += 1) {
+        const sample = spine[step];
+        const angle = sample.twist + profile;
+        const depth = Math.sin(angle) * sample.radius;
+        const perspective = 1 + depth * .00067;
+        const x = sample.x - depth * .55 + Math.cos(angle) * sample.radius * .12;
+        const y = sample.y + Math.cos(angle) * sample.radius * perspective + depth * .20;
+        if (step === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
       }
       context.stroke();
     }
@@ -72,17 +99,24 @@ function drawHero(canvas) {
 
   function render() {
     if (!width || !height) return;
-    const mobile = width < 660;
-    const scale = mobile ? Math.min(width / 1190, height / 810) : Math.min(width / 1350, height / 568);
-    const verticalScale = mobile ? scale * 1.46 : scale;
+    const compact = width <= 660;
+    const scale = compact ? Math.min(width / 1080, height / 650) : Math.min(width / 1340, height / 466);
+    const verticalScale = scale * (compact ? 1.58 : 1);
     context.clearRect(0, 0, width, height);
     context.save();
-    context.translate((width - 1280 * scale) / 2, (height - 570 * verticalScale) / 2);
+    context.translate((width - 1165 * scale) / 2, (height - 426 * verticalScale) / 2);
     context.scale(scale, verticalScale);
-    context.lineWidth = (mobile ? .58 : .72) / scale;
-    wing(false, time, mobile ? 41 : 62);
-    wing(true, -time + .9, mobile ? 41 : 62);
+    context.lineWidth = (compact ? .57 : .68) / Math.sqrt(scale * verticalScale);
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    wing(false, time, compact);
+    wing(true, -time + .94, compact);
     context.restore();
+
+    context.fillStyle = texture;
+    context.globalAlpha = .23;
+    context.fillRect(0, 0, width, height);
+    context.globalAlpha = 1;
   }
 
   function resize() {
@@ -96,7 +130,7 @@ function drawHero(canvas) {
   }
 
   function animate(now) {
-    if (lastTick) time += Math.min(now - lastTick, 50) * .00038;
+    if (lastTick) time += Math.min(now - lastTick, 50) * .00026;
     lastTick = now;
     render();
     frame = requestAnimationFrame(animate);

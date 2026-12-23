@@ -8,66 +8,42 @@
 :root{--paper:#f7f4eb;--ink:#243528;--muted:#535f50;--line:#d9d8ca;--green:#263d30;--serif:Georgia,serif;--sans:system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}a,button,select,input[type=range]{touch-action:manipulation}button,select,input[type=range]{cursor:pointer}:focus-visible{outline:3px solid #9c531f;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}svg{display:block;width:100%;height:100%}
 .wrap{width:min(1296px,calc(100% - 104px));margin:auto}.top{border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:40px/.9 var(--serif);letter-spacing:-3px;display:flex;align-items:center;gap:8px}.brand svg{width:28px;height:28px}.nav nav{display:flex;align-items:center;gap:28px;font-size:14px}.nav nav a{padding:10px 0}.nav a[aria-current]{font-weight:750}.nav a:last-child{display:flex;gap:8px}.count{font-size:11px;background:#e7e7d9;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
-.hero{display:grid;grid-template-columns:44% 56%;margin:32px 0 50px;min-height:485px;background:#ecebde}.hero-copy{padding:54px clamp(24px,4.4vw,72px) 42px;align-self:center}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}.hero .eyebrow{margin-bottom:20px;display:flex;align-items:center;gap:9px}.hero .eyebrow::before{content:"";width:18px;height:1px;background:currentColor}.hero h1{font-size:clamp(55px,6.5vw,105px);letter-spacing:-.077em;line-height:.88}.hero h1 em{display:inline-block;color:#4f694d;font-weight:400}.hero-copy p{color:var(--muted);margin:23px 0 27px;max-width:310px}.hero-art{position:relative;min-width:0;overflow:hidden;background:#bdc7a7}.hero-art svg{position:absolute;inset:0}.hero-art figcaption{position:absolute;bottom:15px;right:16px;background:var(--paper);padding:6px 11px;color:var(--ink);font:11px var(--sans);letter-spacing:.08em}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:clamp(560px,45vw,740px);color:#faf7ed;background:#171e17}
+.hero-art,.hero-art img,.hero::after{position:absolute;inset:0;width:100%;height:100%}.hero-art{left:auto;width:76%;z-index:-2}.hero-art img{object-fit:cover;object-position:60% 41%}.hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#171e17 0%,#171e17 23%,#171e17ac 43%,transparent 72%),linear-gradient(0deg,#11170ecc,transparent 32%)}
+.hero-body{padding:68px 0 50px;display:flex;align-items:end;justify-content:space-between;gap:24px}.hero-copy{max-width:720px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.hero .eyebrow{margin-bottom:20px;color:#f6eee0;display:flex;align-items:center;gap:11px}.hero .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(70px,8.7vw,136px);letter-spacing:-.075em;line-height:.86}.hero h1 em{color:#ded4ba;font-weight:400}
+.hero-copy p{max-width:330px;margin:24px 0;color:#f0ece0;font-size:16px}.hero .btn{background:#f7f3e9;color:#243528;border-color:#f7f3e9}.hero .btn:hover{background:#ded4ba}
+.featured{flex:none;min-width:182px;border-top:1px solid #f1e8d5aa;padding:12px 2px 0;font:25px/1.1 var(--serif)}.featured span{display:block;font:700 10px/1.3 var(--sans);letter-spacing:.17em;text-transform:uppercase;margin-bottom:6px}.featured:hover{text-decoration:underline;text-underline-offset:4px}
+.collection{padding-top:42px}.section-head .eyebrow{letter-spacing:.23em}
 .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:10px 20px;background:var(--green);color:white;border:1px solid var(--green);font-weight:650}.btn:hover{background:#385844}.btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:#e7e7d9}.text-link{font-weight:650;text-decoration:underline;text-underline-offset:4px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}.section-head h2{font-size:clamp(36px,4.15vw,62px);letter-spacing:-.05em}.section-head .eyebrow{margin:0 0 9px;color:var(--muted)}.filter{display:grid;grid-template-columns:minmax(140px,1fr) minmax(210px,1.55fr) auto;gap:25px;align-items:end;padding:15px 19px;background:#eeeee3;border-block:1px solid var(--line);margin-bottom:23px}.filter label,.slot label{display:block;font-size:12px;font-weight:700}.filter select,.slot select{width:100%;display:block;background:var(--paper);color:var(--ink);padding:8px 9px;border:1px solid #827f70;margin-top:5px}.filter input{display:block;width:100%;margin:11px 0 5px;accent-color:var(--green)}.filter output{float:right}.filter p{font-size:13px;color:var(--muted);padding-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{position:relative;border:1px solid var(--line);background:#fcfaf4;min-width:0}.thumb{display:block;aspect-ratio:1.62;overflow:hidden}.thumb svg{transition:transform .25s}.thumb:hover svg{transform:scale(1.035)}.card-body{padding:17px 19px 20px}.card-body h3{font-size:29px;margin:5px 0 8px}.card-body p,.muted{color:var(--muted)}.price{font-weight:750}.card-row{display:flex;justify-content:space-between;align-items:start;gap:7px}.save{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);color:var(--green);background:var(--paper);font-size:22px;line-height:1}.card .save{position:absolute;top:10px;right:10px}.save[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
-.inner{padding:41px 0 68px;min-height:65vh}.inner h1{font-size:clamp(46px,6vw,87px);letter-spacing:-.06em;margin:12px 0 18px}.inner h2{font-size:35px;margin:22px 0 10px}.inner .grid{margin-top:26px}.back{display:inline-block;margin-bottom:14px;font-size:14px}.detail{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;align-items:start}.detail-art{aspect-ratio:1.3;overflow:hidden}.detail p{max-width:54ch;margin-bottom:15px}.detail .price{font-size:23px}.detail .btn{margin-top:10px}.detail .save{vertical-align:middle;margin-left:7px}.specs{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0;margin:12px 0;border-block:1px solid var(--line)}.specs span+span::before{content:"·";margin-right:12px}.slot{background:#eaece0;max-width:600px;padding:25px;margin-top:23px}.slot p{margin-bottom:14px}.slot button{margin-top:18px}.empty{padding:25px 0}.empty .btn{margin-top:14px}.foot{margin-top:59px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}.foot .wrap{display:flex;justify-content:space-between;gap:15px}.foot a{font-weight:650}
-@media(max-width:950px){.wrap{width:calc(100% - 56px)}.hero-copy{padding:30px 28px}.hero{min-height:390px}.card-row{display:block}}
-@media(max-width:660px){.wrap{width:calc(100% - 32px)}.nav{height:62px}.brand{font-size:33px}.brand svg{width:23px}.nav nav{gap:12px;font-size:12px}.hero{display:flex;flex-direction:column;margin-top:16px;margin-bottom:34px}.hero-copy{padding:28px 22px 30px;align-self:stretch}.hero h1{font-size:clamp(53px,13.5vw,78px)}.hero-copy p{margin:16px 0 19px}.hero .eyebrow{margin-bottom:14px}.hero-art{aspect-ratio:1.44}.filter{grid-template-columns:1fr;gap:11px;padding:13px}.filter p{padding:0}.grid,.detail{grid-template-columns:1fr;gap:17px}.section-head{align-items:start}.inner{padding-top:26px}.detail-art{aspect-ratio:1.48}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{position:relative;border-bottom:1px solid var(--line);min-width:0}.thumb{display:block;aspect-ratio:1.62;overflow:hidden}.thumb img,.detail-art img{width:100%;height:100%;display:block;object-fit:cover}.thumb img{transition:transform .45s ease}.card:hover .thumb img,.thumb:focus-visible img{transform:scale(1.045)}.card-body{padding:15px 0 19px}.card-body h3{font-size:29px;margin:5px 0 8px}.card-body p,.muted{color:var(--muted)}.price{font-weight:750}.card-row{display:flex;justify-content:space-between;align-items:start;gap:7px}.save{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);color:var(--green);background:var(--paper);font-size:22px;line-height:1}.card .save{position:absolute;top:10px;right:10px}.save[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.inner{padding:41px 0 68px;min-height:65vh}.inner h1{font-size:clamp(46px,6vw,87px);letter-spacing:-.06em;margin:12px 0 18px}.inner h2{font-size:35px;margin:22px 0 10px}.inner .grid{margin-top:26px}.back{display:inline-block;margin-bottom:14px;font-size:14px}.detail{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;align-items:start}.detail-art{aspect-ratio:1.45;overflow:hidden;background:#e5e1d5}.detail p.image-note{font-size:12px;margin-top:17px;color:var(--muted)}.detail p{max-width:54ch;margin-bottom:15px}.detail .price{font-size:23px}.detail .btn{margin-top:10px}.detail .save{vertical-align:middle;margin-left:7px}.specs{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0;margin:12px 0;border-block:1px solid var(--line)}.specs span+span::before{content:"·";margin-right:12px}.slot{background:#eaece0;max-width:600px;padding:25px;margin-top:23px}.slot p{margin-bottom:14px}.slot button{margin-top:18px}.empty{padding:25px 0}.empty .btn{margin-top:14px}.foot{margin-top:59px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}.foot .wrap{display:flex;justify-content:space-between;gap:15px}.foot a{font-weight:650}
+@media(max-width:950px){.wrap{width:calc(100% - 56px)}.hero{min-height:555px}.card-row{flex-wrap:wrap}}
+@media(max-width:660px){.wrap{width:calc(100% - 32px)}.nav{height:62px}.brand{font-size:33px}.brand svg{width:23px}.nav nav{gap:12px;font-size:12px}.hero{min-height:570px}.hero-art{width:100%}.hero::after{background:linear-gradient(0deg,#11170ff5 0%,#11170fbb 38%,transparent 84%)}.hero-art img{object-position:57% 53%}.hero-body{display:block;padding:165px 6px 21px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-copy p{margin:16px 0 19px}.hero .eyebrow{margin-bottom:14px}.featured{display:block;margin-top:24px;width:max-content;min-width:0;font-size:18px}.featured span{font-size:9px}.collection{padding-top:30px}.filter{grid-template-columns:1fr;gap:11px;padding:13px}.filter p{padding:0}.grid,.detail{grid-template-columns:1fr;gap:17px}.section-head{align-items:start}.inner{padding-top:26px}.detail-art{aspect-ratio:1.48}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <header class="top"><div class="wrap nav">
 <a href="#" class="brand" aria-label="Haven home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 25h26M6 25V14l10-8 10 8v11M13 25v-8h6v8M3 16 16 5l13 11"/></svg>haven</a>
 <nav aria-label="Primary"><a href="#homes" data-nav="homes">Find a home</a><a href="#saved" data-nav="saved">Saved <span class="count" id="saved-count">0</span></a></nav>
 </div></header>
-<main class="wrap" id="app"></main>
-<footer class="foot"><div class="wrap"><span>Haven · Fictional real estate demo</span><a href="/work/haven/">Project overview ↗</a></div></footer>
+<main id="app"></main>
+<footer class="foot"><div class="wrap"><span>Haven · Fictional real estate demo · <a href="CREDITS.md">Photo credits</a></span><a href="/work/haven/">Project overview ↗</a></div></footer>
 <script>
 const homes = [
- {id:'alder',name:'Alder House',area:'Inverness',price:925000,beds:3,baths:2,size:'1,840',tone:0,description:'A low-slung timber house on the edge of a meadow. A wall of west-facing glass opens the living room to a terrace, while deep eaves shade the house through the afternoon.'},
- {id:'sandpiper',name:'Sandpiper Cottage',area:'Point Reyes',price:685000,beds:2,baths:1,size:'1,120',tone:1,description:'A compact coastal cottage with a sheltered porch, a sunny kitchen and an easy path down to the bay. A small garden wraps around the southern side of the house.'},
- {id:'stone',name:'Stone & Laurel',area:'Olema',price:1180000,beds:4,baths:3,size:'2,360',tone:2,description:'A stone and cedar retreat on an open hillside. The central courtyard connects the main house and guest wing and catches the morning light.'}
+ {id:'alder',name:'Alder House',area:'Inverness',price:925000,beds:3,baths:2,size:'1,840',photo:'Timber and glass cabin among autumn trees',position:'50% 59%',description:'A timber retreat framed by trees. A wall of glass overlooks the woods, and a broad deck draws the living space outdoors.'},
+ {id:'sandpiper',name:'Sandpiper Cottage',area:'Point Reyes',price:685000,beds:2,baths:1,size:'1,120',photo:'Blue clapboard cottage above coastal dunes',position:'50% 53%',description:'A compact coastal cottage with a sheltered porch, a sunny kitchen and an easy path down to the bay. A small garden wraps around the southern side of the house.'},
+ {id:'stone',name:'Stone & Laurel',area:'Olema',price:1180000,beds:4,baths:3,size:'2,360',photo:'Stone house with tall windows and a landscaped garden',position:'49% 52%',description:'A stone and cedar retreat on an open hillside. The central courtyard connects the main house and guest wing and catches the morning light.'}
 ];
-const palettes = [
- ['#bac6a9','#ede1ae','#8b9b79','#5f775d','#354e3c','#707a48','#a37b50','#553e2f','#c79962','#d8ae74','#44594f'],
- ['#bdcbd0','#f5e3bd','#91a1a1','#718a83','#42645f','#a0a07a','#a56d55','#664e46','#c49c7f','#e5b899','#54717a'],
- ['#cfbd9b','#f4d297','#ad9872','#797e5b','#4a5b45','#9c8d54','#8c815c','#4c4e3f','#b6ab81','#d6be8d','#515b53']
-];
-function landscape(tone, label, hero=false){
- const [sky,sun,hills,mid,trees,ground,wood,roof,side,light,glass]=palettes[tone];
- let seed=79+tone*18;
- const random=()=>((seed=(seed*48271)%2147483647)/2147483647);
- let grove='',grass='',siding='';
- for(let i=0;i<67;i++){
-   const x=i*14-18+random()*15,y=305+random()*90,h=25+random()*98,w=9+random()*17;
-   grove+=`<path d="M${x} ${y-h}l${w} ${h}h-${w*2}z" fill="${i%3?trees:mid}" opacity="${.38+random()*.52}"/>`;
- }
- for(let i=0;i<108;i++){
-   const x=random()*900,y=440+random()*190,length=2+random()*14;
-   grass+=`<path d="M${x} ${y}q-2 -${length/2} -${length*.6} -${length}m${length*.6} ${length}l${length*.5} -${length*.7}" stroke="${i%3?trees:light}" opacity=".43" stroke-width="${.7+random()*1.3}"/>`;
- }
- for(let i=0;i<29;i++){const x=287+i*13;siding+=`<path d="M${x} 340v119" stroke="${roof}" opacity=".29"/>`;}
- const shape=tone===1
- ? `<path d="M294 451V348L464 242l185 105v113z" fill="${wood}"/><path d="M287 354l177-118 196 113-8 12-189-99-170 104z" fill="${roof}"/><path d="M649 352l65-29v109l-65 28z" fill="${side}"/>`
- : tone===2
- ? `<path d="M183 429v-54l108-38 54 17v109z" fill="${side}"/><path d="M170 374l120-45 63 23-8 10-54-17-117 39z" fill="${roof}"/><path d="M204 386l48-16v37l-48 12z" fill="${glass}"/><path d="M282 454V348l330-34 74 30v120z" fill="${wood}"/><path d="M666 335l97 29v68l-97 32z" fill="${side}"/><path d="M274 340l335-42 162 59-5 11-159-49-333 38z" fill="${roof}"/>`
- : `<path d="M282 454V343l366-42v163z" fill="${wood}"/><path d="M648 301l100 49v86l-100 28z" fill="${side}"/><path d="M258 346l394-65 114 64-13 15-110-49-383 57z" fill="${roof}"/>`;
- return `<svg viewBox="0 0 900 610" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
- <rect width="900" height="610" fill="${sky}"/><circle cx="688" cy="146" r="71" fill="${sun}"/>
- <path d="M0 254Q124 177 229 226T405 224Q503 172 597 235T900 213V478H0Z" fill="${hills}"/>
- <path d="M0 324q165-98 299-56t257 34q156-92 344-32v220H0Z" fill="${mid}"/>
- ${grove}<path d="M0 403q197-82 404-15t496-7v229H0z" fill="${ground}"/>
- <path d="M0 491q203-54 337-26t563-29v174H0z" fill="${trees}" opacity=".25"/>
- <path d="M639 455q-85 37-96 69t84 86H359q-36-48 44-90t163-62z" fill="${light}" opacity=".57"/>
- <path d="M253 456l404-6 119-21-28 20-83 34-421-11z" fill="${roof}" opacity=".68"/>${shape}
- ${siding}<path d="M311 371l306-27v108l-306-5z" fill="${roof}"/>
- <path d="M321 378l286-23v87l-286-4z" fill="${glass}"/>
- <path d="M321 423l87-30 64 17 100-35 35 4v63l-286-4z" fill="${light}" opacity=".59"/>
- <path d="M379 373v67m56-71v72m57-77v77m56-82v83M321 400l286-12" stroke="${roof}" stroke-width="5"/>
- <path d="M321 383l286-22" stroke="${sun}" opacity=".62"/>
- <path d="M665 345l47 17v49l-47 13z" fill="${roof}"/><path d="M670 353l35 12v43l-35 10z" fill="${glass}"/>
- ${grass}<path d="M26 536q58-87 76-235m-16 114Q61 366 34 352m62 29q14-45 51-59m-71 127q43-42 88-51M872 510q-33-78-38-172m9 74q32-38 57-43" stroke="${roof}" stroke-width="6" opacity=".65" fill="none"/>
- ${hero?'<path d="M8 8h29M8 8v29m855 565h29m0-29v29" stroke="#f7f4eb" opacity=".7"/>':''}</svg>`;
+function photo(home,mode){
+ const hero=mode==='hero';
+ const card=mode==='card';
+ const responsive=home.id==='alder'&&!card
+   ? 'srcset="images/alder-small.webp 620w, images/alder.webp 1500w" sizes="(max-width: 660px) 100vw, 76vw"'
+   : '';
+ const positioning=hero?'':`style="object-position:${home.position}"`;
+ const imageFile=home.id==='alder'&&card?'alder-small':home.id;
+ return `<img src="images/${imageFile}.webp" ${card?'loading="lazy"':''} ${responsive} ${positioning} ${hero?'fetchpriority="high" decoding="sync"':'decoding="async"'} alt="${home.photo}">`;
 }
 const key='haven.demo.v1';
 const initial={saved:[],budget:1300000,area:'All areas',visits:{}};
@@ -78,7 +54,7 @@ const app=document.querySelector('#app');
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 const slots=['Saturday · 10:00 AM','Saturday · 2:30 PM','Sunday · 11:30 AM'];
 function saveButton(h){const saved=state.saved.includes(h.id);return `<button type="button" class="save" data-save="${h.id}" aria-label="${saved?'Remove from saved homes:':'Save home:'} ${h.name}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`;}
-function cards(list){return list.map(h=>`<article class="card"><a class="thumb" href="#home/${h.id}" aria-label="View ${h.name}">${landscape(h.tone,'Illustration of '+h.name)}</a>${saveButton(h)}<div class="card-body"><div class="card-row"><span class="eyebrow">${h.area}</span><span class="price">${money(h.price)}</span></div><h3><a href="#home/${h.id}">${h.name}</a></h3><p>${h.beds} beds · ${h.baths} baths · ${h.size} sq ft</p></div></article>`).join('');}
+function cards(list){return list.map(h=>`<article class="card"><a class="thumb" href="#home/${h.id}" aria-label="View ${h.name}">${photo(h,'card')}</a>${saveButton(h)}<div class="card-body"><div class="card-row"><span class="eyebrow">${h.area}</span><span class="price">${money(h.price)}</span></div><h3><a href="#home/${h.id}">${h.name}</a></h3><p>${h.beds} beds · ${h.baths} baths · ${h.size} sq ft</p></div></article>`).join('');}
 function matches(){return homes.filter(h=>h.price<=state.budget&&(state.area==='All areas'||state.area===h.area));}
 function results(){
  const list=matches();
@@ -87,16 +63,16 @@ function results(){
  document.querySelector('#results').innerHTML=list.length?cards(list):'<p class="empty">No homes match. Try a higher budget or a different area.</p>';
 }
 function listings(hero){
- return `${hero?`<section class="hero"><div class="hero-copy"><span class="eyebrow">California coast &amp; country</span><h1>Find your<br><em>kind of quiet.</em></h1><p>Considered homes between the rolling hills and the Pacific. Find the place that feels like yours.</p><a class="btn" href="#homes">Explore homes <span aria-hidden="true">↗</span></a></div><figure class="hero-art">${landscape(0,'Timber home in a meadow beneath the setting sun',true)}<figcaption>ALDER HOUSE · INVERNESS</figcaption></figure></section>`:''}
- <section class="${hero?'':'inner'}"><div class="section-head"><div><p class="eyebrow">The coastal collection</p><${hero?'h2':'h1'}>Homes to make your own</${hero?'h2':'h1'}></div></div>
+ return `${hero?`<section class="hero"><figure class="hero-art">${photo(homes[0],'hero')}</figure><div class="wrap hero-body"><div class="hero-copy"><span class="eyebrow">California coast &amp; country</span><h1>Find your<br><em>kind of quiet.</em></h1><p>Considered homes between the rolling hills and the Pacific.</p><a class="btn" href="#homes">Explore homes <span aria-hidden="true">↗</span></a></div><a class="featured" href="#home/alder"><span>Featured home · Inverness</span>Alder House ↗</a></div></section>`:''}
+ <section class="wrap ${hero?'collection':'inner'}"><div class="section-head"><div><p class="eyebrow">The coastal collection</p><${hero?'h2':'h1'}>Homes to make your own</${hero?'h2':'h1'}></div></div>
  <div class="filter"><label for="area">Area<select id="area">${['All areas',...homes.map(h=>h.area)].map(a=>`<option ${state.area===a?'selected':''}>${a}</option>`).join('')}</select></label><label for="budget">Maximum budget <output id="budget-value" for="budget"></output><input id="budget" type="range" min="600000" max="1300000" step="5000" value="${state.budget}"></label><p id="result-count" role="status"></p></div><div class="grid" id="results"></div></section>`;
 }
 function property(h){
- return `<section class="inner"><a class="back text-link" href="#homes">← All homes</a><div class="detail"><figure class="detail-art">${landscape(h.tone,'Illustration of '+h.name)}</figure><div><span class="eyebrow">${h.area}, California</span><h1>${h.name}</h1><p class="price">${money(h.price)}</p><div class="specs"><span>${h.beds} beds</span><span>${h.baths} baths</span><span>${h.size} sq ft</span></div><p>${h.description}</p><a class="btn" href="#${state.visits[h.id]?'confirmed':'visit'}/${h.id}">${state.visits[h.id]?'View tour confirmation':'Schedule a tour'} ↗</a> ${saveButton(h)}</div></div></section>`;
+ return `<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><div class="detail"><figure class="detail-art">${photo(h,'detail')}</figure><div><span class="eyebrow">${h.area}, California</span><h1>${h.name}</h1><p class="price">${money(h.price)}</p><div class="specs"><span>${h.beds} beds</span><span>${h.baths} baths</span><span>${h.size} sq ft</span></div><p>${h.description}</p><a class="btn" href="#${state.visits[h.id]?'confirmed':'visit'}/${h.id}">${state.visits[h.id]?'View tour confirmation':'Schedule a tour'} ↗</a> ${saveButton(h)}<p class="image-note">Reference photography for a fictional listing.</p></div></div></section>`;
 }
 function tour(h,confirmed){
  const selected=state.visits[h.id];
- return `<section class="inner"><a class="back text-link" href="#home/${h.id}">← ${h.name}</a><p class="eyebrow">${h.area} · ${h.name}</p><h1>${confirmed?'Tour confirmed':'Schedule a tour'}</h1>${confirmed?
+ return `<section class="wrap inner"><a class="back text-link" href="#home/${h.id}">← ${h.name}</a><p class="eyebrow">${h.area} · ${h.name}</p><h1>${confirmed?'Tour confirmed':'Schedule a tour'}</h1>${confirmed?
  `<div class="slot"><p class="muted">Your demo appointment</p><h2>${slots[selected]}</h2><p>Pacific time · ${h.name}</p><p>This is a simulated appointment.</p><a class="btn" href="#homes">Explore more homes ↗</a> <a class="btn alt" href="#visit/${h.id}">Change time</a></div>`:
  `<form class="slot" data-tour="${h.id}"><p>Choose a sample viewing time in Pacific time.</p><label for="time">Available times<select required id="time" name="time"><option value="" ${selected===undefined?'selected':''}>Choose a time</option>${slots.map((s,i)=>`<option value="${i}" ${selected===i?'selected':''}>${s}</option>`).join('')}</select></label><button class="btn">Confirm demo tour ↗</button></form>`}</section>`;
 }
@@ -107,11 +83,11 @@ function render(){
  document.querySelectorAll('[data-nav]').forEach(link=>link.dataset.nav===route?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
  if(route==='saved'){
    const saved=homes.filter(home=>state.saved.includes(home.id));
-   app.innerHTML=`<section class="inner"><a class="back text-link" href="#homes">← All homes</a><h1>Saved homes</h1>${saved.length?`<div class="grid">${cards(saved)}</div>`:'<div class="empty"><p>Save a home to keep it handy here.</p><a class="btn" href="#homes">Explore homes ↗</a></div>'}</section>`;
+   app.innerHTML=`<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><h1>Saved homes</h1>${saved.length?`<div class="grid">${cards(saved)}</div>`:'<div class="empty"><p>Save a home to keep it handy here.</p><a class="btn" href="#homes">Explore homes ↗</a></div>'}</section>`;
  }else if(route==='home'&&h){app.innerHTML=property(h);}
  else if((route==='visit'||route==='confirmed')&&h){app.innerHTML=tour(h,route==='confirmed'&&Number.isInteger(state.visits[h.id]));}
  else if(!route||route==='homes'){app.innerHTML=listings(!route);results();}
- else{app.innerHTML='<section class="inner"><h1>Page unavailable</h1><a class="btn" href="#homes">Explore homes ↗</a></section>';}
+ else{app.innerHTML='<section class="wrap inner"><h1>Page unavailable</h1><a class="btn" href="#homes">Explore homes ↗</a></section>';}
 }
 app.addEventListener('input',event=>{
  if(event.target.id==='budget')state.budget=Number(event.target.value);
