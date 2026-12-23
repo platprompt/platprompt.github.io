@@ -9,7 +9,9 @@
   <link rel="canonical" href="https://platprompt.github.io/">
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/language.css">
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/language.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +24,9 @@
         <a href="/research/">Research</a>
         <a href="https://papayiwlab.github.io/">PAPAYIW <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </nav>
+      <div class="languages" role="group" aria-label="Language / ภาษา" hidden>
+        <button type="button" lang="en" data-lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" lang="th" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -46,8 +51,8 @@
         <h2 class="section-title" id="work-title">Live demos</h2>
         <p class="intro">Try the demos and read the prompts behind each build.</p>
         <form class="work-filters" aria-label="Filter projects" hidden>
-          <div class="filter-field"><label for="work-type">Type</label><select id="work-type" name="type"><option value="">All types</option><option>Booking</option><option value="Dashboard">SaaS dashboard</option><option>Directory</option><option value="Gallery">Creative &amp; 3D</option><option>Learning</option><option value="Storefront">E-commerce</option><option value="Tool">Web apps &amp; tools</option></select></div>
-          <div class="filter-field"><label for="work-industry">Industry</label><select id="work-industry" name="industry"><option value="">All industries</option><option>Art &amp; culture</option><option>Education</option><option>Energy</option><option>Fitness</option><option>Food &amp; drink</option><option>Furniture &amp; interiors</option><option>Gardening</option><option>Healthcare</option><option>Home services</option><option>Hospitality</option><option>Real estate</option><option>Weather &amp; daylight</option></select></div>
+          <div class="filter-field"><label for="work-type">Type</label><select id="work-type" name="type"><option value="">All types</option><option value="Booking">Booking</option><option value="Dashboard">SaaS dashboard</option><option value="Directory">Directory</option><option value="Gallery">Creative &amp; 3D</option><option value="Learning">Learning</option><option value="Storefront">E-commerce</option><option value="Tool">Web apps &amp; tools</option></select></div>
+          <div class="filter-field"><label for="work-industry">Industry</label><select id="work-industry" name="industry"><option value="">All industries</option><option value="Art &amp; culture">Art &amp; culture</option><option value="Education">Education</option><option value="Energy">Energy</option><option value="Fitness">Fitness</option><option value="Food &amp; drink">Food &amp; drink</option><option value="Furniture &amp; interiors">Furniture &amp; interiors</option><option value="Gardening">Gardening</option><option value="Healthcare">Healthcare</option><option value="Home services">Home services</option><option value="Hospitality">Hospitality</option><option value="Real estate">Real estate</option><option value="Weather &amp; daylight">Weather &amp; daylight</option></select></div>
           <button type="reset" class="filter-reset" disabled>Clear filters</button>
           <p class="filter-count" role="status">12 projects</p>
         </form>

@@ -47,11 +47,11 @@ function drawHero(canvas) {
     const steps = compact ? 80 : 118;
     context.save();
     if (otherSide) {
-      context.translate(1165, 453);
+      context.translate(1165, 464);
       context.rotate(Math.PI);
       context.scale(1.05, .91);
     } else {
-      context.translate(0, -14);
+      context.translate(0, -21);
     }
 
     // Build the center line and local elliptical frame once for each sample.
@@ -59,11 +59,12 @@ function drawHero(canvas) {
     for (let step = 0; step <= steps; step += 1) {
       const u = step / steps;
       const waft = Math.sin(phase + u * 4.2);
-      const envelope = Math.sin(Math.PI * u) ** .84 * (1 - .66 * u);
+      const crossSection = Math.sin(Math.PI * u) ** .84;
+      const envelope = crossSection * (1 - .54 * u);
       spine.push({
-        x: 104 + 502 * u - 87 * bell(u, .155, .175) + 11 * waft,
-        y: 202 - 81 * bell(u, .19, .16) + 77 * bell(u, .50, .24) + 17 * waft,
-        radius: 5 + 153 * envelope,
+        x: 120 + 484 * u - 89 * bell(u, .155, .175) + 11 * waft,
+        y: 201 - 114 * bell(u, .20, .183) + 77 * bell(u, .50, .245) + 16 * waft,
+        radius: 5 + 188 * envelope + 37 * crossSection * bell(u, .26, .18),
         twist: -1.72 + 3.66 * u + .32 * Math.sin(u * Math.PI) + .14 * waft
       });
     }
@@ -100,8 +101,8 @@ function drawHero(canvas) {
   function render() {
     if (!width || !height) return;
     const compact = width <= 660;
-    const scale = compact ? Math.min(width / 1080, height / 650) : Math.min(width / 1340, height / 466);
-    const verticalScale = scale * (compact ? 1.58 : 1);
+    const scale = compact ? Math.min(width / 1095, height / 670) : Math.min(width / 1390, height / 493);
+    const verticalScale = scale * (compact ? 1.49 : 1);
     context.clearRect(0, 0, width, height);
     context.save();
     context.translate((width - 1165 * scale) / 2, (height - 426 * verticalScale) / 2);
@@ -137,6 +138,7 @@ function drawHero(canvas) {
   }
 
   function updateMotion() {
+    document.documentElement.toggleAttribute("data-motion-paused", pausedByVisitor);
     toggle.hidden = motion.matches;
     toggle.setAttribute("aria-label", pausedByVisitor ? "Resume animation" : "Pause animation");
     icon.setAttribute("d", pausedByVisitor ? "M8 5l12 7-12 7z" : "M9 5v14m6-14v14");

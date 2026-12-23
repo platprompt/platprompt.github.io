@@ -17,10 +17,12 @@ The hero uses the locally available DIN-like face first, with a system sans fall
 
 ## Motion and surface
 
-Canvas projects two asymmetric elliptical ribbons. The line density, perspective and ink gradient define the folds. A fixed, low-opacity grain gives the dark field a barely visible texture. The artwork is still under reduced motion and suspends animation offscreen or when paused. The Vortex symbol doubles as the favicon. Eighteen rotating blades and a central dot form a mint silhouette (#6effaf) that stays legible at 16 px.
+Canvas projects two asymmetric elliptical ribbons with fuller folds at the upper left and lower right. The line density, perspective and mint gradient define the folds. A still grain and a quiet center preserve headline legibility. The H Vortex retains its eighteen blade profiles and central dot. Each blade uses two inset mint contours over a translucent fill to preserve the silhouette at 16 px. The favicon is static, and on-page marks rotate once per minute. The homepage pause control freezes the wave and the marks together. Reduced motion holds both still, and the Canvas also pauses when offscreen.
 
 ## Layout and interaction
 
 Content is constrained to 1240 CSS pixels. Work covers are paired at 3:2 on desktop and sit in one column at 660 pixels and below. At 375 pixels and below the header puts the brand above the navigation so four destinations can be reached comfortably. Active navigation uses brighter type and retains visible keyboard focus.
 
 Project pages prioritize the demo and use a native prompt disclosure with a direct text-file link. Type and industry filters are independent. Project links remain in the HTML so the gallery is browsable without scripting.
+
+The EN / ไทย switch sits beside navigation, above the links on smaller screens. Thai labels use normal tracking and generous line height. Navigation arrows point horizontally. The Vortex symbol uses concentric mint outlines and respects motion preferences.

@@ -1,0 +1,15 @@
+.languages:not([hidden]){display:flex;align-items:center;gap:4px;color:var(--line)}
+.languages button{background:none;border:0;color:var(--muted);cursor:pointer;font:600 13px/1.5 "Segoe UI",Tahoma,sans-serif;min-height:44px;min-width:34px;padding:0 4px}
+.languages button[aria-pressed=true],.languages button:hover{color:var(--accent)}
+.header-inner .site-nav{margin-left:auto}
+.header-inner{column-gap:clamp(20px,4vw,64px)}
+:lang(th) :is(.section-title,.page-title,.directory a,.category,.repo-item h2,.directory span,.filter-field label){letter-spacing:normal;line-height:1.45}
+:lang(th) :is(.directory span,.category,.filter-field label){font-family:"Segoe UI",Tahoma,sans-serif;font-size:13px}
+:lang(th) .intro,:lang(th) .repo-item p{line-height:1.85}
+@media(max-width:790px){
+ .header-inner{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:7px}
+ .languages{grid-area:1/2}
+ .header-inner .site-nav{grid-column:1/-1;margin:0;justify-content:space-between;flex-wrap:wrap}
+ .site-nav a{font-size:clamp(12px,3.5vw,14px)}
+}
+@media(max-width:360px){.site-nav .icon{display:none}}

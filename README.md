@@ -77,3 +77,5 @@ All brands and transactions in the demos are illustrative. No real reservations,
 The PlatPrompt identity follows the owner's green waveform artwork. The individual demos, prompts and artwork were made for this collection. The general idea of pairing briefs and live work was studied using [MilerDev’s video](https://www.youtube.com/watch?v=5rmjGmHyw1s) and [ohmiler’s gallery](https://github.com/ohmiler/awesome-frontend-prompts). Their prompt files, code and screenshots are not distributed here.
 
 [OpenWebX](https://github.com/platprompt/openwebx) is the public project for immersive web experiences.
+
+The EN / ไทย selector changes the gallery, project notes and research navigation. It remembers the selection in this browser. Individual portfolio demos and original prompts stay in English.
