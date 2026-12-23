@@ -1,15 +1,1 @@
-Build KNOTROOM, a small interactive museum exhibition for three kinetic sculptures. Design the exhibition, write the copy and generate the geometry from scratch. Work in a cleanroom without outside references or copied artwork, code, or prompts.
-
-Deliver the demo as platprompt.github.io/demos/knotroom/index.html. Keep the knotroom slug and link to /work/knotroom/ in the footer. Write the entire demo in one HTML file with inline CSS and JavaScript. It must run directly from file:// while offline. Use no external fonts, images, models, libraries, or network services. Use English throughout the interface.
-
-Generate three closed meshes from parametric curves and rounded cross-sections.
-- Helix uses a broad satin-bronze ribbon that weaves through three open lobes.
-- Fold uses a wide oxidized-copper band that bends and rolls across three waves.
-- Resonance uses a narrow brushed-titanium braid that loops through four lobes.
-Calculate normals and the perspective projection from scratch. Write the lighting equations yourself. Use depth testing so the objects occlude themselves as they turn. Give the models distinct finishes with a warm key light, a cool bounce, strip reflections, edge highlights, and fine brushed grain. Add a soft shadow below the floating work.
-
-Compose a dark contemporary museum gallery. Use warm charcoal, ivory type, copper accents, an oversized KNOTROOM heading, a softly lit stage, and a faint circle and axis behind the sculpture. Set the exhibition text on the left and the main work on the right on desktop. Below the stage, add a collection with a rendered thumbnail, name, and material for each piece. Stack the text and sculpture on small screens.
-
-Make each collection item open an addressable detail view such as #/works/helix. Include the title, material, short curatorial description, and controls for Exhibit, Front, Side and Top camera views. Allow the visitor to return to the gallery with a link or browser Back. Support pointer and touch drags on both axes, arrow keys, Home to reset, and a pause/play button for auto-rotation. Honor reduced-motion preferences. Expose the current work and camera state to assistive technology. Keep normal scrolling available around the touch target.
-
-Use a separate headless Playwright session to test the gallery on desktop and mobile. Capture the opening gallery at 1440 x 960. Check the collection-to-detail flow, deep links and Back, all camera presets, mouse and touch rotation, the pause control and arrow keys, the footer destination, and that the file makes no HTTP(S) requests.
+OpenWebX prompt moved to https://platprompt.github.io/openwebx/prompts/knotroom.txt

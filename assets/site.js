@@ -22,7 +22,7 @@ function drawHero(canvas) {
   let width = 0;
   let height = 0;
 
-  // Seeded grain stays fixed while the projected ribbons move underneath it.
+  // Seeded grain stays fixed while the ribbon moves underneath it.
   const grain = document.createElement("canvas");
   grain.width = grain.height = 160;
   const grainContext = grain.getContext("2d");
@@ -37,81 +37,61 @@ function drawHero(canvas) {
   grainContext.putImageData(pixels, 0, 0);
   const texture = context.createPattern(grain, "repeat");
 
-  function bell(value, center, spread) {
-    const distance = (value - center) / spread;
-    return Math.exp(-distance * distance);
-  }
-
-  function wing(otherSide, phase, compact) {
-    const lines = compact ? 34 : 56;
-    const steps = compact ? 80 : 118;
-    context.save();
-    if (otherSide) {
-      context.translate(1165, 464);
-      context.rotate(Math.PI);
-      context.scale(1.05, .91);
-    } else {
-      context.translate(0, -21);
-    }
-
-    // Build the center line and local elliptical frame once for each sample.
-    const spine = [];
-    for (let step = 0; step <= steps; step += 1) {
-      const u = step / steps;
-      const waft = Math.sin(phase + u * 4.2);
-      const crossSection = Math.sin(Math.PI * u) ** .84;
-      const envelope = crossSection * (1 - .54 * u);
-      spine.push({
-        x: 120 + 484 * u - 89 * bell(u, .155, .175) + 11 * waft,
-        y: 201 - 114 * bell(u, .20, .183) + 77 * bell(u, .50, .245) + 16 * waft,
-        radius: 5 + 188 * envelope + 37 * crossSection * bell(u, .26, .18),
-        twist: -1.72 + 3.66 * u + .32 * Math.sin(u * Math.PI) + .14 * waft
-      });
-    }
-
-    const ink = context.createLinearGradient(12, 83, 600, 284);
-    ink.addColorStop(0, "rgba(84, 226, 156, .05)");
-    ink.addColorStop(.12, "rgba(133, 248, 186, .74)");
-    ink.addColorStop(.31, "rgba(84, 234, 156, .81)");
-    ink.addColorStop(.53, "rgba(70, 179, 127, .48)");
-    ink.addColorStop(.77, "rgba(64, 149, 111, .25)");
-    ink.addColorStop(1, "rgba(35, 91, 65, 0)");
+  function ribbon(compact) {
+    const lines = compact ? 32 : 56;
+    const ink = context.createLinearGradient(0, 0, 1440, 0);
+    for (const [offset, color] of [
+      [0, "#54e29c00"], [.05, "#54e29c00"], [.225, "#84ffc2e8"],
+      [.30, "#57edaae0"], [.42, "#4eae833f"], [.5, "#47936f19"],
+      [.6, "#4eae833f"], [.73, "#55ecaac0"], [.775, "#84ffc2ec"],
+      [.95, "#54e29c00"], [1, "#54e29c00"]
+    ]) ink.addColorStop(offset, color);
     context.strokeStyle = ink;
 
     for (let row = 0; row < lines; row += 1) {
-      const across = row / (lines - 1);
-      const profile = (across - .5) * 3.92;
-      context.globalAlpha = .44 + .47 * Math.sin(across * Math.PI) + (row % 7 === 0 ? .09 : 0);
+      const u = row / (lines - 1);
+      const angle = u * Math.PI;
+      const drift = Math.sin(time + angle);
+      const fold = Math.sin(angle);
+      const left = 381 + 104 * u - 98 * fold + 19 * drift;
+      const top = 52 + 355 * u - 28 * fold + 13 * drift;
+      const right = 995 + 60 * u + 119 * fold + 18 * Math.cos(time - angle);
+      const bottom = 170 + 325 * u + 24 * fold + 16 * Math.sin(time - angle);
+      const middle = 170 + 185 * u + 22 * Math.cos(time + angle);
+      context.globalAlpha = .77 + .23 * fold;
       context.beginPath();
-      for (let step = 0; step <= steps; step += 1) {
-        const sample = spine[step];
-        const angle = sample.twist + profile;
-        const depth = Math.sin(angle) * sample.radius;
-        const perspective = 1 + depth * .00067;
-        const x = sample.x - depth * .55 + Math.cos(angle) * sample.radius * .12;
-        const y = sample.y + Math.cos(angle) * sample.radius * perspective + depth * .20;
-        if (step === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
-      }
+      context.moveTo(0, 265 + 178 * u - 98 * fold + 24 * drift);
+      context.bezierCurveTo(224 + 138 * fold, 402 - 175 * u + 88 * fold, left - 126, top, left, top);
+      context.bezierCurveTo(left + 139, top, 527 + 70 * u, middle - 40 + 85 * u, 720, middle);
+      context.bezierCurveTo(913 - 70 * u, middle + 40 - 85 * u, right - 108, bottom, right, bottom);
+      context.bezierCurveTo(right + 119, bottom, 1206 - 133 * fold, 274 - 178 * u - 92 * fold, 1440, 86 + 200 * u + 96 * fold);
       context.stroke();
     }
-    context.restore();
+
+    const fade = context.createLinearGradient(0, 0, 1440, 0);
+    fade.addColorStop(.05, "#0000");
+    fade.addColorStop(.225, "#000");
+    fade.addColorStop(.775, "#000");
+    fade.addColorStop(.95, "#0000");
+    context.globalAlpha = 1;
+    context.globalCompositeOperation = "destination-in";
+    context.fillStyle = fade;
+    context.fillRect(0, 0, 1440, 560);
   }
 
   function render() {
     if (!width || !height) return;
     const compact = width <= 660;
-    const scale = compact ? Math.min(width / 1095, height / 670) : Math.min(width / 1390, height / 493);
-    const verticalScale = scale * (compact ? 1.49 : 1);
+    const scale = Math.min(width / 1440, height / 485);
+    const verticalScale = Math.min(height / 560, scale * 2.25, (1440 + width * .28) / 1440);
     context.clearRect(0, 0, width, height);
     context.save();
-    context.translate((width - 1165 * scale) / 2, (height - 426 * verticalScale) / 2);
+    context.translate((width - 1440 * scale) / 2, (height - 560 * verticalScale) / 2);
     context.scale(scale, verticalScale);
-    context.lineWidth = (compact ? .57 : .68) / Math.sqrt(scale * verticalScale);
+    context.lineWidth = (compact ? .58 : .81) / Math.sqrt(scale * verticalScale);
     context.lineCap = "round";
     context.lineJoin = "round";
-    wing(false, time, compact);
-    wing(true, -time + .94, compact);
+    ribbon(compact);
     context.restore();
 
     context.fillStyle = texture;

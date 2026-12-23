@@ -1,118 +1,12 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Haven — Homes with a sense of place</title>
-<style>
-:root{--paper:#f7f4eb;--ink:#243528;--muted:#535f50;--line:#d9d8ca;--green:#263d30;--serif:Georgia,serif;--sans:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}a,button,select,input[type=range]{touch-action:manipulation}button,select,input[type=range]{cursor:pointer}:focus-visible{outline:3px solid #9c531f;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}svg{display:block;width:100%;height:100%}
-.wrap{width:min(1296px,calc(100% - 104px));margin:auto}.top{border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:40px/.9 var(--serif);letter-spacing:-3px;display:flex;align-items:center;gap:8px}.brand svg{width:28px;height:28px}.nav nav{display:flex;align-items:center;gap:28px;font-size:14px}.nav nav a{padding:10px 0}.nav a[aria-current]{font-weight:750}.nav a:last-child{display:flex;gap:8px}.count{font-size:11px;background:#e7e7d9;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:clamp(560px,45vw,740px);color:#faf7ed;background:#171e17}
-.hero-art,.hero-art img,.hero::after{position:absolute;inset:0;width:100%;height:100%}.hero-art{left:auto;width:76%;z-index:-2}.hero-art img{object-fit:cover;object-position:60% 41%}.hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#171e17 0%,#171e17 23%,#171e17ac 43%,transparent 72%),linear-gradient(0deg,#11170ecc,transparent 32%)}
-.hero-body{padding:68px 0 50px;display:flex;align-items:end;justify-content:space-between;gap:24px}.hero-copy{max-width:720px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
-.hero .eyebrow{margin-bottom:20px;color:#f6eee0;display:flex;align-items:center;gap:11px}.hero .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
-.hero h1{font-size:clamp(70px,8.7vw,136px);letter-spacing:-.075em;line-height:.86}.hero h1 em{color:#ded4ba;font-weight:400}
-.hero-copy p{max-width:330px;margin:24px 0;color:#f0ece0;font-size:16px}.hero .btn{background:#f7f3e9;color:#243528;border-color:#f7f3e9}.hero .btn:hover{background:#ded4ba}
-.featured{flex:none;min-width:182px;border-top:1px solid #f1e8d5aa;padding:12px 2px 0;font:25px/1.1 var(--serif)}.featured span{display:block;font:700 10px/1.3 var(--sans);letter-spacing:.17em;text-transform:uppercase;margin-bottom:6px}.featured:hover{text-decoration:underline;text-underline-offset:4px}
-.collection{padding-top:42px}.section-head .eyebrow{letter-spacing:.23em}
-.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:10px 20px;background:var(--green);color:white;border:1px solid var(--green);font-weight:650}.btn:hover{background:#385844}.btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:#e7e7d9}.text-link{font-weight:650;text-decoration:underline;text-underline-offset:4px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}.section-head h2{font-size:clamp(36px,4.15vw,62px);letter-spacing:-.05em}.section-head .eyebrow{margin:0 0 9px;color:var(--muted)}.filter{display:grid;grid-template-columns:minmax(140px,1fr) minmax(210px,1.55fr) auto;gap:25px;align-items:end;padding:15px 19px;background:#eeeee3;border-block:1px solid var(--line);margin-bottom:23px}.filter label,.slot label{display:block;font-size:12px;font-weight:700}.filter select,.slot select{width:100%;display:block;background:var(--paper);color:var(--ink);padding:8px 9px;border:1px solid #827f70;margin-top:5px}.filter input{display:block;width:100%;margin:11px 0 5px;accent-color:var(--green)}.filter output{float:right}.filter p{font-size:13px;color:var(--muted);padding-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{position:relative;border-bottom:1px solid var(--line);min-width:0}.thumb{display:block;aspect-ratio:1.62;overflow:hidden}.thumb img,.detail-art img{width:100%;height:100%;display:block;object-fit:cover}.thumb img{transition:transform .45s ease}.card:hover .thumb img,.thumb:focus-visible img{transform:scale(1.045)}.card-body{padding:15px 0 19px}.card-body h3{font-size:29px;margin:5px 0 8px}.card-body p,.muted{color:var(--muted)}.price{font-weight:750}.card-row{display:flex;justify-content:space-between;align-items:start;gap:7px}.save{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);color:var(--green);background:var(--paper);font-size:22px;line-height:1}.card .save{position:absolute;top:10px;right:10px}.save[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
-.inner{padding:41px 0 68px;min-height:65vh}.inner h1{font-size:clamp(46px,6vw,87px);letter-spacing:-.06em;margin:12px 0 18px}.inner h2{font-size:35px;margin:22px 0 10px}.inner .grid{margin-top:26px}.back{display:inline-block;margin-bottom:14px;font-size:14px}.detail{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;align-items:start}.detail-art{aspect-ratio:1.45;overflow:hidden;background:#e5e1d5}.detail p.image-note{font-size:12px;margin-top:17px;color:var(--muted)}.detail p{max-width:54ch;margin-bottom:15px}.detail .price{font-size:23px}.detail .btn{margin-top:10px}.detail .save{vertical-align:middle;margin-left:7px}.specs{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0;margin:12px 0;border-block:1px solid var(--line)}.specs span+span::before{content:"·";margin-right:12px}.slot{background:#eaece0;max-width:600px;padding:25px;margin-top:23px}.slot p{margin-bottom:14px}.slot button{margin-top:18px}.empty{padding:25px 0}.empty .btn{margin-top:14px}.foot{margin-top:59px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}.foot .wrap{display:flex;justify-content:space-between;gap:15px}.foot a{font-weight:650}
-@media(max-width:950px){.wrap{width:calc(100% - 56px)}.hero{min-height:555px}.card-row{flex-wrap:wrap}}
-@media(max-width:660px){.wrap{width:calc(100% - 32px)}.nav{height:62px}.brand{font-size:33px}.brand svg{width:23px}.nav nav{gap:12px;font-size:12px}.hero{min-height:570px}.hero-art{width:100%}.hero::after{background:linear-gradient(0deg,#11170ff5 0%,#11170fbb 38%,transparent 84%)}.hero-art img{object-position:57% 53%}.hero-body{display:block;padding:165px 6px 21px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-copy p{margin:16px 0 19px}.hero .eyebrow{margin-bottom:14px}.featured{display:block;margin-top:24px;width:max-content;min-width:0;font-size:18px}.featured span{font-size:9px}.collection{padding-top:30px}.filter{grid-template-columns:1fr;gap:11px;padding:13px}.filter p{padding:0}.grid,.detail{grid-template-columns:1fr;gap:17px}.section-head{align-items:start}.inner{padding-top:26px}.detail-art{aspect-ratio:1.48}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<header class="top"><div class="wrap nav">
-<a href="#" class="brand" aria-label="Haven home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 25h26M6 25V14l10-8 10 8v11M13 25v-8h6v8M3 16 16 5l13 11"/></svg>haven</a>
-<nav aria-label="Primary"><a href="#homes" data-nav="homes">Find a home</a><a href="#saved" data-nav="saved">Saved <span class="count" id="saved-count">0</span></a></nav>
-</div></header>
-<main id="app"></main>
-<footer class="foot"><div class="wrap"><span>Haven · Fictional real estate demo · <a href="CREDITS.md">Photo credits</a></span><a href="/work/haven/">Project overview →</a></div></footer>
-<script>
-const homes = [
- {id:'alder',name:'Alder House',area:'Inverness',price:925000,beds:3,baths:2,size:'1,840',photo:'Timber and glass cabin among autumn trees',position:'50% 59%',description:'A timber retreat framed by trees. A wall of glass overlooks the woods, and a broad deck draws the living space outdoors.'},
- {id:'sandpiper',name:'Sandpiper Cottage',area:'Point Reyes',price:685000,beds:2,baths:1,size:'1,120',photo:'Blue clapboard cottage above coastal dunes',position:'50% 53%',description:'A compact coastal cottage with a sheltered porch, a sunny kitchen and an easy path down to the bay. A small garden wraps around the southern side of the house.'},
- {id:'stone',name:'Stone & Laurel',area:'Olema',price:1180000,beds:4,baths:3,size:'2,360',photo:'Stone house with tall windows and a landscaped garden',position:'49% 52%',description:'A stone and cedar retreat on an open hillside. The central courtyard connects the main house and guest wing and catches the morning light.'}
-];
-function photo(home,mode){
- const hero=mode==='hero';
- const card=mode==='card';
- const responsive=home.id==='alder'&&!card
-   ? 'srcset="images/alder-small.webp 620w, images/alder.webp 1500w" sizes="(max-width: 660px) 100vw, 76vw"'
-   : '';
- const positioning=hero?'':`style="object-position:${home.position}"`;
- const imageFile=home.id==='alder'&&card?'alder-small':home.id;
- return `<img src="images/${imageFile}.webp" ${card?'loading="lazy"':''} ${responsive} ${positioning} ${hero?'fetchpriority="high" decoding="sync"':'decoding="async"'} alt="${home.photo}">`;
-}
-const key='haven.demo.v1';
-const initial={saved:[],budget:1300000,area:'All areas',visits:{}};
-function load(){try{return {...initial,...JSON.parse(localStorage.getItem(key))};}catch{return initial;}}
-const state=load();
-function store(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
-const app=document.querySelector('#app');
-const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
-const slots=['Saturday · 10:00 AM','Saturday · 2:30 PM','Sunday · 11:30 AM'];
-function saveButton(h){const saved=state.saved.includes(h.id);return `<button type="button" class="save" data-save="${h.id}" aria-label="${saved?'Remove from saved homes:':'Save home:'} ${h.name}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`;}
-function cards(list){return list.map(h=>`<article class="card"><a class="thumb" href="#home/${h.id}" aria-label="View ${h.name}">${photo(h,'card')}</a>${saveButton(h)}<div class="card-body"><div class="card-row"><span class="eyebrow">${h.area}</span><span class="price">${money(h.price)}</span></div><h3><a href="#home/${h.id}">${h.name}</a></h3><p>${h.beds} beds · ${h.baths} baths · ${h.size} sq ft</p></div></article>`).join('');}
-function matches(){return homes.filter(h=>h.price<=state.budget&&(state.area==='All areas'||state.area===h.area));}
-function results(){
- const list=matches();
- document.querySelector('#budget-value').textContent=money(state.budget);
- document.querySelector('#result-count').textContent=`${list.length} ${list.length===1?'home':'homes'} found`;
- document.querySelector('#results').innerHTML=list.length?cards(list):'<p class="empty">No homes match. Try a higher budget or a different area.</p>';
-}
-function listings(hero){
- return `${hero?`<section class="hero"><figure class="hero-art">${photo(homes[0],'hero')}</figure><div class="wrap hero-body"><div class="hero-copy"><span class="eyebrow">California coast &amp; country</span><h1>Find your<br><em>kind of quiet.</em></h1><p>Considered homes between the rolling hills and the Pacific.</p><a class="btn" href="#homes">Explore homes <span aria-hidden="true">→</span></a></div><a class="featured" href="#home/alder"><span>Featured home · Inverness</span>Alder House →</a></div></section>`:''}
- <section class="wrap ${hero?'collection':'inner'}"><div class="section-head"><div><p class="eyebrow">The coastal collection</p><${hero?'h2':'h1'}>Homes to make your own</${hero?'h2':'h1'}></div></div>
- <div class="filter"><label for="area">Area<select id="area">${['All areas',...homes.map(h=>h.area)].map(a=>`<option ${state.area===a?'selected':''}>${a}</option>`).join('')}</select></label><label for="budget">Maximum budget <output id="budget-value" for="budget"></output><input id="budget" type="range" min="600000" max="1300000" step="5000" value="${state.budget}"></label><p id="result-count" role="status"></p></div><div class="grid" id="results"></div></section>`;
-}
-function property(h){
- return `<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><div class="detail"><figure class="detail-art">${photo(h,'detail')}</figure><div><span class="eyebrow">${h.area}, California</span><h1>${h.name}</h1><p class="price">${money(h.price)}</p><div class="specs"><span>${h.beds} beds</span><span>${h.baths} baths</span><span>${h.size} sq ft</span></div><p>${h.description}</p><a class="btn" href="#${state.visits[h.id]?'confirmed':'visit'}/${h.id}">${state.visits[h.id]?'View tour confirmation':'Schedule a tour'} →</a> ${saveButton(h)}<p class="image-note">Reference photography for a fictional listing.</p></div></div></section>`;
-}
-function tour(h,confirmed){
- const selected=state.visits[h.id];
- return `<section class="wrap inner"><a class="back text-link" href="#home/${h.id}">← ${h.name}</a><p class="eyebrow">${h.area} · ${h.name}</p><h1>${confirmed?'Tour confirmed':'Schedule a tour'}</h1>${confirmed?
- `<div class="slot"><p class="muted">Your demo appointment</p><h2>${slots[selected]}</h2><p>Pacific time · ${h.name}</p><p>This is a simulated appointment.</p><a class="btn" href="#homes">Explore more homes →</a> <a class="btn alt" href="#visit/${h.id}">Change time</a></div>`:
- `<form class="slot" data-tour="${h.id}"><p>Choose a sample viewing time in Pacific time.</p><label for="time">Available times<select required id="time" name="time"><option value="" ${selected===undefined?'selected':''}>Choose a time</option>${slots.map((s,i)=>`<option value="${i}" ${selected===i?'selected':''}>${s}</option>`).join('')}</select></label><button class="btn">Confirm demo tour →</button></form>`}</section>`;
-}
-function render(){
- const [route,id]=location.hash.slice(1).split('/');
- const h=homes.find(home=>home.id===id);
- document.querySelector('#saved-count').textContent=state.saved.length;
- document.querySelectorAll('[data-nav]').forEach(link=>link.dataset.nav===route?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
- if(route==='saved'){
-   const saved=homes.filter(home=>state.saved.includes(home.id));
-   app.innerHTML=`<section class="wrap inner"><a class="back text-link" href="#homes">← All homes</a><h1>Saved homes</h1>${saved.length?`<div class="grid">${cards(saved)}</div>`:'<div class="empty"><p>Save a home to keep it handy here.</p><a class="btn" href="#homes">Explore homes →</a></div>'}</section>`;
- }else if(route==='home'&&h){app.innerHTML=property(h);}
- else if((route==='visit'||route==='confirmed')&&h){app.innerHTML=tour(h,route==='confirmed'&&Number.isInteger(state.visits[h.id]));}
- else if(!route||route==='homes'){app.innerHTML=listings(!route);results();}
- else{app.innerHTML='<section class="wrap inner"><h1>Page unavailable</h1><a class="btn" href="#homes">Explore homes →</a></section>';}
-}
-app.addEventListener('input',event=>{
- if(event.target.id==='budget')state.budget=Number(event.target.value);
- else if(event.target.id==='area')state.area=event.target.value;
- else return;
- store();results();
-});
-app.addEventListener('click',event=>{
- const button=event.target.closest('[data-save]');
- if(!button)return;
- const id=button.dataset.save;
- const index=state.saved.indexOf(id);
- if(index===-1)state.saved.push(id);else state.saved.splice(index,1);
- store();render();
- (app.querySelector(`[data-save="${id}"]`)||app.querySelector('.card .save')||app.querySelector('a'))?.focus({preventScroll:true});
-});
-app.addEventListener('submit',event=>{
- if(!event.target.matches('[data-tour]'))return;
- event.preventDefault();
- const form=event.target,id=form.dataset.tour;
- if(form.elements.time.value==='')return;
- state.visits[id]=Number(form.elements.time.value);
- store();location.hash='confirmed/'+id;
-});
-addEventListener('hashchange',()=>{render();scrollTo(0,0);const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});
-render();
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Haven - OpenWebX</title>
+  <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/haven/">
+  <script>location.replace("https://platprompt.github.io/openwebx/demos/haven/" + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://platprompt.github.io/openwebx/demos/haven/"></noscript>
+</head>
+<body><a href="https://platprompt.github.io/openwebx/demos/haven/">Open Haven on OpenWebX →</a></body>
 </html>
