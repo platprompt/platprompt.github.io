@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse — Studio Energy</title>
+<meta name="description" content="An interactive demo for exploring energy use across a production studio.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #111c30;
+    --muted: #4d5e77;
+    --blue: #174bf5;
+    --wash: #eaf0ff;
+    --line: #dae3f1;
+    --paper: #f4f7fd;
+    --white: #fff;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  h1, h2, p, figure, dl, dd { margin: 0; }
+  button, select { font: inherit; color: inherit; }
+  button, select, a { -webkit-tap-highlight-color: transparent; }
+  button, select { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(100% - 96px, 1280px); margin-inline: auto; }
+  .masthead { border-bottom: 1px solid var(--line); background: var(--white); }
+  .masthead .wrap { display: flex; align-items: center; min-height: 72px; gap: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 25px; letter-spacing: -.055em; font-weight: 750; }
+  .brand-mark { display: grid; place-items: center; background: var(--blue); color: white; width: 35px; height: 35px; border-radius: 6px; }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .workspace { border-left: 1px solid var(--line); padding: 4px 0 4px 22px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .demo { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 10px; border: 1px solid #dbe5ff; background: #f2f5ff; color: #183893; border-radius: 4px; font: 11px var(--mono); letter-spacing: .02em; }
+  .demo::before { content: ""; width: 7px; height: 7px; border: 1.5px solid var(--blue); transform: rotate(45deg); }
+  .navigation { display: flex; gap: 4px; margin-left: 10px; }
+  .navigation a { border-radius: 4px; color: var(--muted); font-size: 13px; font-weight: 600; padding: 9px 11px; text-decoration: none; }
+  .navigation a:hover { background: var(--paper); }
+  .navigation a[aria-current="page"] { color: #143daf; background: var(--wash); }
+  [hidden] { display: none !important; }
+  main { padding-block: 37px 0; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+  .eyebrow, .filter-label { font: 600 11px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+  .eyebrow { color: #2448ad; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .eyebrow::before { content: ""; width: 16px; height: 2px; background: var(--blue); }
+  h1 { font-size: clamp(38px, 5vw, 68px); line-height: .98; letter-spacing: -.072em; font-weight: 750; }
+  .intro p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 12px; }
+  .filters { display: flex; gap: 12px; align-items: end; padding-bottom: 2px; }
+  .filters:has(#room-control[hidden]) { display: flex; }
+  .filter-label { display: block; margin-bottom: 7px; color: var(--muted); }
+  .select-wrap { position: relative; }
+  .select-wrap svg { position: absolute; width: 15px; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  select { height: 42px; min-width: 147px; width: 100%; appearance: none; background: white; border: 1px solid var(--line); border-radius: 6px; padding: 0 34px 0 12px; font-size: 13px; font-weight: 600; }
+  .segments { display: flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 6px; background: #eaf0fa; }
+  .segments button { height: 34px; min-width: 46px; padding-inline: 8px; border: 0; background: transparent; border-radius: 4px; font: 600 12px var(--mono); color: var(--muted); }
+  .segments button:hover { background: #dce6fb; }
+  .segments button[aria-pressed="true"] { background: var(--blue); color: white; }
+  .summary { display: grid; grid-template-columns: 1.16fr 1fr 1fr; gap: 14px; }
+  .metric { min-width: 0; min-height: 146px; position: relative; padding: 17px 21px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); overflow: hidden; }
+  .metric:first-child { background: var(--blue); color: white; border-color: var(--blue); }
+  .metric dt { display: flex; align-items: center; gap: 8px; position: relative; font: 600 11px var(--mono); letter-spacing: .065em; text-transform: uppercase; }
+  .metric dt svg { width: 16px; height: 16px; color: var(--blue); }
+  .metric:first-child dt svg { color: #fff; }
+  .metric dd { position: relative; display: flex; align-items: baseline; gap: 8px; margin-top: 9px; white-space: nowrap; }
+  .metric dd strong { font-size: clamp(32px, 3.3vw, 49px); font-weight: 700; letter-spacing: -.065em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { font: 12px var(--mono); color: var(--muted); }
+  .metric p { position: relative; margin-top: 11px; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .metric:first-child :is(.unit, p) { color: #f1f5ff; }
+  .contours { position: absolute; inset: 0 0 0 auto; height: 100%; width: min(52%, 220px); pointer-events: none; }
+  .panels { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(290px, 1fr); gap: 14px; margin-top: 14px; }
+  .panel { background: white; border: 1px solid var(--line); border-radius: 8px; min-width: 0; padding: 23px 23px 18px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  h2 { font-size: 25px; line-height: 1.12; font-weight: 700; letter-spacing: -.045em; }
+  .panel-head p { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 9px 14px; padding-top: 6px; font: 11px var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .legend i { width: 15px; border-top: 2px solid var(--blue); }
+  .legend .comparison-key i { border-top: 2px dashed #7285ad; }
+  .plot { position: relative; margin-top: 13px; border-radius: 3px; }
+  .plot > svg { display: block; width: 100%; height: 256px; overflow: visible; }
+  .chart-label { fill: var(--muted); font: 11px var(--mono); }
+  .chart-rule { stroke: #e0e7f4; stroke-width: 1; }
+  .cursor { stroke: #748bbb; stroke-dasharray: 3 4; }
+  .tooltip { position: absolute; display: grid; gap: 5px; background: var(--ink); color: white; padding: 8px 11px; border-radius: 5px; font: 12px var(--mono); pointer-events: none; white-space: nowrap; }
+  .tooltip[hidden] { display: none; }
+  .tooltip span { color: #c9d8f6; font-size: 11px; }
+  .chart-caption { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font: 11px/1.45 var(--mono); }
+  .room-list { display: grid; margin: 10px 0 0; padding: 0; list-style: none; }
+  .room-list li + li { border-top: 1px solid #edf1f8; }
+  .room { display: grid; grid-template-columns: 35px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 66px; padding: 8px 0; text-align: left; text-decoration: none; background: white; border-radius: 4px; }
+  .room:hover, .room.is-selected { background: #f3f6ff; }
+  .room.is-selected .room-name { color: #1740b9; }
+  .room-icon { display: grid; place-items: center; width: 34px; height: 34px; background: var(--wash); border-radius: 4px; color: #2046b4; }
+  .room-icon svg { width: 18px; height: 18px; }
+  .room-info { display: grid; gap: 8px; }
+  .room-name { font-size: 13px; font-weight: 700; }
+  .bar { width: 100%; height: 4px; background: #eaf0fb; border-radius: 2px; }
+  .bar i { display: block; height: 100%; border-radius: inherit; }
+  .room-value { align-self: center; font: 600 12px var(--mono); text-align: right; white-space: nowrap; }
+  .room-value small { display: block; color: var(--muted); font: 10px var(--mono); margin-top: 4px; }
+  .rooms-note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 1px; color: var(--muted); font: 11px/1.45 var(--mono); }
+  .action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 13px; border: 1px solid var(--blue); border-radius: 5px; background: var(--blue); color: white; font-size: 13px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+  .action:hover { background: #143bc6; }
+  .table-wrap { overflow: auto; margin-top: 18px; }
+  table { width: 100%; min-width: 570px; border-collapse: collapse; text-align: right; }
+  caption { text-align: left; color: var(--muted); font-size: 12px; padding: 0 0 10px; }
+  th, td { padding: 14px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 13px; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--paper); color: var(--muted); }
+  td { font-family: var(--mono); }
+  .table-link { color: #1740ad; text-underline-offset: 3px; }
+  .report-note { margin-top: 13px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .settings { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+  .settings p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  .setting-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-block: 14px; margin-top: 12px; font-size: 14px; font-weight: 700; }
+  .setting-row input { width: 21px; height: 21px; margin: 0; accent-color: var(--blue); }
+  .setting-row select { min-width: 108px; }
+  .settings .settings-status { color: #1740ad; font-size: 12px; }
+  .data-list { margin-top: 16px; }
+  .data-list div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-block: 12px; font-size: 13px; }
+  .data-list dd { color: var(--muted); text-align: right; }
+  footer { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 20px; border-top: 1px solid var(--line); padding: 14px 0 20px; margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  footer a { color: #1740ad; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (max-width: 1050px) {
+    .wrap { width: calc(100% - 56px); }
+    .panel { padding-inline: 17px; }
+  }
+  @media (max-width: 850px) {
+    .panels { grid-template-columns: minmax(0, 1fr); }
+    .intro { align-items: flex-start; flex-direction: column; gap: 19px; }
+  }
+  @media (max-width: 760px) {
+    .masthead .wrap { flex-wrap: wrap; gap: 5px 12px; padding-top: 11px; }
+    .navigation { order: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin: 0; padding-bottom: 6px; }
+    .navigation a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding-inline: 4px; font-size: 12px; }
+    .settings { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .wrap { width: calc(100% - 32px); }
+    .masthead .wrap { min-height: 60px; gap: 11px; }
+    .brand { font-size: 23px; gap: 7px; }
+    .brand-mark { width: 30px; height: 30px; }
+    .workspace { padding-left: 10px; font-size: 11px; }
+    .demo { padding: 6px; font-size: 10px; gap: 5px; }
+    .demo::before { width: 5px; height: 5px; }
+    main { padding-top: 25px; }
+    .intro { margin-bottom: 16px; }
+    .intro p { font-size: 14px; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 8px; }
+    select { min-width: 0; height: 44px; }
+    .segments { padding: 1px; }
+    .segments button { height: 40px; min-width: 42px; }
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .metric { padding: 13px; min-height: 108px; }
+    .metric:first-child { grid-column: 1 / -1; }
+    .metric dt { font-size: 10px; gap: 5px; }
+    .metric dt svg { width: 13px; height: 13px; }
+    .metric dd { gap: 5px; }
+    .metric dd strong { font-size: 33px; }
+    .metric p { margin-top: 7px; font-size: 11px; }
+    .panels { margin-top: 8px; gap: 8px; }
+    .panel { padding: 16px 12px 14px; }
+    .panel-head { flex-wrap: wrap; gap: 5px; }
+    h2 { font-size: 23px; }
+    .plot > svg { height: 220px; }
+    .chart-caption { flex-wrap: wrap; gap: 4px 12px; }
+    .table-wrap { overflow: visible; }
+    table { display: block; min-width: 0; }
+    caption { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; border-top: 1px solid var(--line); padding: 12px 0; }
+    tbody th { grid-column: 1 / -1; }
+    tbody :is(th, td) { border: 0; padding: 0; text-align: left; }
+    tbody td::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--muted); font: 11px Arial, sans-serif; }
+    footer { flex-wrap: wrap; }
+    footer a { white-space: normal; }
+  }
+  @media (max-width: 350px) {
+    .workspace { display: none; }
+    .metric dd strong { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 9.5-12H13z"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-peak" viewBox="0 0 24 24"><path d="M3 18h18M4 15l5-6 4 3 6-7m-5 0h5v5"/></symbol>
+    <symbol id="icon-led" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M8 20h8m-4-4v4M8 9h8m-8 3h5"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3M7 12h5"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16m-12 0V5m5 0v5m-5 5h8"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></symbol>
+  </defs>
+</svg>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-7 4 12 3-5h5"/></svg></span>
+      Pulse
+    </div>
+    <span class="workspace">Northline Studio</span>
+    <nav class="navigation" aria-label="Workspace">
+      <a href="#dashboard" data-view="dashboard" aria-current="page">Dashboard</a>
+      <a href="#rooms" data-view="rooms">Rooms</a>
+      <a href="#reports" data-view="reports">Reports</a>
+      <a href="#settings" data-view="settings">Settings</a>
+    </nav>
+    <span class="demo">Simulated data</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <div class="eyebrow">Studio operations</div>
+      <h1 id="page-title">Energy overview</h1>
+      <p id="page-description">Track electricity use across your production spaces.</p>
+    </div>
+    <div class="filters" id="filters">
+      <div id="room-control">
+        <label for="room-filter" class="filter-label">Room</label>
+        <div class="select-wrap">
+          <select id="room-filter"><option value="all">All rooms</option></select>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>
+        </div>
+      </div>
+      <div>
+        <div class="filter-label" id="period-label">Time range</div>
+        <div class="segments" role="group" aria-labelledby="period-label">
+          <button type="button" data-range="24" aria-label="Last 24 hours" aria-pressed="false">24H</button>
+          <button type="button" data-range="7" aria-label="Last 7 days" aria-pressed="true">7D</button>
+          <button type="button" data-range="30" aria-label="Last 30 days" aria-pressed="false">30D</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dl class="summary" id="summary" aria-label="Energy metrics">
+    <div class="metric">
+      <svg class="contours" viewBox="0 0 220 146" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#a6bdff" stroke-opacity=".46">
+        <path d="M3 146C42 146 49 74 93 74s56 37 83 26 23-90 68-97M16 152c37 0 47-68 81-68s57 38 86 25 26-91 65-95M34 152c28-5 40-57 65-57 29 0 55 39 90 23s27-88 62-92M53 152c20-9 28-47 49-47 22 0 56 40 93 22s26-79 57-87M72 152c11-9 20-37 33-37 20 0 51 40 95 22 23-10 25-68 53-82M91 152c8-14 11-27 18-27 18 0 53 39 96 21 24-10 27-65 48-73M113 140c19 1 40 25 70 20"/>
+      </svg>
+      <dt><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-spark"/></svg>Total energy</dt>
+      <dd><strong id="total"></strong><span class="unit">kWh</span></dd>
+      <p id="change"></p>
+    </div>
+    <div class="metric">
+      <dt><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-clock"/></svg><span id="average-label">Daily average</span></dt>
+      <dd><strong id="average"></strong><span class="unit">kWh</span></dd>
+      <p id="average-detail"></p>
+    </div>
+    <div class="metric">
+      <dt><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-peak"/></svg><span id="peak-label">Peak day</span></dt>
+      <dd><strong id="peak"></strong><span class="unit">kWh</span></dd>
+      <p id="peak-detail"></p>
+    </div>
+  </dl>
+  <div class="panels" id="analytics">
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="panel-head">
+        <div><h2 id="chart-title">Energy timeline</h2><p id="chart-context"></p></div>
+        <div class="legend"><span><i></i>Selected period</span><span class="comparison-key" id="comparison-legend"><i></i>Previous period</span></div>
+      </div>
+      <figure>
+        <div class="plot" id="plot" tabindex="0" role="group" aria-label="Interactive energy chart" aria-describedby="chart-instructions">
+          <svg id="chart" role="img" aria-labelledby="svg-title"></svg>
+          <div id="tooltip" class="tooltip" hidden aria-hidden="true"></div>
+        </div>
+        <figcaption class="chart-caption"><span id="chart-date"></span><span>Studio time · UTC+07</span></figcaption>
+        <span id="chart-instructions" class="sr-only">Use the left and right arrow keys to inspect energy readings. Press Escape to clear the reading.</span>
+      </figure>
+    </section>
+    <section class="panel" aria-labelledby="rooms-title">
+      <div class="panel-head"><div><h2 id="rooms-title">Room breakdown</h2><p>Share of total studio energy</p></div></div>
+      <ul class="room-list" id="room-list"></ul>
+      <p class="rooms-note">Select a room to open its detail view.</p>
+    </section>
+  </div>
+  <section class="panel" id="reports-view" aria-labelledby="report-title" hidden>
+    <div class="panel-head">
+      <div><h2 id="report-title">Room energy report</h2><p id="report-period"></p></div>
+      <button class="action" id="download-report" type="button">Download CSV</button>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Room energy report table">
+      <table role="table">
+        <caption>Electricity by room, measured in kWh</caption>
+        <thead role="rowgroup"><tr role="row"><th scope="col">Room</th><th scope="col">Selected period</th><th scope="col">Previous period</th><th scope="col">Change</th><th scope="col">Studio share</th></tr></thead>
+        <tbody id="report-rows" role="rowgroup"></tbody>
+      </table>
+    </div>
+    <p class="report-note">The CSV includes all four rooms and compares two full periods of equal length.</p>
+  </section>
+  <div class="settings" id="settings-view" hidden>
+    <section class="panel" aria-labelledby="preferences-title">
+      <h2 id="preferences-title">Display preferences</h2>
+      <p>Choose how Pulse opens and what the energy timeline shows.</p>
+      <form id="settings-form">
+        <label class="setting-row" for="default-range">Default time range
+          <select id="default-range"><option value="24">24 hours</option><option value="7">7 days</option><option value="30">30 days</option></select>
+        </label>
+        <label class="setting-row" for="show-comparison">Show previous period on timeline
+          <input type="checkbox" id="show-comparison" checked>
+        </label>
+        <button class="action" type="submit">Save preferences</button>
+        <p class="settings-status" id="settings-status" role="status"></p>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="data-title">
+      <h2 id="data-title">Workspace data</h2>
+      <p>Readings come from a fixed, fictional studio dataset. Preferences are stored in this browser when available.</p>
+      <dl class="data-list">
+        <div><dt>Studio</dt><dd>Northline Studio</dd></div>
+        <div><dt>Studio time</dt><dd>UTC+07</dd></div>
+        <div><dt>Latest reading</dt><dd>28 Jun 2026</dd></div>
+      </dl>
+    </section>
+  </div>
+  <footer>
+    <span>Demo workspace · All readings are fictional.</span>
+    <a href="/work/pulse/">Back to Pulse project <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>
+<div id="announcement" class="sr-only" role="status"></div>
+<script>
+  const rooms = [
+    { name: "LED Stage", icon: "led", color: "#174bf5", base: 123, variation: 16, phase: 0 },
+    { name: "Camera Bay", icon: "camera", color: "#4168ee", base: 83, variation: 13, phase: 1 },
+    { name: "Edit Suite", icon: "edit", color: "#587bed", base: 57, variation: 9, phase: 2 },
+    { name: "Sound Booth", icon: "sound", color: "#728ade", base: 42, variation: 8, phase: 3 }
+  ];
+  const element = (id) => document.getElementById(id);
+  const filter = element("room-filter");
+  const plot = element("plot");
+  const chart = element("chart");
+  const tooltip = element("tooltip");
+  const announcement = element("announcement");
+  const rangeButtons = [...document.querySelectorAll("[data-range]")];
+  const reading = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const format = (options) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" });
+  const shortDate = format({ month: "short", day: "numeric" });
+  const longDate = format({ month: "short", day: "numeric", weekday: "short" });
+  const dayName = format({ weekday: "short" });
+  const dayMs = 86400000;
+  const end = Date.UTC(2026, 5, 28);
+  const dateFor = (offset) => new Date(end + offset * dayMs);
+  const hourLabel = (hour) => String(hour).padStart(2, "0") + ":00";
+  const sum = (values) => values.reduce((total, value) => total + value, 0);
+  const pageTitle = element("page-title");
+  const descriptions = {
+    dashboard: "Track electricity use across your production spaces.",
+    rooms: "Compare room usage or open a room to inspect its timeline.",
+    reports: "Compare studio consumption and export a period report.",
+    settings: "Manage your local Pulse workspace preferences."
+  };
+  const headings = { dashboard: "Energy overview", rooms: "Studio rooms", reports: "Energy reports", settings: "Workspace settings" };
+  const preferencesKey = "pulse-demo-preferences";
+  let preferences = { range: 7, comparison: true };
+  try {
+    const saved = JSON.parse(localStorage.getItem(preferencesKey));
+    if ([7, 24, 30].includes(saved?.range) && typeof saved.comparison === "boolean") preferences = saved;
+  } catch {
+    // The demo still works when browser storage is unavailable.
+  }
+  let range = preferences.range;
+  let view = "dashboard";
+  let dashboardRoom = "all";
+  let selected = "all";
+  let activePoint = -1;
+  let currentSeries;
+  let geometry;
+  let reportRows = [];
+
+  for (const room of rooms) filter.add(new Option(room.name, room.icon));
+  element("room-list").innerHTML = rooms.map((room) => `
+    <li><a class="room" href="#rooms/${room.icon}" data-room="${room.icon}">
+      <span class="room-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-${room.icon}"/></svg></span>
+      <span class="room-info"><span class="room-name">${room.name}</span><span class="bar" aria-hidden="true"><i style="background:${room.color}"></i></span></span>
+      <span class="room-value"><span></span><small></small></span>
+    </a></li>`).join("");
+  const roomButtons = [...document.querySelectorAll("[data-room]")];
+
+  function dailyUse(room, offset) {
+    const activity = [.59, .94, 1.04, 1.29, .97, 1.16, .75][dateFor(offset).getUTCDay()];
+    const workload = 1 + .11 * Math.sin(offset * .53 + .7);
+    const roomEffect = room.variation * Math.sin(offset * .81 + room.phase * 1.7);
+    return Math.round((room.base * activity * workload + roomEffect) * 10) / 10;
+  }
+
+  function getReadings(room, previous) {
+    if (range === 24) {
+      const weights = Array.from({ length: 24 }, (_, hour) => {
+        const busy = Math.exp(-((hour - 14 + room.phase * .55) ** 2) / 21);
+        return .19 + busy * (1 + .21 * Math.sin(hour * 1.7 + room.phase + Number(previous)));
+      });
+      const daily = dailyUse(room, previous ? -1 : 0);
+      const totalWeight = sum(weights);
+      return weights.map((weight) => daily * weight / totalWeight);
+    }
+    const endOffset = previous ? -range : 0;
+    return Array.from({ length: range }, (_, index) => dailyUse(room, endOffset - range + 1 + index));
+  }
+
+  function combined(rows) {
+    return rows[0].map((_, index) => sum(rows.map((row) => row[index])));
+  }
+
+  function pointLabel(index) {
+    if (range === 24) return `${shortDate.format(dateFor(0))} · ${hourLabel(index)}`;
+    return longDate.format(dateFor(index - range + 1));
+  }
+
+  function percentChange(current, previous) {
+    const delta = (current / previous - 1) * 100;
+    if (Math.abs(delta) < .05) return "0.0%";
+    return `${delta > 0 ? "+" : "−"}${reading.format(Math.abs(delta))}%`;
+  }
+
+  function render() {
+    const allCurrent = rooms.map((room) => getReadings(room, false));
+    const selectedIndex = rooms.findIndex((room) => room.icon === selected);
+    const focusRooms = selectedIndex === -1 ? rooms : [rooms[selectedIndex]];
+    const current = selectedIndex === -1 ? combined(allCurrent) : allCurrent[selectedIndex];
+    const previous = combined(focusRooms.map((room) => getReadings(room, true)));
+    const total = sum(current);
+    const studioTotal = sum(allCurrent.map(sum));
+    const peak = Math.max(...current);
+    const roomName = selectedIndex === -1 ? "All rooms" : rooms[selectedIndex].name;
+    const hourly = range === 24;
+    element("total").textContent = reading.format(total);
+    element("change").textContent = `${percentChange(total, sum(previous))} vs. previous period`;
+    element("average-label").textContent = hourly ? "Hourly average" : "Daily average";
+    element("average").textContent = reading.format(total / current.length);
+    element("average-detail").textContent = hourly ? "Across 24 hourly readings" : `Across ${range} daily readings`;
+    element("peak-label").textContent = hourly ? "Peak hour" : "Peak day";
+    element("peak").textContent = reading.format(peak);
+    element("peak-detail").textContent = pointLabel(current.indexOf(peak));
+    element("chart-context").textContent = `${roomName} · ${hourly ? "Hourly" : "Daily"} consumption`;
+    const endLabel = `${shortDate.format(dateFor(0))} ${dateFor(0).getUTCFullYear()}`;
+    const periodLabel = hourly ? endLabel : `${shortDate.format(dateFor(1 - range))} – ${endLabel}`;
+    element("chart-date").textContent = periodLabel;
+    element("comparison-legend").hidden = !preferences.comparison;
+    for (const button of rangeButtons) button.setAttribute("aria-pressed", String(Number(button.dataset.range) === range));
+    roomButtons.forEach((button, index) => {
+      const energy = sum(allCurrent[index]);
+      const share = energy / studioTotal * 100;
+      button.classList.toggle("is-selected", rooms[index].icon === selected);
+      if (view === "rooms" && rooms[index].icon === selected) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+      button.querySelector(".bar i").style.width = `${share}%`;
+      button.querySelector(".room-value span").textContent = `${reading.format(energy)} kWh`;
+      button.querySelector("small").textContent = `${reading.format(share)}%`;
+    });
+    if (view === "reports") {
+      element("report-period").textContent = `${periodLabel} · UTC+07`;
+      reportRows = rooms.map((room, index) => {
+        const energy = sum(allCurrent[index]);
+        return {
+          room,
+          energy,
+          previous: sum(getReadings(room, true)),
+          share: energy / studioTotal * 100
+        };
+      });
+      element("report-rows").innerHTML = reportRows.map(({ room, energy, previous, share }) => `
+        <tr role="row"><th scope="row" role="rowheader"><a class="table-link" href="#rooms/${room.icon}">${room.name}</a></th>
+        <td role="cell" data-label="Selected period">${reading.format(energy)}</td>
+        <td role="cell" data-label="Previous period">${reading.format(previous)}</td>
+        <td role="cell" data-label="Change">${percentChange(energy, previous)}</td>
+        <td role="cell" data-label="Studio share">${reading.format(share)}%</td></tr>`).join("");
+    }
+    currentSeries = { current, previous };
+    clearPoint();
+    drawChart();
+  }
+
+  function drawChart() {
+    if (!currentSeries) return;
+    const { current, previous } = currentSeries;
+    const width = plot.clientWidth;
+    const height = chart.clientHeight;
+    if (!width || !height) return;
+    const left = 37;
+    const right = width - 13;
+    const top = 27;
+    const bottom = height - 28;
+    const maximum = Math.max(...current, ...(preferences.comparison ? previous : []));
+    const rawStep = maximum / 5;
+    const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+    const step = [1, 2, 2.5, 5, 10].find((value) => value * magnitude >= rawStep) * magnitude;
+    const divisions = Math.ceil(maximum / step);
+    const limit = step * divisions;
+    const x = (index) => left + index * (right - left) / (current.length - 1);
+    const y = (value) => bottom - value / limit * (bottom - top);
+    const line = (series) => series.map((value, index) => `${index ? "L" : "M"}${x(index).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
+    const path = line(current);
+    const grid = Array.from({ length: divisions + 1 }, (_, index) => {
+      const value = step * index;
+      return `<line class="chart-rule" x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}"/>
+        <text class="chart-label" x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${Number(value.toFixed(2))}</text>`;
+    }).join("");
+    let ticks = width < 420 ? [0, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6];
+    if (range === 24) ticks = width < 420 ? [0, 8, 16, 23] : [0, 4, 8, 12, 16, 20, 23];
+    if (range === 30) ticks = width < 420 ? [0, 10, 20, 29] : [0, 5, 10, 15, 20, 25, 29];
+    const labels = ticks.map((index) => {
+      const date = dateFor(index - range + 1);
+      const label = range === 24 ? hourLabel(index) : range === 7 ? dayName.format(date) : shortDate.format(date);
+      const first = index === 0;
+      const last = index === current.length - 1;
+      return `<text class="chart-label" x="${x(index)}" y="${height - 7}" text-anchor="${first ? "start" : last ? "end" : "middle"}">${label}</text>`;
+    }).join("");
+    const markers = current.length === 7 ? current.map((value, index) =>
+      `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="#fff" stroke="#174bf5" stroke-width="2"/>`
+    ).join("") : "";
+    chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const comparisonPath = preferences.comparison ?
+      `<path d="${line(previous)}" fill="none" stroke="#7285ad" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+    const chartTitle = preferences.comparison ? "Selected and previous period" : "Selected period";
+    chart.innerHTML = `<title id="svg-title">${chartTitle} electricity consumption in kilowatt-hours</title>
+      <defs><linearGradient id="energy-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#3462ff" stop-opacity=".24"/><stop offset="1" stop-color="#3462ff" stop-opacity=".025"/>
+      </linearGradient></defs>
+      <text class="chart-label" x="${left}" y="13">kWh</text>
+      ${grid}
+      <path d="${path} L${right},${bottom} H${left} Z" fill="url(#energy-fill)"/>
+      ${comparisonPath}
+      <path d="${path}" fill="none" stroke="#174bf5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+      ${markers}${labels}
+      <g id="chart-cursor" visibility="hidden">
+        <line class="cursor" y1="${top}" y2="${bottom}"/>
+        <circle r="5" fill="#174bf5" stroke="white" stroke-width="2"/>
+      </g>`;
+    geometry = { left, right, width, x, y };
+    if (activePoint >= 0) showPoint(activePoint);
+  }
+
+  function showPoint(index, speak = false) {
+    const { current, previous } = currentSeries;
+    const pointX = geometry.x(index);
+    const pointY = geometry.y(current[index]);
+    const cursor = element("chart-cursor");
+    activePoint = index;
+    cursor.setAttribute("visibility", "visible");
+    cursor.setAttribute("transform", `translate(${pointX} 0)`);
+    cursor.querySelector("circle").setAttribute("cy", pointY);
+    const value = `${reading.format(current[index])} kWh`;
+    const comparison = `Previous: ${reading.format(previous[index])} kWh`;
+    const comparisonLabel = preferences.comparison ? `<span>${comparison}</span>` : "";
+    tooltip.innerHTML = `<span>${pointLabel(index)}</span><strong>${value}</strong>${comparisonLabel}`;
+    tooltip.hidden = false;
+    const preferredLeft = pointX + tooltip.offsetWidth + 12 <= geometry.width ? pointX + 10 : pointX - tooltip.offsetWidth - 10;
+    tooltip.style.left = `${Math.max(0, preferredLeft)}px`;
+    tooltip.style.top = `${Math.max(3, Math.min(pointY - 32, plot.clientHeight - tooltip.offsetHeight))}px`;
+    if (speak) announcement.textContent = `${pointLabel(index)}, ${value}. ${preferences.comparison ? comparison : ""}`;
+  }
+
+  function clearPoint() {
+    activePoint = -1;
+    tooltip.hidden = true;
+    element("chart-cursor")?.setAttribute("visibility", "hidden");
+  }
+
+  function showRoute(focusHeading = false) {
+    const [requested, roomId] = location.hash.slice(1).split("/");
+    view = Object.hasOwn(headings, requested) ? requested : "dashboard";
+    const room = view === "rooms" ? rooms.find((item) => item.icon === roomId) : undefined;
+    selected = view === "dashboard" ? dashboardRoom : room?.icon ?? "all";
+    const analytics = view === "dashboard" || view === "rooms";
+    element("summary").hidden = !analytics;
+    element("analytics").hidden = !analytics;
+    element("reports-view").hidden = view !== "reports";
+    element("settings-view").hidden = view !== "settings";
+    element("filters").hidden = view === "settings";
+    element("room-control").hidden = !analytics;
+    filter.value = selected;
+    pageTitle.textContent = room?.name ?? headings[view];
+    element("page-description").textContent = room ? "Inspect this room’s electricity consumption and peak intervals." : descriptions[view];
+    document.title = `${pageTitle.textContent} — Pulse`;
+    for (const link of document.querySelectorAll("[data-view]")) {
+      if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    element("default-range").value = preferences.range;
+    element("show-comparison").checked = preferences.comparison;
+    element("settings-status").textContent = "";
+    render();
+    if (focusHeading) {
+      window.scrollTo(0, 0);
+      pageTitle.focus({ preventScroll: true });
+    }
+  }
+
+  pageTitle.tabIndex = -1;
+  window.addEventListener("hashchange", () => showRoute(true));
+  filter.addEventListener("change", () => {
+    if (view === "rooms") {
+      location.hash = filter.value === "all" ? "rooms" : `rooms/${filter.value}`;
+    } else {
+      dashboardRoom = filter.value;
+      selected = dashboardRoom;
+      render();
+      announcement.textContent = `${filter.selectedOptions[0].text}, total ${element("total").textContent} kilowatt-hours`;
+    }
+  });
+  element("settings-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    preferences = {
+      range: Number(element("default-range").value),
+      comparison: element("show-comparison").checked
+    };
+    range = preferences.range;
+    let message = "Preferences saved on this browser.";
+    try {
+      localStorage.setItem(preferencesKey, JSON.stringify(preferences));
+    } catch {
+      message = "Preferences applied for this session.";
+    }
+    element("settings-status").textContent = message;
+  });
+  element("download-report").addEventListener("click", () => {
+    const lines = reportRows.map(({ room, energy, previous, share }) => [
+      room.name, energy.toFixed(1), previous.toFixed(1), ((energy / previous - 1) * 100).toFixed(1), share.toFixed(1)
+    ].join(","));
+    const header = "Room,Selected period (kWh),Previous period (kWh),Change (%),Studio share (%)";
+    const url = URL.createObjectURL(new Blob([[header, ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `pulse-${range === 24 ? "24h" : range + "d"}-2026-06-28.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  for (const button of rangeButtons) {
+    button.addEventListener("click", () => {
+      range = Number(button.dataset.range);
+      render();
+      const detail = view === "reports" ? "report updated" : `total ${element("total").textContent} kilowatt-hours`;
+      announcement.textContent = `${button.getAttribute("aria-label")}, ${detail}`;
+    });
+  }
+  function inspectPointer(event) {
+    const position = event.clientX - plot.getBoundingClientRect().left;
+    const fraction = (position - geometry.left) / (geometry.right - geometry.left);
+    const last = currentSeries.current.length - 1;
+    const index = Math.max(0, Math.min(last, Math.round(fraction * last)));
+    if (index !== activePoint) showPoint(index);
+  }
+  plot.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch") inspectPointer(event);
+  });
+  plot.addEventListener("pointerup", inspectPointer);
+  plot.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") clearPoint();
+  });
+  plot.addEventListener("blur", clearPoint);
+  plot.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") clearPoint();
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const last = currentSeries.current.length - 1;
+    const index = event.key === "ArrowRight" ? Math.min(last, activePoint + 1) :
+      activePoint < 0 ? last : Math.max(0, activePoint - 1);
+    showPoint(index, true);
+  });
+  showRoute();
+  new ResizeObserver(drawChart).observe(plot);
+</script>
+</body>
+</html>

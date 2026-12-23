@@ -1,0 +1,5 @@
+Build Ember, a fictional wood-fired restaurant, as a standalone English website. Make the first screen feel like a printed dinner menu: charcoal, warm paper type and one chile-red accent. Put oversized serif lettering beside an original engraved illustration of two blistered peppers over a circular grill. Use inline SVG and local system fonts. Set dinner hours immediately beneath the hero.
+
+Create a filterable menu with individual dish views, prices and ingredient descriptions. Make a complete reservation journey for a party of 1 to 8. Offer dates over the next 30 days, show that the kitchen closes on Mondays, and let the visitor choose a sample evening seating. Add review, edit, confirm and new booking actions. Retain the current menu category, reservation choices and confirmation locally across reloads. Collect no contact details or payment and make no external requests.
+
+Use hash routes with direct links and browser history. Include keyboard focus, properly labelled controls and responsive layouts. Mark the footer as a fictional demo and link it to /work/ember/. Verify the menu and full reservation journey in headless Chromium at 1440 × 960 and on mobile.

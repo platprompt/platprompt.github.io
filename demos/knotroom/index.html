@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121311">
+<title>KNOTROOM — Kinetic Sculpture Gallery</title>
+<style>
+:root{color-scheme:dark;--page:#121311;--ink:#efebe2;--muted:#aca79c;--line:#34332c;--accent:#e0aa75;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--sans)}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell{width:min(100% - 96px,1500px);margin:auto}
+.mono{font:11px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+header,.footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{height:72px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650;letter-spacing:.24em}
+.mark{position:relative;display:inline-block;width:24px;height:24px;border:1px solid var(--accent);border-radius:50%}
+.mark::before{content:"";position:absolute;inset:5px -5px;border:1px solid var(--accent);border-radius:50%;transform:rotate(-43deg)}
+.mark::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);right:1px;top:1px}
+.header-note{color:var(--muted)}
+.gallery{margin-top:22px}
+.stage{--center-x:64%;--center-y:48%;--spot:#393329;position:relative;isolation:isolate;min-height:485px;height:clamp(485px,calc(100svh - 283px),750px);overflow:hidden;border:1px solid #39362f;background:radial-gradient(ellipse at var(--center-x) 41%,var(--spot) 0%,#211f1a 38%,#171815 70%);transition:background-color .2s}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#131411 0%,transparent 50%);opacity:.63}
+.instrument{position:absolute;left:var(--center-x);top:var(--center-y);width:min(46%,76vh);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #bdb39420;border-radius:50%;pointer-events:none}
+.instrument::before,.instrument::after{content:"";position:absolute;inset:7.2%;border:1px solid #bdb39420;border-radius:50%}
+.instrument::after{inset:49.8% -10% auto;border:0;border-top:1px solid #bdb39424;border-radius:0}
+.axis{position:absolute;inset:-6% 50%;border-left:1px solid #bdb39424}
+.axis::before,.axis::after{content:"+";position:absolute;left:-4px;color:#bbb19b;font:12px var(--mono)}
+.axis::before{top:-8px}.axis::after{bottom:-7px}
+.shadow{position:absolute;left:var(--center-x);top:84%;width:37%;height:9%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#0a0907b5,transparent 68%);pointer-events:none}
+#sculpture{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#sculpture{pointer-events:none}
+#rotate-sculpture{position:absolute;left:38%;right:5%;top:5%;bottom:15%;cursor:grab;touch-action:none}
+#rotate-sculpture:active{cursor:grabbing}
+#rotate-sculpture:focus-visible{outline-offset:-3px}
+[hidden]{display:none!important}
+#gallery-back{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);pointer-events:auto;margin:0 0 10px}
+#gallery-back:hover{color:var(--accent)}
+.views{position:absolute;left:var(--center-x);bottom:28px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;background:#171713;border:1px solid #51483a}
+.views button{padding:0 13px;min-height:34px;background:transparent;border:1px solid transparent;color:#c6bfb2;cursor:pointer;font-size:12px}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed="true"]{border-color:#927354;color:var(--ink);background:#31271e}
+.stage[data-detail] .intro{top:clamp(28px,6vh,72px)}
+.stage[data-detail] h1{font-size:clamp(56px,7.2vw,109px)}
+.stage[data-detail] .placard h2{display:none}
+.intro,.controls,.placard,.exhibit-error{position:absolute;pointer-events:none}
+.intro{left:clamp(26px,4.3vw,70px);top:clamp(42px,8.7vh,100px);max-width:330px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);margin:0}
+.eyebrow::before{content:"";width:23px;border-top:1px solid currentColor}
+h1{font:400 clamp(54px,7.4vw,114px)/.94 var(--serif);letter-spacing:-.074em;margin:13px 0 24px;margin-left:-.075em}
+h1 span{color:var(--accent)}
+.intro p:last-child{max-width:252px;color:#c6bfb2;margin:0;font-size:15px;line-height:1.7}
+.controls{left:clamp(26px,4.3vw,70px);bottom:36px;display:flex;align-items:center;gap:15px}
+.controls button{pointer-events:auto;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1a1b17;border:1px solid #5a5144;cursor:pointer}
+.controls button:hover{border-color:var(--accent)}
+.controls button::before{content:"";width:8px;height:10px;border-inline:2px solid var(--accent)}
+.controls button[aria-pressed="false"]::before{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--accent);border-right:0;margin-left:3px}
+.controls p{margin:0;color:#d2c8b8;letter-spacing:.12em}
+.placard{right:34px;bottom:34px;text-align:right;border-right:1px solid #998061;padding-right:16px}
+.placard p{margin:0;color:var(--muted)}
+.placard h2{font:400 32px/1.12 var(--serif);margin:5px 0 4px}
+.placard .mono{color:var(--accent)}
+.exhibit-error{top:56%;left:50%;right:6%;text-align:center;color:var(--ink)}
+.exhibit-error[hidden]{display:none}
+.catalog{display:grid;grid-template-columns:148px repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;margin-top:12px}
+.catalog h2{align-self:center;color:var(--muted);font-weight:400;margin:0}
+.catalog h2 span{display:block;margin-top:4px;color:var(--ink)}
+.work{display:flex;align-items:center;gap:12px;min-height:78px;padding:9px 16px 9px 10px;text-align:left;border:1px solid var(--line);background:#191a16;cursor:pointer}
+.work:hover{border-color:#968166}
+.work[data-selected="true"]{background:#27231c;border-color:#9c7752}
+.work canvas{width:57px;height:53px;flex:none;background:radial-gradient(ellipse,#50423157,transparent 70%)}
+.work strong{display:block;font-size:15px;line-height:1.25;font-weight:550}
+.work small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.work .number{margin-left:auto;align-self:flex-start;padding-top:4px;color:var(--accent);font-size:10px}
+.footer{margin-top:20px;min-height:53px;border-top:1px solid var(--line);color:var(--muted)}
+.footer a{color:var(--ink);display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.footer a:hover{color:var(--accent)}
+.footer a span{color:var(--accent);font-size:15px}
+@media(max-width:1000px){.shell{width:calc(100% - 56px)}.catalog{grid-template-columns:110px repeat(3,minmax(0,1fr))}.work{gap:7px;padding-right:9px}.intro p:last-child{max-width:205px}}
+@media(max-width:680px){
+ .shell{width:calc(100% - 28px)}header{height:56px}.header-note{font-size:9px;letter-spacing:.09em}.brand{font-size:11px}.mark{transform:scale(.8)}
+ .gallery{margin-top:12px}.stage{--center-x:50%;--center-y:55%;height:clamp(515px,73svh,640px);min-height:0;background:radial-gradient(ellipse at var(--center-x) 54%,var(--spot),#211f1a 50%,#171815 86%)}
+ .stage::before{background:linear-gradient(#131411 0%,transparent 49%)}
+ .intro{left:21px;top:28px;max-width:calc(100% - 42px)}.eyebrow{font-size:9px}h1{font-size:clamp(47px,13.6vw,83px);margin:8px 0 10px;margin-left:-.06em}
+ .intro p:last-child{font-size:13px;line-height:1.45;max-width:245px}
+ .instrument{width:80%}.shadow{top:76%;width:70%}
+ .controls{left:14px;bottom:19px;gap:8px}.controls button{width:40px;height:40px}.controls p{font-size:9px;letter-spacing:.05em}
+ .placard{right:15px;bottom:20px;padding-right:9px}.placard h2{font-size:23px}.placard .mono{font-size:9px;letter-spacing:.08em}.placard p:last-child{font-size:11px}
+ .exhibit-error{top:50%;left:8%;right:8%}.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:11px}
+ .catalog h2{grid-column:1/-1;margin:0 0 3px;font-size:10px}.catalog h2 span{display:inline;margin-left:7px}
+ .work{min-height:94px;position:relative;display:grid;justify-items:start;gap:0;padding:4px 7px 7px}.work canvas{width:41px;height:36px}.work strong{font-size:12px}.work small{font-size:9px;line-height:1.2}.work .number{position:absolute;right:7px;top:7px;padding:0}
+ #rotate-sculpture{left:6%;right:6%;top:32%;bottom:17%}
+ .stage[data-detail] .intro{top:9px}.stage[data-detail] h1{font-size:clamp(49px,13vw,80px)}
+ #gallery-back{min-height:32px;margin:0 0 4px}
+ .views{bottom:70px;max-width:calc(100% - 20px)}.views button{min-height:38px;padding:0 11px}
+ .footer{margin-top:13px;font-size:9px;letter-spacing:.09em}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header><div class="brand"><span class="mark" aria-hidden="true"></span>KNOTROOM</div><span class="header-note mono">An exhibition in motion</span></header>
+ <main class="gallery">
+  <section class="stage" aria-labelledby="title">
+   <div class="instrument" aria-hidden="true"><i class="axis"></i></div><div class="shadow" aria-hidden="true"></div>
+   <canvas id="sculpture" aria-hidden="true">A rotating three-dimensional sculpture.</canvas>
+   <div id="rotate-sculpture" tabindex="0" role="group" aria-label="Interactive 3D sculpture. Drag or use the arrow keys to rotate. Press Home to reset the view."></div>
+   <div class="intro"><a id="gallery-back" class="mono" href="#/" hidden>&larr; Gallery</a><p class="eyebrow mono" id="eyebrow">Kinetic sculpture gallery</p><h1 id="title" tabindex="-1">Knotroom<span aria-hidden="true">.</span></h1><p id="description">Three studies in continuous form. Turn each sculpture to meet the light from a different angle.</p></div>
+   <p class="exhibit-error" role="status" hidden>This browser could not start the 3D viewer.</p>
+   <div class="controls"><button id="spin" type="button" aria-label="Auto-rotate" aria-pressed="true" title="Toggle auto-rotation"></button><p class="mono">Drag to rotate</p></div>
+   <div class="placard" aria-live="polite"><p class="mono" id="ordinal">Work 01 / 03</p><h2 id="name">Helix</h2><p id="material">Satin bronze</p></div>
+   <div class="views" id="views" role="group" aria-label="Camera views" hidden>
+    <button type="button" data-view="exhibit" aria-pressed="true">Exhibit</button>
+    <button type="button" data-view="front" aria-pressed="false">Front</button>
+    <button type="button" data-view="side" aria-pressed="false">Side</button>
+    <button type="button" data-view="top" aria-pressed="false">Top</button>
+   </div>
+  </section>
+  <section class="catalog" aria-labelledby="catalog-title">
+   <h2 id="catalog-title" class="mono">The collection <span>01–03</span></h2>
+   <a class="work" href="#/works/helix" data-work="helix" data-selected="true"><canvas width="114" height="106" aria-hidden="true"></canvas><span><strong>Helix</strong><small>Satin bronze</small></span><span class="number mono" aria-hidden="true">01</span></a>
+   <a class="work" href="#/works/fold" data-work="fold" data-selected="false"><canvas width="114" height="106" aria-hidden="true"></canvas><span><strong>Fold</strong><small>Oxidized copper</small></span><span class="number mono" aria-hidden="true">02</span></a>
+   <a class="work" href="#/works/resonance" data-work="resonance" data-selected="false"><canvas width="114" height="106" aria-hidden="true"></canvas><span><strong>Resonance</strong><small>Brushed titanium</small></span><span class="number mono" aria-hidden="true">03</span></a>
+  </section>
+ </main>
+ <footer class="footer mono"><a href="/work/knotroom/"><span aria-hidden="true">⟵</span> Back to project</a><span>KNOTROOM / Digital exhibition</span></footer>
+</div>
+<script>
+"use strict";
+
+const tau = Math.PI * 2;
+const canvas = document.querySelector("#sculpture");
+const stage = document.querySelector(".stage");
+const interaction = document.querySelector("#rotate-sculpture");
+const heading = document.querySelector("#title");
+const description = document.querySelector("#description");
+const galleryCopy = description.textContent;
+const galleryHeading = heading.innerHTML;
+const views = document.querySelector("#views");
+const viewButtons = Array.from(views.querySelectorAll("button"));
+const mobileLayout = matchMedia("(max-width:680px)");
+const galleryBack = document.querySelector("#gallery-back");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const spin = document.querySelector("#spin");
+const buttons = Array.from(document.querySelectorAll("[data-work]"));
+const objects = [
+  {id:"helix", name:"Helix", description:"A bronze ribbon crosses itself in three looping arcs. The wide faces pick up the light as the tapered edges fall into shadow.", material:"Satin bronze", color:[.82,.48,.245], spot:"#44382a", angle:[-.34,.30,-.14], radius:1.20, wave:.55, depth:.55, turns:2, lobes:3, width:.36, edge:.076, twist:.76, profile:.47},
+  {id:"fold", name:"Fold", description:"A single copper band bends through three waves, exposing alternating faces as it turns. Oxidation gives the surface its cool green cast.", material:"Oxidized copper", color:[.23,.54,.465], spot:"#2f4238", angle:[.21,-.29,.44], radius:1.40, wave:.23, depth:.51, turns:1, lobes:3, width:.54, edge:.064, twist:1.10, profile:.40},
+  {id:"resonance", name:"Resonance", description:"A tightly wound titanium braid loops through four lobes. Its rounded faces catch narrow reflections along the weave.", material:"Brushed titanium", color:[.58,.63,.76], spot:"#363946", angle:[.43,.24,-.25], radius:1.20, wave:.42, depth:.48, turns:3, lobes:4, width:.19, edge:.148, twist:.34, profile:.75}
+];
+
+const subtract = (a,b) => a.map((value,index) => value - b[index]);
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const normal = vector => {
+  const length = Math.hypot(...vector);
+  return vector.map(value => value / length);
+};
+
+function makeMesh(form, rings, sides) {
+  const {radius,wave,depth,turns,lobes,width,edge,twist,profile} = form;
+  function center(t) {
+    const distance = radius + wave * Math.cos(lobes*t);
+    return [distance*Math.cos(turns*t),distance*Math.sin(turns*t),depth*Math.sin(lobes*t)];
+  }
+  function surface(t,s) {
+    const origin = center(t);
+    const tangent = normal(subtract(center(t+.0005),center(t-.0005)));
+    const outward = [Math.cos(turns*t),Math.sin(turns*t),0];
+    const across = normal(cross(tangent,outward));
+    const radial = normal(cross(across,tangent));
+    const roll = .29 + twist*Math.sin(lobes*t+.48);
+    const u = Math.cos(roll);
+    const v = Math.sin(roll);
+    const curve = value => Math.sign(value)*Math.pow(Math.abs(value),profile);
+    const broad = width*curve(Math.cos(s))*(1+.14*Math.cos(lobes*t+.1));
+    const narrow = edge*curve(Math.sin(s));
+    return origin.map((value,index) => value + radial[index]*(broad*u-narrow*v) + across[index]*(broad*v+narrow*u));
+  }
+  const vertices = [];
+  const indices = [];
+  for (let i=0;i<=rings;i++) {
+    const t = tau*i/rings;
+    for (let j=0;j<=sides;j++) {
+      const s = tau*(j+.25)/sides;
+      const along = subtract(surface(t+.001,s),surface(t-.001,s));
+      const around = subtract(surface(t,s+.001),surface(t,s-.001));
+      vertices.push(...surface(t,s),...normal(cross(around,along)),i/rings,j/sides);
+      if (i===rings || j===sides) continue;
+      const a = i*(sides+1)+j;
+      const b = a+sides+1;
+      indices.push(a,a+1,b,b,a+1,b+1);
+    }
+  }
+  return {vertices:new Float32Array(vertices),indices:new Uint16Array(indices)};
+}
+
+// The projection is built here, and the original lighting equations below
+// run per pixel. WebGL handles interpolation, depth and rasterization.
+const vertexSource = `
+attribute vec3 point, normalVector;
+attribute vec2 surfaceUV;
+uniform mat3 rotation;
+uniform mat4 projection;
+varying vec3 position, direction;
+varying vec2 uv;
+void main(){
+  position=rotation*point+vec3(0.,0.,-6.8);
+  direction=rotation*normalVector;
+  uv=surfaceUV;
+  gl_Position=projection*vec4(position,1.);
+}`;
+
+const fragmentSource = `
+precision highp float;
+uniform vec3 metal;
+varying vec3 position, direction;
+varying vec2 uv;
+float lamp(vec3 ray,vec3 center,float power){
+  return pow(max(0.,dot(ray,normalize(center))),power);
+}
+void main(){
+  vec3 n=normalize(direction);
+  vec3 view=normalize(-position);
+  vec3 reflection=reflect(-view,n);
+  float key=max(0.,dot(n,normalize(vec3(-.62,.78,.56))));
+  float fill=max(0.,dot(n,normalize(vec3(.78,-.35,.42))));
+  float fresnel=pow(1.-max(0.,dot(n,view)),3.);
+  float strip=exp(-pow((reflection.x+reflection.y*.44+.20)*5.3,2.))
+             * smoothstep(-.12,.76,reflection.y)
+             * smoothstep(-.52,.38,reflection.z);
+  float soft=lamp(reflection,vec3(-.55,.74,.38),8.);
+  float rim=lamp(reflection,vec3(.84,.32,-.35),12.);
+  float bounce=lamp(reflection,vec3(.18,-.88,.26),6.);
+  float hair=sin(uv.y*1633.+sin(uv.x*370.)*.55);
+  float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;
+  vec3 light=metal*(.17+.64*key+.15*fill+.32*fresnel);
+  light+=mix(metal,vec3(1.,.90,.75),.52)*(strip*.86+soft*.39+rim*.6);
+  light+=vec3(.15,.21,.30)*(bounce+fresnel*.37);
+  light*=1.+.036*hair;
+  light+=grain*.018;
+  light=light/(light+vec3(.62));
+  gl_FragColor=vec4(pow(max(vec3(0.),light),vec3(.83)),1.);
+}`;
+
+function renderer(target, meshes) {
+  const gl = target.getContext("webgl",{alpha:true,antialias:true});
+  if (!gl) return null;
+  const program = gl.createProgram();
+  for (const [type,source] of [[gl.VERTEX_SHADER,vertexSource],[gl.FRAGMENT_SHADER,fragmentSource]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  const attributes = ["point","normalVector","surfaceUV"].map(name => gl.getAttribLocation(program,name));
+  const uniforms = Object.fromEntries(["rotation","projection","metal"].map(name => [name,gl.getUniformLocation(program,name)]));
+  const buffers = meshes.map(({vertices,indices}) => {
+    const vertex = gl.createBuffer();
+    const index = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+    return {vertex,index,count:indices.length};
+  });
+  const perspective = new Float32Array([0,0,0,0, 0,0,0,0, 0,0,-1.01,-1, 0,0,-.201,0]);
+  const rotation = new Float32Array(9);
+  return function draw(index, pitch, yaw, roll, x, y, size, color) {
+    const cx=Math.cos(pitch), sx=Math.sin(pitch), cy=Math.cos(yaw), sy=Math.sin(yaw), cz=Math.cos(roll), sz=Math.sin(roll);
+    rotation.set([
+      cz*cy,sz*cy,-sy,
+      cz*sy*sx-sz*cx,sz*sy*sx+cz*cx,cy*sx,
+      cz*sy*cx+sz*sx,sz*sy*cx-cz*sx,cy*cx
+    ]);
+    perspective[0]=size/target.width;
+    perspective[5]=size/target.height;
+    perspective[8]=1-2*x;
+    perspective[9]=2*y-1;
+    const mesh = buffers[index];
+    gl.viewport(0,0,target.width,target.height);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uniforms.projection,false,perspective);
+    gl.uniformMatrix3fv(uniforms.rotation,false,rotation);
+    gl.uniform3fv(uniforms.metal,color);
+    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vertex);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.index);
+    attributes.forEach((location,i) => {
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location,i===2?2:3,gl.FLOAT,false,32,i*12);
+    });
+    gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+  };
+}
+
+let objectIndex=0, pitch=0, yaw=0, roll=0, auto=!motion.matches;
+let drag, priorTime=0, frame=0, draw;
+function repaint(time){
+  frame=0;
+  const elapsed=priorTime ? Math.min(40,time-priorTime) : 0;
+  priorTime=time;
+  if (auto && !drag) yaw=(yaw + elapsed*.00027)%tau;
+  const mobile=mobileLayout.matches;
+  const size=mobile ? Math.min(canvas.width*2.40,canvas.height*1.49) : Math.min(canvas.height*2.28,canvas.width*1.37);
+  draw(objectIndex,pitch,yaw,roll,mobile?.50:.64,mobile?.55:.48,size,objects[objectIndex].color);
+  if (auto && !drag) requestFrame();
+}
+function requestFrame(){
+  if (draw && !frame) frame=requestAnimationFrame(repaint);
+}
+function resize(){
+  const scale=Math.min(devicePixelRatio || 1,2);
+  canvas.width=Math.round(stage.clientWidth*scale);
+  canvas.height=Math.round(stage.clientHeight*scale);
+  requestFrame();
+}
+function select(index){
+  objectIndex=index;
+  const object=objects[index];
+  setView("exhibit",object.angle);
+  stage.style.setProperty("--spot",object.spot);
+  document.querySelector("#ordinal").textContent="Work 0"+(index+1)+" / 03";
+  document.querySelector("#name").textContent=object.name;
+  document.querySelector("#material").textContent=object.material;
+  buttons.forEach((button,i) => { button.dataset.selected=String(i===index); });
+  requestFrame();
+}
+function setAuto(enabled){
+  auto=enabled;
+  priorTime=0;
+  spin.setAttribute("aria-pressed",String(auto));
+  if (auto && !views.hidden) setView(null);
+  requestFrame();
+}
+spin.addEventListener("click",() => setAuto(!auto));
+motion.addEventListener("change",event => setAuto(!event.matches));
+function setView(id,angles){
+  if (angles) [pitch,yaw,roll]=angles;
+  viewButtons.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.view===id)));
+  requestFrame();
+}
+const anglesByView={front:[0,0,0],side:[0,Math.PI/2,0],top:[Math.PI/2,0,0]};
+viewButtons.forEach(button => button.addEventListener("click",() => {
+  const id=button.dataset.view;
+  setAuto(false);
+  setView(id,anglesByView[id] || objects[objectIndex].angle);
+}));
+function renderRoute(focus){
+  const index=objects.findIndex(object => location.hash==="#/works/"+object.id);
+  const detail=index!==-1;
+  stage.toggleAttribute("data-detail",detail);
+  galleryBack.hidden=!detail;
+  views.hidden=!detail || !draw;
+  document.querySelector("#eyebrow").textContent=detail ? "Sculpture study" : "Kinetic sculpture gallery";
+  if (detail) heading.textContent=objects[index].name;
+  else heading.innerHTML=galleryHeading;
+  description.textContent=detail ? objects[index].description : galleryCopy;
+  document.title=detail ? objects[index].name+" | KNOTROOM" : "KNOTROOM | Kinetic Sculpture Gallery";
+  select(detail ? index : 0);
+  if (auto) setView(null);
+  buttons.forEach((button,i) => {
+    if (i===index) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  if (focus) heading.focus();
+}
+window.addEventListener("hashchange",() => renderRoute(true));
+// A touch drag on the sculpture can suppress the browser's next synthetic
+// click. Activate a completed tap on gallery controls directly.
+const touchControls = [spin,galleryBack,...viewButtons,...buttons];
+for (const control of touchControls) {
+  let start;
+  control.addEventListener("touchstart",event => {
+    const finger=event.changedTouches[0];
+    start=event.touches.length===1
+      ? {id:finger.identifier,x:finger.clientX,y:finger.clientY,time:event.timeStamp}
+      : null;
+  },{passive:true});
+  control.addEventListener("touchmove",event => {
+    if (start && Array.from(event.changedTouches).some(finger =>
+      finger.identifier===start.id && Math.hypot(finger.clientX-start.x,finger.clientY-start.y)>10
+    )) start=null;
+  },{passive:true});
+  control.addEventListener("touchcancel",() => {start=null;});
+  control.addEventListener("touchend",event => {
+    if (!start) return;
+    const finger=Array.from(event.changedTouches).find(touch => touch.identifier===start.id);
+    const tap=finger && !event.touches.length && event.timeStamp-start.time<500
+      && Math.hypot(finger.clientX-start.x,finger.clientY-start.y)<=10;
+    start=null;
+    if (tap && event.cancelable) {
+      event.preventDefault();
+      control.click();
+    }
+  },{passive:false});
+}
+
+
+interaction.addEventListener("pointerdown",event => {
+  if (!draw || drag || event.button!==0) return;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  interaction.setPointerCapture(event.pointerId);
+});
+interaction.addEventListener("pointermove",event => {
+  if (drag?.id!==event.pointerId) return;
+  yaw=(yaw+(event.clientX-drag.x)*.011)%tau;
+  pitch=(pitch+(event.clientY-drag.y)*.011)%tau;
+  setView(null);
+  drag.x=event.clientX;
+  drag.y=event.clientY;
+  requestFrame();
+});
+function endDrag(event){
+  if (drag?.id!==event.pointerId) return;
+  drag=null;
+  priorTime=0;
+  requestFrame();
+}
+["pointerup","pointercancel","lostpointercapture"].forEach(type => interaction.addEventListener(type,endDrag));
+interaction.addEventListener("keydown",event => {
+  if (!draw) return;
+  switch(event.key){
+    case "ArrowLeft": yaw-=.15; break;
+    case "ArrowRight": yaw+=.15; break;
+    case "ArrowUp": pitch-=.15; break;
+    case "ArrowDown": pitch+=.15; break;
+    case "Home": [pitch,yaw,roll]=objects[objectIndex].angle; break;
+    default: return;
+  }
+  event.preventDefault();
+  setView(event.key==="Home"?"exhibit":null);
+});
+
+try{
+  draw=renderer(canvas,objects.map(object => makeMesh(object,340,56)));
+}catch(error){
+  console.error(error);
+}
+if (draw){
+  new ResizeObserver(resize).observe(stage);
+  setAuto(auto);
+  // Render each thumbnail once on a shared offscreen WebGL surface.
+  const preview=document.createElement("canvas");
+  preview.width=114;
+  preview.height=106;
+  try{
+    const thumbnail=renderer(preview,objects.map(object => makeMesh(object,156,28)));
+    if (thumbnail) objects.forEach((object,index) => {
+      thumbnail(index,...object.angle,.5,.5,272,object.color);
+      buttons[index].querySelector("canvas").getContext("2d").drawImage(preview,0,0);
+    });
+  }catch(error){
+    console.error(error);
+  }
+}else{
+  document.querySelector(".exhibit-error").hidden=false;
+  document.querySelector(".controls").hidden=true;
+  interaction.hidden=true;
+}
+renderRoute(false);
+</script>
+</body>
+</html>

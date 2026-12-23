@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A botanical field guide for choosing an indoor plant by light and care.">
+<title>Sprig — The indoor plant finder</title>
+<style>
+:root{--paper:#f7f3e6;--ink:#273c2d;--muted:#505f49;--green:#284b38;--rule:#bebfac;--sage:#dce2c8;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,sans-serif}html{scroll-behavior:smooth}img,svg{display:block}.wrap{width:min(1120px,calc(100% - 72px));margin:auto}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #9b4c2b;outline-offset:4px}.top{min-height:77px;display:flex;justify-content:space-between;align-items:center;gap:19px;border-bottom:1px solid var(--rule)}.brand{display:inline-flex;align-items:center;gap:8px;font:700 33px/.9 var(--serif);letter-spacing:-.075em}.brand svg{width:27px;height:30px}.top nav{display:flex;align-items:center;gap:26px}.top nav>a{font-size:14px}.save-link{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--green);padding:3px 0}.save-link svg{width:14px;height:16px}.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.saved-count{font-size:11px;background:#e5e8d1;padding:1px 5px;min-width:18px;text-align:center}
+.hero{display:grid;grid-template-columns:1fr .92fr;align-items:stretch;margin-top:20px;border-bottom:1px solid var(--rule)}.hero-copy{padding:50px 24px 46px 0;align-self:center}.eyebrow{font:700 10px/1.35 Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0 0 18px}.hero h1{font:400 clamp(54px,7.1vw,105px)/.87 var(--serif);letter-spacing:-.082em;margin:0 0 23px}.hero h1 em{display:block;font-weight:400;color:#536d45}.hero-copy p:last-child{max-width:35ch;color:var(--muted);font-size:16px;margin:0}.plate{margin:0;background-color:#dbe0c5;background-image:radial-gradient(ellipse at 50% 50%,#f2efda 0%,transparent 71%),linear-gradient(#576d4624 1px,transparent 1px),linear-gradient(90deg,#576d4624 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #b1bc9a;border-bottom:0;min-height:340px}.plate:before{content:"";width:56%;aspect-ratio:1;border:1px solid #667a4e77;border-radius:50%;position:absolute}.plate:after{content:"";position:absolute;inset:11px;border:1px solid #53674755;pointer-events:none}.plate img{width:min(95%,420px);max-height:395px;object-fit:contain;filter:drop-shadow(9px 10px 8px #354a3530);z-index:1}.plate figcaption{position:absolute;left:23px;bottom:19px;font:italic 14px var(--serif);z-index:2}.plate-mark{position:absolute;right:22px;top:22px;width:32px;height:32px;z-index:2;color:#5a744c}
+.finder{position:relative;scroll-margin-top:15px;margin-top:20px;padding:19px 23px 22px;background:var(--green);color:#fbf6e6;display:grid;grid-template-columns:.82fr 1fr 1fr auto;align-items:end;gap:18px}.finder h2{font:400 24px/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 7px}.finder label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.05em}.finder select{width:100%;min-height:43px;background:#f8f3e4;color:var(--ink);border:1px solid #a4b490;border-radius:0;padding:7px 30px 7px 10px}.finder .reset{background:transparent;color:#fbf6e6;border:1px solid #a4b490;min-height:43px;padding:7px 12px}.finder select:focus-visible,.finder button:focus-visible{outline-color:#ead8a0}.finder .reset:hover{background:#385c43}
+.results{padding:35px 0 55px}.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}.result-head h2{font:400 clamp(29px,4vw,44px)/1 var(--serif);letter-spacing:-.052em;margin:0}.result-head p{margin:0;color:var(--muted);font-size:13px}.row{display:grid;grid-template-columns:98px minmax(0,1fr) minmax(104px,.55fr) minmax(82px,.45fr) 39px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule)}.row:hover{background:#e9ebd9}.row-photo{display:grid;place-items:center;background:#e5e8d1;height:75px}.row-photo img{height:75px;width:75px;object-fit:contain}.row strong{display:block;font:400 27px/1.1 var(--serif);letter-spacing:-.04em}.row em{display:block;font:italic 13px/1.4 var(--serif);color:var(--muted);margin-top:3px}.row-meta{font-size:13px;color:var(--muted)}.row-meta b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}.row-open{justify-self:end;font-size:22px}.empty{padding:23px 0;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;padding:18px 0 26px;color:var(--muted);font-size:13px}footer a{font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;top:3px;left:5px;background:var(--paper);padding:9px;z-index:3}
+dialog{width:min(100% - 24px,565px);max-height:calc(100% - 24px);border:1px solid var(--rule);padding:0;background:var(--paper);color:var(--ink);box-shadow:0 18px 70px #17261c6b}dialog::backdrop{background:#17261ca8}.panel{padding:clamp(18px,4vw,32px)}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:12px}.panel h2{font:400 37px/1 var(--serif);letter-spacing:-.055em;margin:0}.panel .latin{margin:3px 0 0;color:var(--muted);font:italic 15px var(--serif)}.close{background:transparent;border:1px solid var(--rule);min-width:42px;min-height:42px;font-size:22px}.close:hover{background:#e5e8d1}.detail-art{background:#dfe4cc;width:100%;height:180px;object-fit:contain}.care{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0;border-block:1px solid var(--rule);padding:10px 0}.care dt{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.12em}.care dd{margin:5px 0 0;color:var(--muted)}.primary{display:block;width:100%;text-align:center;background:var(--green);color:#fff9e9;border:0;padding:12px;font-weight:700}.primary:hover{background:#385c43}.panel .row{grid-template-columns:68px 1fr auto;gap:11px}.panel .row-photo,.panel .row-photo img{width:68px;height:61px}.panel .row strong{font-size:22px}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.top{min-height:65px}.top nav{gap:15px}.top nav>a{font-size:13px}.hero-copy{padding:25px 0 25px}.hero{display:flex;flex-direction:column;margin-top:6px}.hero h1{font-size:clamp(55px,13.2vw,81px);margin-bottom:14px}.hero-copy .eyebrow{margin-bottom:12px}.plate{min-height:0;aspect-ratio:1.65}.plate img{width:70%;height:100%;position:absolute;inset:0;margin:auto}.plate:before{width:42%}.plate-mark{width:24px;height:24px}.plate figcaption{font-size:12px}.finder{grid-template-columns:1fr 1fr;gap:11px;align-items:end;padding:13px;margin-top:15px}.finder h2{grid-column:1/-1;margin:0}.finder .reset{grid-column:1/-1;justify-self:start;min-height:34px;padding:5px 10px}.results{padding:27px 0 36px}.row{grid-template-columns:64px minmax(0,1fr) auto 17px;gap:8px}.row-photo,.row-photo img{width:64px;height:63px}.row strong{font-size:21px}.row-meta{font-size:11px}.row-meta:nth-last-child(2){display:none}.row-open{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:720px){.finder select{font-size:13px;padding-right:14px}.top nav>a,.save-link{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:350px){.finder{grid-template-columns:1fr}.finder .reset,.finder h2{grid-column:auto}}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#finder">Skip to plant finder</a>
+<header class="wrap top">
+  <a class="brand" href="./index.html" aria-label="Sprig home"><svg viewBox="0 0 28 34" fill="none" aria-hidden="true"><path d="M14 33C14 21 12 15 14 5M14 23C7 24 2 20 2 12c7 0 11 4 12 11Zm0-7C14 7 19 2 26 1c0 8-4 14-12 15Zm0 13c1-7 6-10 12-10-1 7-5 11-12 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Sprig</a>
+  <nav aria-label="Main navigation"><a href="#finder">Plant finder</a><a class="save-link" href="#saved" data-view="saved"><svg viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M3 2h10v14l-5-4-5 4V2Z" stroke="currentColor" stroke-width="1.5"/></svg>Saved <span class="saved-count" id="saved-count">0</span></a></nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><p class="eyebrow">An indoor plant field guide</p><h1 id="title">Find a plant <em>for your space.</em></h1><p>Pick the light in your room and the care you can give. We’ll narrow the field.</p></div>
+    <figure class="plate">
+      <img src="monstera.svg" alt="Botanical illustration of a Swiss cheese plant with split, veined leaves" width="400" height="400">
+      <svg class="plate-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="7"/><path d="M16 0v8m0 16v8M0 16h8m16 0h8M5 5l6 6m10 10 6 6M5 27l6-6m10-10 6-6"/></svg>
+      <figcaption>Monstera deliciosa</figcaption>
+    </figure>
+  </section>
+  <form class="finder" id="finder" aria-labelledby="finder-title">
+    <h2 id="finder-title">Match your room</h2>
+    <div><label for="light">Available light</label><select id="light"><option value="">Any light</option><option value="low">Low light</option><option value="medium">Medium indirect</option><option value="bright">Bright indirect</option></select></div>
+    <div><label for="care">Care routine</label><select id="care"><option value="">Any routine</option><option value="easy">Low maintenance</option><option value="regular">Regular attention</option></select></div>
+    <button type="reset" class="reset">Clear filters</button>
+  </form>
+  <section class="results" aria-labelledby="results-title">
+    <div class="result-head"><h2 id="results-title">Your matches</h2><p id="result-count" role="status" aria-atomic="true"></p></div>
+    <div id="results"></div>
+    <noscript>Swiss Cheese Plant · Golden Pothos · Prayer Plant · ZZ Plant · Snake Plant. Enable JavaScript to filter and save plants.</noscript>
+  </section>
+</main>
+<footer class="wrap"><span>Sprig is a portfolio demo. Saved plants stay in this browser.</span><a href="/work/sprig/">Project notes ↗</a></footer>
+<dialog id="detail" aria-labelledby="dialog-title"></dialog>
+<script>
+const plants = [
+  {id:'monstera', name:'Swiss Cheese Plant', latin:'Monstera deliciosa', lights:['medium','bright'], care:'regular', summary:'A climbing plant with large, split leaves and room to grow.', water:'Water when the top few centimetres of potting mix feel dry.'},
+  {id:'pothos', name:'Golden Pothos', latin:'Epipremnum aureum', lights:['medium','bright'], care:'easy', summary:'A trailing vine with heart-shaped leaves and golden variegation.', water:'Let the top of the mix dry between waterings.'},
+  {id:'prayer', name:'Prayer Plant', latin:'Maranta leuconeura', lights:['medium','bright'], care:'regular', summary:'Striped leaves fold upward in the evening. Keep it out of direct sun.', water:'Keep the mix lightly moist and let excess water drain freely.'},
+  {id:'zz', name:'ZZ Plant', latin:'Zamioculcas zamiifolia', lights:['low','medium','bright'], care:'easy', summary:'Glossy upright stems make a compact silhouette. Growth is slower in low light.', water:'Let the mix dry well before watering again.'},
+  {id:'snake', name:'Snake Plant', latin:'Dracaena trifasciata', lights:['low','medium','bright'], care:'easy', summary:'Tall, banded leaves suit a narrow floor or shelf footprint.', water:'Allow the mix to dry out between waterings.'}
+];
+const lightLabel = {low:'Low', medium:'Medium', bright:'Bright'};
+const careLabel = {easy:'Low maintenance', regular:'Regular attention'};
+const light = document.querySelector('#light');
+const care = document.querySelector('#care');
+const dialog = document.querySelector('#detail');
+const savedCount = document.querySelector('#saved-count');
+const savedKey = 'sprig-demo-saved-v1';
+let saved = [];
+let opener;
+try {
+  const data = JSON.parse(localStorage.getItem(savedKey) || '[]');
+  if (Array.isArray(data)) saved = [...new Set(data.filter(id => plants.some(plant => plant.id === id)))];
+} catch {}
+function updateSaved() {
+  savedCount.textContent = saved.length;
+  try { localStorage.setItem(savedKey,JSON.stringify(saved)); } catch {}
+}
+function lightRange(plant) {
+  return lightLabel[plant.lights[0]] + ' to ' + lightLabel[plant.lights.at(-1)].toLowerCase() + ' indirect';
+}
+function row(plant, compact = false) {
+  const traits = '<span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span>';
+  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '.svg" alt="" width="75" height="75"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">↗</span></a>';
+}
+function updateResults() {
+  const matches = plants.filter(plant => (!light.value || plant.lights.includes(light.value)) && (!care.value || plant.care === care.value));
+  document.querySelector('#result-count').textContent = matches.length + (matches.length === 1 ? ' plant' : ' plants');
+  document.querySelector('#results').innerHTML = matches.length ? matches.map(plant => row(plant)).join('') : '<p class="empty">No plants match both filters. Try a different light level or care routine.</p>';
+}
+function navigate(view) {
+  if (location.hash === '#' + view) return;
+  if (!dialog.open) opener = document.activeElement;
+  history.pushState({sprigView:true}, '', '#' + view);
+  renderRoute();
+}
+function goBack() {
+  if (history.state?.sprigView) history.back();
+  else {
+    history.replaceState(null, '', '#finder');
+    renderRoute();
+  }
+}
+function showPanel(title, sub, body) {
+  dialog.innerHTML = '<div class="panel"><div class="panel-head"><div><h2 id="dialog-title" tabindex="-1">' + title + '</h2>' + sub + '</div><button class="close" type="button" aria-label="Close">×</button></div>' + body + '</div>';
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('#dialog-title').focus();
+  dialog.querySelector('.close').onclick = goBack;
+}
+function renderRoute() {
+  const view = location.hash.slice(1);
+  const plant = plants.find(item => view === 'plant-' + item.id);
+  if (plant) {
+    showPanel(plant.name, '<p class="latin">' + plant.latin + '</p>', '<img class="detail-art" src="' + plant.id + '.svg" alt="Botanical drawing of ' + plant.name + '"><p>' + plant.summary + '</p><dl class="care"><div><dt>Light</dt><dd>' + lightRange(plant) + '</dd></div><div><dt>Care</dt><dd>' + careLabel[plant.care] + '</dd></div></dl><p>' + plant.water + '</p><button type="button" class="primary" id="toggle-save"></button>');
+    const button = dialog.querySelector('#toggle-save');
+    function updateButton() {
+      const isSaved = saved.includes(plant.id);
+      button.textContent = isSaved ? 'Remove from saved plants' : 'Save plant';
+      button.setAttribute('aria-pressed',String(isSaved));
+    }
+    button.onclick = () => {
+      saved = saved.includes(plant.id) ? saved.filter(id => id !== plant.id) : [...saved,plant.id];
+      updateSaved();
+      updateButton();
+    };
+    updateButton();
+  } else if (view === 'saved') {
+    const list = saved.map(id => plants.find(plant => plant.id === id));
+    showPanel('Saved plants','',list.length ? list.map(plant => row(plant,true)).join('') : '<p class="empty">Your saved plants will appear here.</p>');
+  } else if (dialog.open) {
+    dialog.close();
+    opener?.focus({preventScroll:true});
+  }
+}
+document.querySelector('#finder').addEventListener('change',updateResults);
+document.querySelector('#finder').addEventListener('reset',() => setTimeout(updateResults,0));
+document.querySelector('#finder').addEventListener('submit',event => event.preventDefault());
+document.addEventListener('click',event => {
+  const link = event.target.closest('a[data-view]');
+  if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    navigate(link.dataset.view);
+  }
+});
+dialog.addEventListener('cancel',event => {event.preventDefault();goBack();});
+window.addEventListener('popstate',renderRoute);
+window.addEventListener('hashchange',renderRoute);
+updateSaved();
+updateResults();
+renderRoute();
+</script>
+</body>
+</html>
