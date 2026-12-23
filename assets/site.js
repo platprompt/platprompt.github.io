@@ -1,7 +1,34 @@
 for (const image of document.querySelectorAll(".cover img")) {
-  const hideMissing = () => { image.hidden = true; };
-  image.addEventListener("error", hideMissing);
-  if (image.complete && !image.naturalWidth) hideMissing();
+  const original = new URL(image.src);
+  let retries = 0;
+  let timer;
+  function retry() {
+    if (timer || image.naturalWidth) return;
+    if (retries >= 2) {
+      image.hidden = true;
+      return;
+    }
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (image.naturalWidth) return;
+      const src = new URL(original);
+      src.searchParams.set("retry", String(++retries));
+      image.src = src.href;
+    }, retries ? 2100 : 400);
+  }
+  image.addEventListener("load", () => {
+    clearTimeout(timer);
+    timer = undefined;
+    image.hidden = false;
+  });
+  image.addEventListener("error", retry);
+  window.addEventListener("online", () => {
+    if (!image.naturalWidth && image.complete) {
+      retries = 0;
+      retry();
+    }
+  });
+  if (image.complete && !image.naturalWidth) retry();
 }
 
 const canvas = document.querySelector(".hero-wave");
