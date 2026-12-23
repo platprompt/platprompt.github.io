@@ -28,3 +28,5 @@ Use plain hyphens in titles and copy. Try demo opens a separate tab with an acce
 The EN / ไทย switch sits beside navigation, above the links on smaller screens. Thai labels use normal tracking and generous line height. Navigation arrows point horizontally. The Vortex symbol uses concentric mint outlines and respects motion preferences.
 
 The public landing page uses E (Veil), two overlapping layers of fine mint curves with soft edges. Use `/?wave=a` to see the original canvas or `/?wave=e` to preview Veil with the switcher. The optional preview controls switch between Original, Silk, Orbit, Tide and Veil. The URL preserves the selection. All use the same pause and reduced motion controls. Preview queries canonicalize to the home page.
+
+Preview each real site in a 3:2 frame. Make business context visible even at card size. The portfolio references versioned OpenWebX covers and retries transient failures, retaining the project name if a preview stays unavailable.
