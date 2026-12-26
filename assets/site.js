@@ -269,7 +269,7 @@ for (const details of document.querySelectorAll("[data-prompt]")) {
   const methodField = details.querySelector(".prompt-method");
   const method = methodField.querySelector("select");
   const slug = new URL(details.dataset.prompt, location.href).pathname.split("/").pop().replace(/\.txt$/, "");
-  const revision = "51fb90d3bf58bc82d792cba137e25d9121a475a8";
+  const revision = "8d4e4392111209328ee9c8428279bc810b9040cd";
   const baseline = `Use the original OpenWebX demo "${slug}" as the baseline. Preserve the exact implementation before making any changes.
 
 01 / Get the source
