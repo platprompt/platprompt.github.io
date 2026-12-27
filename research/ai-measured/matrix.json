@@ -1,0 +1,715 @@
+{
+  "points": {
+    "opus56-medium": {
+      "name": "Claude Opus 5.6",
+      "effort": "Medium",
+      "index": 58.9123694324357,
+      "cost": 1.6224370061720166,
+      "minutes": 4.56760352104961
+    },
+    "sol-medium": {
+      "name": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "index": 47.8942122420326,
+      "cost": 0.47363610343910506,
+      "minutes": 4.156983507745356
+    },
+    "helium-medium": {
+      "name": "Gemini Helium",
+      "effort": "Medium",
+      "index": 39.9245351842949,
+      "cost": 0.9090321491124984,
+      "minutes": 3.2586795590068065
+    },
+    "opus56-high": {
+      "name": "Claude Opus 5.6",
+      "effort": "High",
+      "index": 61.2017898455013,
+      "cost": 2.198452817470491,
+      "minutes": 5.772969895230245
+    },
+    "astra-medium": {
+      "name": "GPT-6.3 Astra",
+      "effort": "Medium",
+      "index": 53.6787721354343,
+      "cost": 1.2046366794000396,
+      "minutes": 3.0130385116474874
+    },
+    "opus56-low": {
+      "name": "Claude Opus 5.6",
+      "effort": "Low",
+      "index": 58.7071304407288,
+      "cost": 1.4431539012653907,
+      "minutes": 4.230125430151242
+    },
+    "sol-low": {
+      "name": "GPT-6.2 Sol",
+      "effort": "Low",
+      "index": 35.9125644548588,
+      "cost": 0.22011754333939446,
+      "minutes": 2.0803454357142757
+    },
+    "helium-low": {
+      "name": "Gemini Helium",
+      "effort": "Low",
+      "index": 25.1091515509855,
+      "cost": 0.2093064343202253,
+      "minutes": 1.0845033641170514
+    },
+    "neon-medium": {
+      "name": "Gemini 4 Neon",
+      "effort": "Medium",
+      "index": 50.5078511325897,
+      "cost": 2.1792960661412897,
+      "minutes": 7.309881551199596
+    },
+    "haiku55-medium": {
+      "name": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "index": 22.1049688065803,
+      "cost": 0.46256959898253514,
+      "minutes": 5.112411789335579
+    },
+    "terra-low": {
+      "name": "GPT-6.1 Terra",
+      "effort": "Low",
+      "index": 25.0242179884643,
+      "cost": 0.07827097824045087,
+      "minutes": 1.576997885949974
+    },
+    "sonnet56-low": {
+      "name": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "index": 45.9235210984581,
+      "cost": 0.5561813470750244,
+      "minutes": 2.6254441488703506
+    },
+    "astra-xhigh": {
+      "name": "GPT-6.3 Astra",
+      "effort": "Xhigh",
+      "index": 58.9294033955331,
+      "cost": 3.366666878696268,
+      "minutes": 7.642539457505293
+    },
+    "neon-high": {
+      "name": "Gemini 4 Neon",
+      "effort": "High",
+      "index": 56.8318463351923,
+      "cost": 4.38868099517253,
+      "minutes": 13.21719324078807
+    },
+    "sol-high": {
+      "name": "GPT-6.2 Sol",
+      "effort": "High",
+      "index": 51.0594778465979,
+      "cost": 0.6483269773873895,
+      "minutes": 5.877983207704665
+    },
+    "astra-high": {
+      "name": "GPT-6.3 Astra",
+      "effort": "High",
+      "index": 57.6399601431962,
+      "cost": 2.391622841671564,
+      "minutes": 5.168046964747785
+    },
+    "haiku55-low": {
+      "name": "Claude Haiku 5.5",
+      "effort": "Low",
+      "index": 17.1695616775473,
+      "cost": 0.18442353256215013,
+      "minutes": 2.9129715224316017
+    },
+    "luna-low": {
+      "name": "GPT-6 Luna",
+      "effort": "Low",
+      "index": 8.92492523894711,
+      "cost": 0.00483402428209745,
+      "minutes": 0.5058036083689603
+    },
+    "sonnet56-medium": {
+      "name": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "index": 49.0657375386896,
+      "cost": 0.7409643101756117,
+      "minutes": 3.417265814106702
+    }
+  },
+  "tasks": [
+    {
+      "id": "01",
+      "group": "writing",
+      "en": "Long-form SEO Content Architecture & Pillar Page",
+      "th": "วางโครงบทความยาว (Pillar Page) ตาม Search Intent",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "02",
+      "group": "writing",
+      "en": "SEO Article Writing from Brief",
+      "th": "เขียนบทความ SEO ภาษาไทยจาก Content Brief",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "03",
+      "group": "writing",
+      "en": "Long-form Expert Article & Thought Leadership",
+      "th": "เขียนบทความเชิงลึกและบทความผู้เชี่ยวชาญ",
+      "choices": [
+        "opus56-high",
+        "astra-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "04",
+      "group": "writing",
+      "en": "Content Refresh & Rewrite",
+      "th": "รีไรต์และอัปเดตบทความเก่า",
+      "choices": [
+        "opus56-low",
+        "sol-low",
+        "helium-low"
+      ],
+      "pick": "opus56-low"
+    },
+    {
+      "id": "05",
+      "group": "writing",
+      "en": "Editing, Proofreading & Fact-check",
+      "th": "ตรวจทาน พิสูจน์อักษร และเช็กข้อเท็จจริง",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "neon-medium"
+      ],
+      "pick": "neon-medium"
+    },
+    {
+      "id": "06",
+      "group": "writing",
+      "en": "Product Descriptions at Scale",
+      "th": "เขียนคำอธิบายสินค้าจำนวนมาก",
+      "choices": [
+        "haiku55-medium",
+        "terra-low",
+        "helium-low"
+      ],
+      "pick": "terra-low"
+    },
+    {
+      "id": "07",
+      "group": "writing",
+      "en": "Performance Ad Copywriting & Multivariant A/B Hooks",
+      "th": "เขียนคำโฆษณาและ Hook หลายแบบสำหรับ A/B Test",
+      "choices": [
+        "opus56-low",
+        "sol-low",
+        "helium-low"
+      ],
+      "pick": "opus56-low"
+    },
+    {
+      "id": "08",
+      "group": "writing",
+      "en": "Omnichannel Content Repurposing & 30-Day Calendar",
+      "th": "แตกคอนเทนต์ยาวเป็นโพสต์โซเชียลและแผน 30 วัน",
+      "choices": [
+        "sonnet56-low",
+        "sol-low",
+        "helium-medium"
+      ],
+      "pick": "sonnet56-low"
+    },
+    {
+      "id": "09",
+      "group": "writing",
+      "en": "Personalized Cold Email & Outreach",
+      "th": "เขียนอีเมลขายเฉพาะรายและลำดับการติดตามผล",
+      "choices": [
+        "sonnet56-low",
+        "sol-low",
+        "helium-low"
+      ],
+      "pick": "sol-low"
+    },
+    {
+      "id": "10",
+      "group": "marketing",
+      "en": "Keyword Research & Content Brief",
+      "th": "หา Keyword จัดกลุ่ม และเขียน Content Brief",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "11",
+      "group": "marketing",
+      "en": "Technical SEO / AISO Audit & Schema",
+      "th": "ตรวจ Technical SEO / AI Search และเขียน Schema",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "neon-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "12",
+      "group": "marketing",
+      "en": "Real-time Market & Trend Intelligence (Live Grounding)",
+      "th": "ติดตามเทรนด์และข่าวตลาดแบบเรียลไทม์",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "helium-medium"
+    },
+    {
+      "id": "13",
+      "group": "marketing",
+      "en": "Technical & SEO Pitch Deck Commercial Proposal",
+      "th": "ทำ Pitch Deck รายงานตรวจเว็บ และใบเสนอราคา",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "14",
+      "group": "marketing",
+      "en": "Lead Scoring & CRM Data Cleanup",
+      "th": "ให้คะแนนลีด จัดหมวด และล้างข้อมูลซ้ำใน CRM",
+      "choices": [
+        "haiku55-medium",
+        "terra-low",
+        "helium-low"
+      ],
+      "pick": "terra-low"
+    },
+    {
+      "id": "15",
+      "group": "media",
+      "en": "Video Storyboard, Scene Direction & Creative Scripting",
+      "th": "วางสตอรี่บอร์ดและสคริปต์วิดีโอโฆษณา",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "16",
+      "group": "media",
+      "en": "Image Generation Pipeline (ComfyUI / SD / Flux)",
+      "th": "สร้างภาพด้วย AI: เขียน Prompt, Workflow และตรวจภาพ",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "helium-medium"
+    },
+    {
+      "id": "17",
+      "group": "media",
+      "en": "Generative Video via API (Veo / Kling / Runway / Sora)",
+      "th": "สร้างวิดีโอด้วย AI (Veo, Kling, Runway, Sora)",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "helium-medium"
+    },
+    {
+      "id": "18",
+      "group": "media",
+      "en": "Video Editing Pipeline (ffmpeg / Remotion)",
+      "th": "ตัดต่อ ใส่ซับ และเรนเดอร์วิดีโอด้วยโค้ด",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "19",
+      "group": "media",
+      "en": "Voice-over & TTS Production",
+      "th": "ทำเสียงพากย์ด้วย AI (สคริปต์ + TTS)",
+      "choices": [
+        "sonnet56-low",
+        "sol-low",
+        "helium-medium"
+      ],
+      "pick": "helium-medium"
+    },
+    {
+      "id": "20",
+      "group": "design",
+      "en": "High-Conversion Landing Page & Modern Web UI",
+      "th": "ทำหน้า Landing Page และหน้าขาย",
+      "choices": [
+        "opus56-medium",
+        "astra-medium",
+        "helium-medium"
+      ],
+      "pick": "astra-medium"
+    },
+    {
+      "id": "21",
+      "group": "design",
+      "en": "UI/UX Visual Heuristic & Conversion Rate Audit (CRO)",
+      "th": "ตรวจ UX หาจุดที่คนไม่กด เพื่อเพิ่ม Conversion",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "neon-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "22",
+      "group": "design",
+      "en": "Design System Tokens & Brand Visual Identity",
+      "th": "วาง Design System: สี ฟอนต์ และอัตลักษณ์แบรนด์",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "23",
+      "group": "design",
+      "en": "Interactive HTML Slide, Web Deck & Animated Dashboard",
+      "th": "ทำสไลด์และแดชบอร์ดแบบเว็บอินเทอร์แอคทีฟ",
+      "choices": [
+        "opus56-medium",
+        "astra-medium",
+        "neon-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "24",
+      "group": "code",
+      "en": "System Architecture & Data Flow Design",
+      "th": "ออกแบบสถาปัตยกรรมระบบ & Data Flow",
+      "choices": [
+        "opus56-high",
+        "astra-xhigh",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "25",
+      "group": "code",
+      "en": "Full-stack WebApp Development & Core Backend",
+      "th": "พัฒนาเว็บแอป ระบบหลังบ้าน และ API",
+      "choices": [
+        "opus56-medium",
+        "sol-high",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "26",
+      "group": "code",
+      "en": "Code Refactoring, Legacy Migration & Security Audit",
+      "th": "ปรับโครงสร้างโค้ด ย้ายเวอร์ชัน และอุดช่องโหว่",
+      "choices": [
+        "opus56-high",
+        "astra-high",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "27",
+      "group": "code",
+      "en": "AI Agent Orchestration & Tool-Calling Systems",
+      "th": "สร้างระบบ AI Agent, Skill และ MCP",
+      "choices": [
+        "opus56-high",
+        "astra-medium",
+        "neon-medium"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "28",
+      "group": "code",
+      "en": "Complex SQL Query Tuning & Schema Optimization",
+      "th": "ปรับ SQL Query ที่ช้าและออกแบบ Index",
+      "choices": [
+        "opus56-medium",
+        "sol-high",
+        "helium-medium"
+      ],
+      "pick": "sol-high"
+    },
+    {
+      "id": "29",
+      "group": "code",
+      "en": "Autonomous Browser Testing & UX/UI Visual UAT",
+      "th": "ทดสอบหน้าเว็บบนเบราว์เซอร์อัตโนมัติ",
+      "choices": [
+        "opus56-medium",
+        "sol-high",
+        "neon-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "30",
+      "group": "automation",
+      "en": "Data Pipeline, ETL & Multi-source API Integration",
+      "th": "เชื่อมข้อมูลหลายแหล่งและทำ Data Pipeline",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "neon-medium"
+      ],
+      "pick": "neon-medium"
+    },
+    {
+      "id": "31",
+      "group": "automation",
+      "en": "High-Volume CMS Automation & Batch Publishing",
+      "th": "โพสต์บทความเข้า CMS อัตโนมัติจำนวนมาก",
+      "choices": [
+        "haiku55-low",
+        "luna-low",
+        "helium-low"
+      ],
+      "pick": "luna-low"
+    },
+    {
+      "id": "32",
+      "group": "automation",
+      "en": "Automated Web Scraping, DOM Parsing & Health Audit",
+      "th": "ดึงข้อมูลจากหน้าเว็บและตรวจสุขภาพเว็บไซต์",
+      "choices": [
+        "haiku55-medium",
+        "terra-low",
+        "helium-low"
+      ],
+      "pick": "terra-low"
+    },
+    {
+      "id": "33",
+      "group": "automation",
+      "en": "Background Cron Jobs & Batch Worker Pipelines",
+      "th": "งานตั้งเวลา (Cron) และประมวลผลเป็นชุด",
+      "choices": [
+        "haiku55-low",
+        "luna-low",
+        "helium-low"
+      ],
+      "pick": "luna-low"
+    },
+    {
+      "id": "34",
+      "group": "automation",
+      "en": "High-Speed Customer Support Agent & Intent Routing",
+      "th": "บอทตอบแชทลูกค้าและคัดแยกเรื่อง",
+      "choices": [
+        "sonnet56-low",
+        "sol-low",
+        "helium-low"
+      ],
+      "pick": "sol-low"
+    },
+    {
+      "id": "35",
+      "group": "automation",
+      "en": "Internal Knowledge Q&A Bot (RAG)",
+      "th": "บอทตอบคำถามจากเอกสารภายในบริษัท (RAG)",
+      "choices": [
+        "sonnet56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "36",
+      "group": "infra",
+      "en": "DevOps, CI/CD & Infrastructure as Code",
+      "th": "ตั้งระบบ CI/CD, Docker และ Deploy อัตโนมัติ",
+      "choices": [
+        "opus56-medium",
+        "sol-high",
+        "helium-medium"
+      ],
+      "pick": "sol-high"
+    },
+    {
+      "id": "37",
+      "group": "infra",
+      "en": "Incident Response & SRE Log Triage",
+      "th": "หาต้นเหตุระบบล่มจาก Log และสรุปหลังเหตุการณ์",
+      "choices": [
+        "opus56-high",
+        "astra-high",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "38",
+      "group": "infra",
+      "en": "Security Audit & Pentest Review",
+      "th": "ตรวจช่องโหว่ความปลอดภัยและรีวิวผล Pentest",
+      "choices": [
+        "opus56-high",
+        "astra-xhigh",
+        "neon-high"
+      ],
+      "pick": "astra-xhigh"
+    },
+    {
+      "id": "39",
+      "group": "infra",
+      "en": "Dependency, Secret Scanning & Patching",
+      "th": "อัปเดตไลบรารีที่มีช่องโหว่และหารหัสลับที่หลุด",
+      "choices": [
+        "opus56-medium",
+        "sol-high",
+        "helium-medium"
+      ],
+      "pick": "sol-high"
+    },
+    {
+      "id": "40",
+      "group": "research",
+      "en": "Deep Research & Multi-Paper Dossier (1M Context)",
+      "th": "ค้นคว้าเชิงลึก อ่านและสรุปงานวิจัย 10+ ฉบับ",
+      "choices": [
+        "opus56-high",
+        "astra-high",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "41",
+      "group": "research",
+      "en": "Commercial Contract, Legal & Compliance Review",
+      "th": "ตรวจสัญญา NDA และประเด็นกฎหมาย PDPA",
+      "choices": [
+        "opus56-high",
+        "astra-high",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "42",
+      "group": "research",
+      "en": "Financial Modeling & Unit Economics Forecasting",
+      "th": "ทำโมเดลการเงินและพยากรณ์ยอดขาย",
+      "choices": [
+        "opus56-high",
+        "astra-high",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "43",
+      "group": "research",
+      "en": "Spreadsheet Modeling & Data Analysis",
+      "th": "ทำสเปรดชีตและวิเคราะห์ข้อมูล (Excel, Sheets, Python)",
+      "choices": [
+        "opus56-high",
+        "astra-xhigh",
+        "neon-high"
+      ],
+      "pick": "opus56-high"
+    },
+    {
+      "id": "44",
+      "group": "research",
+      "en": "BI Dashboard & SQL Reporting",
+      "th": "ทำ Dashboard และรายงานประจำจาก SQL",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "sol-medium"
+    },
+    {
+      "id": "45",
+      "group": "office",
+      "en": "Documents, Slides & Business Email",
+      "th": "เขียนเอกสาร สไลด์ และอีเมลธุรกิจ",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "46",
+      "group": "office",
+      "en": "Meeting Transcription & Minutes",
+      "th": "ถอดเสียงและสรุปรายงานการประชุม",
+      "choices": [
+        "sonnet56-low",
+        "sol-low",
+        "helium-medium"
+      ],
+      "pick": "helium-medium"
+    },
+    {
+      "id": "47",
+      "group": "office",
+      "en": "Thai-English Translation & Localization",
+      "th": "แปลไทย-อังกฤษ และปรับภาษาให้เข้ากับตลาด",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    },
+    {
+      "id": "48",
+      "group": "office",
+      "en": "Onboarding Knowledge Base & SOP",
+      "th": "ทำคู่มือพนักงานใหม่และ SOP จากความรู้ภายใน",
+      "choices": [
+        "opus56-medium",
+        "sol-medium",
+        "helium-medium"
+      ],
+      "pick": "opus56-medium"
+    }
+  ]
+}

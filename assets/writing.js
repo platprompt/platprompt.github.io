@@ -242,3 +242,138 @@ for (const field of [edition,brief]) field.addEventListener('change', () => {
   draw();
 });
 draw();
+
+const readingEdition = document.querySelector('#reader-edition');
+const readingBrief = document.querySelector('#reader-brief');
+const section = document.querySelector('#reader-section');
+const mainModel = document.querySelector('#reader-model');
+const otherModel = document.querySelector('#reader-other');
+const drafts = document.querySelector('.drafts');
+const readerStatus = document.querySelector('.reading-status');
+const sections = {
+  A: [['Titles and meta tags', 'ชื่อเรื่องและเมตา'], ['Article structure', 'โครงสร้างบทความ'], ['FAQ and answer blocks', 'คำถามและบล็อกคำตอบ'], ['Publishing checklist', 'เช็กลิสต์ก่อนเผยแพร่']],
+  B: [['Clear aligners', 'จัดฟันใสคืออะไร'], ['Treatment process', 'ขั้นตอนการรักษา'], ['Care and wear', 'การใส่และดูแล'], ['Duration and fees', 'ระยะเวลาและราคา'], ['First visit', 'นัดตรวจครั้งแรก']],
+  C: [['Compressor types', 'ประเภทปั๊มลม'], ['Factory requirements', 'โรงงานแบบไหนคุ้ม'], ['Calculating ROI', 'วิธีคำนวณ ROI'], ['Procurement', 'ขั้นตอนจัดซื้อ'], ['Seven-day assessment', 'ตรวจวัด 7 วัน']],
+  D: [['Roasting', 'ร้านและการคั่วกาแฟ'], ['Menu and prices', 'เมนูและราคา'], ['Working at the café', 'นั่งทำงานและกติกา'], ['Getting there', 'เดินทาง ที่จอด และสัตว์เลี้ยง'], ['Workshops and beans', 'เวิร์กช็อปและเมล็ดกาแฟ']]
+};
+const draftCache = new Map();
+const modelNames = Object.keys(samples.th);
+const ui = (en, th) => document.documentElement.lang === 'th' ? th : en;
+let chosenBrief = brief.value === 'all' ? 'A' : brief.value;
+let part = params.get('section') || '2';
+let primary = modelNames.includes(params.get('read')) ? params.get('read') : 'Claude Opus 5.6';
+let secondary = params.get('compare') ?? 'GPT 6.3 Astra';
+if (!modelNames.includes(secondary) || secondary === primary) secondary = '';
+let revision = 0;
+
+function readerOptions() {
+  readingEdition.replaceChildren(...Array.from(edition.options, option => new Option(option.text, option.value)));
+  readingEdition.value = edition.value;
+  readingBrief.replaceChildren(...Array.from(brief.options).slice(1).map(option => new Option(option.text, option.value)));
+  readingBrief.value = chosenBrief;
+  const names = [
+    ['Title options', 'ชื่อเรื่อง 3 แบบ'], ['Meta description', 'คำอธิบายเมตา'],
+    ['Headline and opening', 'หัวเรื่องและบทนำ'], ...sections[chosenBrief], ['FAQ', 'คำถามที่พบบ่อย']
+  ];
+  section.replaceChildren(...names.map((pair, index) => new Option(ui(...pair), String(index))),
+    new Option(ui('Full draft', 'อ่านทั้งฉบับ'), 'full'));
+  if (part !== 'full' && !names.some((_, index) => String(index) === part)) part = '2';
+  section.value = part;
+  mainModel.replaceChildren(...modelNames.map(name => new Option(name, name)));
+  mainModel.value = primary;
+  otherModel.replaceChildren(new Option(ui('Single draft', 'อ่านฉบับเดียว'), ''),
+    ...modelNames.filter(name => name !== primary).map(name => new Option(name, name)));
+  otherModel.value = secondary;
+}
+
+async function loadDrafts(lang) {
+  if (!draftCache.has(lang)) {
+    const response = await fetch('/research/writing/drafts-' + lang + '.json');
+    if (!response.ok) throw new Error('Drafts unavailable');
+    draftCache.set(lang, await response.json());
+  }
+  return draftCache.get(lang);
+}
+
+async function showDrafts() {
+  const request = ++revision;
+  const lang = edition.value;
+  drafts.replaceChildren();
+  readerStatus.textContent = ui('Loading drafts…', 'กำลังโหลดบทความ…');
+  try {
+    const data = await loadDrafts(lang);
+    if (request !== revision) return;
+    readerStatus.textContent = '';
+    drafts.classList.toggle('single', !secondary);
+    for (const name of [primary, secondary].filter(Boolean)) {
+      const article = document.createElement('article');
+      const heading = document.createElement('h3');
+      const score = samples[lang][name]['ABCD'.indexOf(chosenBrief)];
+      heading.textContent = name;
+      const quality = document.createElement('span');
+      quality.textContent = (score[0] / 6).toFixed(2) + ' / 5';
+      heading.append(quality);
+      const copy = document.createElement('div');
+      copy.lang = lang;
+      copy.className = 'draft-copy';
+      const fragments = data[chosenBrief][name];
+      // The local report extracts contain only text, headings, lists and tables.
+      copy.innerHTML = part === 'full' ? fragments.join('') : fragments[Number(part)];
+      article.append(heading, copy);
+      drafts.append(article);
+    }
+  } catch {
+    if (request === revision) {
+      readerStatus.textContent = ui('Could not load these drafts. Reload to retry.', 'โหลดบทความไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ');
+    }
+  }
+}
+
+function saveReader() {
+  const url = new URL(location.href);
+  url.searchParams.set('section', part);
+  url.searchParams.set('read', primary);
+  url.searchParams.set('compare', secondary);
+  url.searchParams.set('articles', edition.value);
+  url.searchParams.set('topic', brief.value);
+  history.replaceState(null, '', url);
+  readerOptions();
+  showDrafts();
+}
+
+readingBrief.addEventListener('change', () => {
+  brief.value = readingBrief.value;
+  brief.dispatchEvent(new Event('change'));
+});
+brief.addEventListener('change', () => {
+  chosenBrief = brief.value === 'all' ? 'A' : brief.value;
+  part = '2';
+  saveReader();
+});
+readingEdition.addEventListener('change', () => {
+  edition.value = readingEdition.value;
+  edition.dispatchEvent(new Event('change'));
+});
+edition.addEventListener('change', () => {
+  readingEdition.value = edition.value;
+  showDrafts();
+});
+section.addEventListener('change', () => {
+  part = section.value;
+  saveReader();
+});
+mainModel.addEventListener('change', () => {
+  if (mainModel.value === secondary) secondary = primary;
+  primary = mainModel.value;
+  saveReader();
+});
+otherModel.addEventListener('change', () => {
+  secondary = otherModel.value;
+  saveReader();
+});
+document.addEventListener('platprompt:language', () => {
+  readerOptions();
+  showDrafts();
+});
+readerOptions();
+showDrafts();
