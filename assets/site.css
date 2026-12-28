@@ -161,7 +161,8 @@ svg { flex: none; }
   .work-filters select { min-width: 0; width: 100%; }
 }
 
-.directory {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.repo-sources {display:grid;gap:12px;flex-shrink:0}
+.directory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
 .directory a {font:550 clamp(19px,2.2vw,32px)/1.2 var(--display);letter-spacing:-.04em;padding:25px 0;transition:color .2s}
 .directory a+a {border-left:1px solid var(--line);padding-left:clamp(16px,3vw,50px)}
 .directory span,.category {display:block;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font:500 11px/1.6 Consolas,monospace;margin-bottom:10px}

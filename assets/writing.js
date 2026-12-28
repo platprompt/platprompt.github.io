@@ -260,7 +260,7 @@ const draftCache = new Map();
 const modelNames = Object.keys(samples.th);
 const ui = (en, th) => document.documentElement.lang === 'th' ? th : en;
 let chosenBrief = brief.value === 'all' ? 'A' : brief.value;
-let part = params.get('section') || '2';
+let part = params.get('section') || 'full';
 let primary = modelNames.includes(params.get('read')) ? params.get('read') : 'Claude Opus 5.6';
 let secondary = params.get('compare') ?? 'GPT 6.3 Astra';
 if (!modelNames.includes(secondary) || secondary === primary) secondary = '';
@@ -331,6 +331,7 @@ async function showDrafts() {
 
 function saveReader() {
   const url = new URL(location.href);
+  url.hash = 'reader';
   url.searchParams.set('section', part);
   url.searchParams.set('read', primary);
   url.searchParams.set('compare', secondary);
@@ -347,7 +348,7 @@ readingBrief.addEventListener('change', () => {
 });
 brief.addEventListener('change', () => {
   chosenBrief = brief.value === 'all' ? 'A' : brief.value;
-  part = '2';
+  part = 'full';
   saveReader();
 });
 readingEdition.addEventListener('change', () => {
@@ -377,3 +378,25 @@ document.addEventListener('platprompt:language', () => {
 });
 readerOptions();
 showDrafts();
+
+// Filter the static index independently from the two excerpts in the reader.
+const shelfLanguage = document.querySelector('#shelf-lang');
+const shelfTopic = document.querySelector('#shelf-topic');
+const shelfModel = document.querySelector('#shelf-model');
+function filterShelf() {
+  let count = 0;
+  for (const group of document.querySelectorAll('.brief-shelf')) {
+    const topic = !shelfTopic.value || shelfTopic.value === group.dataset.topic;
+    group.hidden = !topic;
+    for (const row of group.querySelectorAll('article')) {
+      row.hidden = (shelfLanguage.value && row.dataset.edition !== shelfLanguage.value)
+        || (shelfModel.value && row.dataset.model !== shelfModel.value);
+      if (topic && !row.hidden) count++;
+    }
+  }
+  document.querySelector('#shelf-count').value = count + ' / 32';
+}
+for (const control of [shelfLanguage, shelfTopic, shelfModel]) {
+  control.addEventListener('change', filterShelf);
+}
+filterShelf();

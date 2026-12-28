@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="/assets/site.css?v=wave3">
   <link rel="stylesheet" href="/assets/language.css">
   <link rel="stylesheet" href="/assets/writing.css">
-  <link rel="stylesheet" href="/assets/research.css">
+  <link rel="stylesheet" href="/assets/research.css?v=studies2">
   <script src="/assets/site.js?v=wave3" defer></script>
-  <script src="/assets/language.js?v=research1" defer></script>
-  <script src="/assets/measured.js" defer></script>
+  <script src="/assets/language.js?v=portfolio3" defer></script>
+  <script src="/assets/report-tools.js" defer></script>
+  <script src="/assets/benchmark.js" defer></script>
+  <script src="/assets/measured.js?v=studies2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Measured - PlatPrompt">
   <meta property="og:description" content="Compare model and effort recommendations across 48 tasks using the AI Measured report from 23 December 2026.">
@@ -30,9 +32,9 @@
     <div class="wrap header-inner">
       <a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt=""><span>PlatPrompt</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/#work">Demos</a>
-        <a href="/repos/">Projects</a>
-        <a href="/research/" aria-current="location">Research</a>
+        <a href="/research/ai-measured/" aria-current="page">AI Measured</a>
+        <a href="/research/writing/">SEO writing lab</a>
+        <a href="/#tools">Tools</a>
       </nav>
       <div class="languages" role="group" aria-label="Language / ภาษา" hidden>
         <button type="button" lang="en" data-lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" lang="th" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
@@ -43,8 +45,29 @@
     <a class="text-link back" href="/research/">← All research</a>
     <span class="category">23 DEC 2026 / 48 TASKS</span>
     <h1 class="page-title">AI Measured</h1>
-    <p class="intro">Choose a task to see the report’s starting model and reasoning effort. Compare it with two alternatives.</p>
-    <div class="options pick-options">
+    <p class="intro">Compare 11 models by token use, cost and time. Choose a task for a recommendation or explore the original report and calculators.</p>
+    <nav class="study-nav" aria-label="Study sections">
+      <a href="#charts">Model charts</a><a href="#pick">Quick pick</a><a href="#matrix">Task matrix</a><a href="#report">Full report and tools</a>
+    </nav>
+    <section id="charts" class="bench" aria-labelledby="chart-title">
+      <h2 id="chart-title">Model comparison</h2>
+      <div class="chart-modes" role="group" aria-label="Chart">
+        <button type="button" data-metric="split" aria-pressed="true">Answer and reasoning</button>
+        <button type="button" data-metric="tokens">Index vs tokens</button>
+        <button type="button" data-metric="cost">Index vs cost</button>
+        <button type="button" data-metric="minutes">Index vs time</button>
+      </div>
+      <div class="chart-tools options">
+        <label><span>Compare</span><select id="scope"><option value="original">Report selection</option><option value="task">Current task</option><option value="all">All settings</option></select></label>
+        <label><span>Provider</span><select id="vendor"><option value="">All providers</option><option value="anthropic">Claude</option><option value="openai">OpenAI</option><option value="google">Gemini</option></select></label>
+        <output id="settings-count"></output>
+      </div>
+      <div id="chart-key"></div>
+      <div id="graph"></div>
+      <div id="readout" aria-live="polite"></div>
+      <details class="chart-values"><summary>View data and benchmark sources</summary><div class="data-scroll" tabindex="0"><table id="values"></table></div></details>
+    </section>
+    <div id="pick" class="options pick-options">
       <label><span>Category</span><select id="group"></select></label>
       <label><span>Task</span><select id="task"></select></label>
       <label><span>Number of runs</span><input id="runs" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1" required></label>
@@ -63,10 +86,478 @@
       </table>
     </div>
     <p class="intro note">Cost and time use the average benchmark task. Total USD multiplies the unrounded cost by your run count. Actual usage depends on your prompt and output.</p>
+    <details class="task-notes"><summary>Task details and model notes (Thai)</summary><div id="task-info" lang="th"></div></details>
     <section class="matrix" id="matrix">
       <h2>Task matrix</h2>
       <p class="intro">Choose any row to compare its three model settings above.</p>
+      <div class="options matrix-tools">
+        <label><span>Search tasks or models</span><input type="search" id="task-search"></label>
+        <label><span>Recommended provider</span><select id="task-provider"><option value="">All providers</option><option value="anthropic">Claude</option><option value="openai">OpenAI</option><option value="google">Gemini</option></select></label>
+        <label><span>Effort</span><select id="task-level"><option value="">All levels</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Xhigh</option></select></label>
+        <button id="reset-matrix" type="button">Reset filters</button>
+        <output id="task-total"></output>
+      </div>
       <div id="task-list"></div>
+    </section>
+    <section id="report" class="reader">
+      <h2>Full report and tools</h2>
+      <p class="intro">Original Thai notes, tables and calculators from 23 December 2026. Prices, plans and model availability reflect that edition.</p>
+      <nav class="study-nav"><a href="#decision">Model finder</a><a href="#claude-ops">Cost per success</a><a href="#team-test">Team trial</a><a href="#plans">Monthly budget</a></nav>
+      <details id="summary" class="chapter"><summary>Starting points by task</summary><div class="report-body" lang="th"><div class="grid"><div><h3>งานทั่วไป</h3><p>คุมงบเริ่มที่ GPT-6.2 Sol Medium (Index 47.9 · $0.47 · 4.2 นาที) ถ้าอยากได้งานดีขึ้นอีกขั้นใช้ Claude Opus 5.6 Medium (Index 58.9 · $1.62 · 4.6 นาที) ซึ่งแพงกว่าราว 3.4 เท่า แต่คะแนนสูงกว่า 11 แต้ม</p></div>
+<div><h3>งานซับซ้อน</h3><p>Claude Opus 5.6 High (Index 61.2 · $2.20 · 5.8 นาที) ได้คะแนนใกล้ GPT-6.3 Astra Max (Index 61.5 · $8.06 · 16.5 นาที) ในราคาราวหนึ่งในสี่ ส่วน Opus 5.6 Max ได้คะแนนสูงสุดในชุดนี้ (Index 64.8 · $11.56 · 26.0 นาที) เก็บไว้ใช้กับโจทย์ที่ระดับอื่นแก้ไม่ผ่าน</p></div>
+<div><h3>งานที่ต้องรอคำตอบ</h3><p>GPT-6.2 Sol Low เริ่มตอบใน 1.7 วินาที (Index 35.9 · $0.22 · 2.1 นาที) ถ้าอยากได้คะแนนสูงขึ้นลอง GPT-6.3 Astra Medium (Index 53.7 · $1.20 · 3.0 นาที) หรือ Claude Sonnet 5.6 Low (Index 45.9 · $0.56 · 2.6 นาที) งานง่ายจำนวนมากเริ่มที่ GPT-6.1 Terra Low (Index 25.0 · $0.078 · 1.6 นาที)</p></div></div><p><strong>มีอะไรใหม่:</strong> เพิ่ม Claude Opus 5.6 และ Sonnet 5.6 (21 ธ.ค.), Gemini Helium (18 ธ.ค.) และ GPT-6.3 Astra (11 ธ.ค.) ราคาต่อโทเค็นเท่ารุ่นที่มาแทน Artificial Analysis เปลี่ยนชุดทดสอบเป็น v5.1 คะแนนทั้งหน้าจึงดึงใหม่ทุกรุ่น และเทียบกับตัวเลขในฉบับ 9 ธ.ค. ตรง ๆ ไม่ได้</p></div></details>
+      <details id="decision" class="chapter"><summary>Three questions to choose a model</summary><div class="report-body" lang="th"><div>
+<div>
+<span class="font-mono">Decision</span>
+
+</div>
+<p>คลิกเลือกทีละข้อ ผลลัพธ์คำนวณจากตัวเลข Artificial Analysis ชุดเดียวกับ Master Matrix · ใช้เป็นจุดเริ่ม แล้วดูแถวงานที่ใกล้ที่สุดในตารางประกอบ</p>
+</div>
+<div class="grid">
+<div><div>1 · งานประเภทไหน</div><div id="dc-cat"></div></div>
+<div><div>2 · ถ้าผิด เสียหายแค่ไหน</div><div id="dc-stake"></div></div>
+<div><div>3 · เน้นอะไร</div><div id="dc-prio"></div></div>
+</div>
+<div class="grid" id="dc-out"></div>
+<p id="dc-note"></p></div></details>
+      <details id="methodology" class="chapter"><summary>Scores and cost methodology</summary><div class="report-body" lang="th"><p>อ้างอิง Artificial Analysis Intelligence Index v5.1 ณ 23 ธ.ค. 2026 รวมผลจาก 9 ชุดทดสอบ ครอบคลุมงานความรู้ งานอัตโนมัติ เอกสาร โค้ด วิทยาศาสตร์ และความแม่นของข้อเท็จจริง คะแนนของรุ่นเดิมในฉบับนี้ดึงใหม่จากชุดเดียวกัน รุ่นที่ยังไม่มีผลใน v5.1 เช่น GPT-6.2 Astra และ Gemini 3.5 Flash-Lite จึงไม่อยู่ในตาราง</p><p>ต้นทุน benchmark รวม input, cache และ output ที่ใช้จริงในชุดทดสอบ ค่าเวลาคือเวลาจนงานชุดทดสอบเสร็จ ส่วนเวลาเริ่มตอบ (TTFT) วัดถึงโทเค็นคำตอบแรก ทั้งสองค่าใช้ตอบคนละคำถาม</p><p>ค่า Effort ในตารางเป็นชื่อระดับที่แหล่งข้อมูลรายงานสำหรับแต่ละรุ่น ค่า High ของต่างค่ายเป็นการตั้งค่าคนละแบบ ผลทดสอบของ Claude บางรุ่นระบุ Default Fallback ให้ดูชื่อเต็มที่ tooltip ของกราฟและในแหล่งข้อมูล</p><p>ตัวเลือกแต่ละแถวเป็นจุดเริ่มทดสอบกับงานจริง ให้ตรวจคำตอบภาษาไทย เอกสารลูกค้า และรูปแบบผลลัพธ์ด้วยชุดทดสอบของทีม <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">วิธีวัดของ Artificial Analysis</a></p></div></details>
+      <details id="vendor-charts" class="chapter"><summary>Model generations compared</summary><div class="report-body" lang="th"><p>ทุกแถวมาจาก Artificial Analysis v5.1 ดึงวันที่ 23 ธ.ค. 2026 เทียบที่ Effort เดียวกัน GPT-6.2 Astra ไม่มีผลใน v5.1 จึงแสดงเฉพาะ GPT-6.3 Astra</p><div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>โมเดล</th><th>Effort</th><th>Index</th><th>USD ต่องาน</th><th>นาทีต่องาน</th></tr></thead><tbody><tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-5-medium">Claude Opus 5.5</a></td><td>Medium</td><td>44.7</td><td>$2.91</td><td>7.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-medium">Claude Opus 5.6</a></td><td>Medium</td><td>58.9</td><td>$1.62</td><td>4.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-5-high">Claude Opus 5.5</a></td><td>High</td><td>47.6</td><td>$4.17</td><td>10.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-high">Claude Opus 5.6</a></td><td>High</td><td>61.2</td><td>$2.20</td><td>5.8</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-5-medium">Claude Sonnet 5.5</a></td><td>Medium</td><td>27.9</td><td>$0.94</td><td>4.7</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-medium">Claude Sonnet 5.6</a></td><td>Medium</td><td>49.1</td><td>$0.74</td><td>3.4</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-5-high">Claude Sonnet 5.5</a></td><td>High</td><td>37.7</td><td>$1.98</td><td>8.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-high">Claude Sonnet 5.6</a></td><td>High</td><td>54.2</td><td>$1.42</td><td>5.8</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-hydrogen-medium">Gemini 4 Hydrogen</a></td><td>Medium</td><td>36.0</td><td>$0.90</td><td>3.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-helium-medium">Gemini Helium</a></td><td>Medium</td><td>39.9</td><td>$0.91</td><td>3.3</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-hydrogen-high">Gemini 4 Hydrogen</a></td><td>High</td><td>46.8</td><td>$2.17</td><td>8.1</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-helium-high">Gemini Helium</a></td><td>High</td><td>49.8</td><td>$2.28</td><td>6.8</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra-medium">GPT-6.3 Astra</a></td><td>Medium</td><td>53.7</td><td>$1.20</td><td>3.0</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra">GPT-6.3 Astra</a></td><td>Max</td><td>61.5</td><td>$8.06</td><td>16.5</td></tr></tbody></table></div></div><p>ที่ Medium Opus 5.6 ได้คะแนนเพิ่มจาก Opus 5.5 ราว 14 แต้ม และใช้เงินต่องานน้อยลงราว 44% Opus 5.6 Low (58.7 · $1.44) ได้คะแนนแทบเท่า Medium จึงน่าลองก่อนถ้าต้องการประหยัด ส่วน Helium ราคาต่อโทเค็นเท่า Hydrogen และคะแนนสูงกว่าทุก Effort ที่เทียบ</p><p>Claude Fable 5.2 ยังใช้ได้ แต่ทุก Effort ของ Fable มี Opus 5.6 อย่างน้อยหนึ่ง Effort ที่คะแนนสูงกว่าและถูกกว่าในชุดนี้ เช่น Fable Max (Index 61.6 · $32.63 · 51.0 นาที) เทียบกับ Opus 5.6 Xhigh (Index 62.0 · $3.48 · 8.7 นาที)</p><p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic Opus 5.6 และ Sonnet 5.6</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI GPT-6.3 Astra</a> · <a href="https://aistudio.google.com/docs/models/gemini-helium">Google Gemini Helium</a></p></div></details>
+      <details id="latency" class="chapter"><summary>Time to first token</summary><div class="report-body" lang="th"><p>TTFT คือเวลาจนเริ่มเห็นคำตอบ ใช้คัดรุ่นสำหรับแชทสด ส่วนเวลาจนจบงานใช้วางแผนงานหลายขั้นและงานที่คนรอ</p><div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>โมเดล</th><th>Effort</th><th>เริ่มตอบ</th><th>เวลาจบงาน</th><th>Index</th></tr></thead><tbody><tr><td><a href="https://artificialanalysis.ai/models/gpt-6-2-sol-low">GPT-6.2 Sol</a></td><td>Low</td><td>1.7 วิ</td><td>2.1 นาที</td><td>35.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-luna-low">GPT-6 Luna</a></td><td>Low</td><td>1.9 วิ</td><td>0.5 นาที</td><td>8.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra-low">GPT-6.3 Astra</a></td><td>Low</td><td>2.2 วิ</td><td>1.2 นาที</td><td>38.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-2-sol-medium">GPT-6.2 Sol</a></td><td>Medium</td><td>3.0 วิ</td><td>4.2 นาที</td><td>47.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra-medium">GPT-6.3 Astra</a></td><td>Medium</td><td>3.1 วิ</td><td>3.0 นาที</td><td>53.7</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-helium-low">Gemini Helium</a></td><td>Low</td><td>3.4 วิ</td><td>1.1 นาที</td><td>25.1</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-1-terra-low">GPT-6.1 Terra</a></td><td>Low</td><td>3.7 วิ</td><td>1.6 นาที</td><td>25.0</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-low">Claude Sonnet 5.6</a></td><td>Low</td><td>6.5 วิ</td><td>2.6 นาที</td><td>45.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-helium-medium">Gemini Helium</a></td><td>Medium</td><td>7.5 วิ</td><td>3.3 นาที</td><td>39.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-low">Claude Opus 5.6</a></td><td>Low</td><td>8.3 วิ</td><td>4.2 นาที</td><td>58.7</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-medium">Claude Sonnet 5.6</a></td><td>Medium</td><td>8.7 วิ</td><td>3.4 นาที</td><td>49.1</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-medium">Claude Opus 5.6</a></td><td>Medium</td><td>9.5 วิ</td><td>4.6 นาที</td><td>58.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-high">Claude Opus 5.6</a></td><td>High</td><td>14.9 วิ</td><td>5.8 นาที</td><td>61.2</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-neon-medium">Gemini 4 Neon</a></td><td>Medium</td><td>20.9 วิ</td><td>7.3 นาที</td><td>50.5</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-carbon">Gemini 4 Carbon</a></td><td>High</td><td>65.7 วิ</td><td>23.7 นาที</td><td>55.1</td></tr></tbody></table></div></div></div></details>
+      <details id="ultra" class="chapter"><summary>Effort, fast modes and quotas</summary><div class="report-body" lang="th"><p>Effort คือระดับเวลาที่ให้โมเดลคิด โหมด Fast หรือ Ultrafast มีราคาและสิทธิ์การเข้าถึงตามแผน ตัวเลขในกราฟใช้การตั้งค่าจาก Artificial Analysis ส่วนเครื่องคิดต้นทุนใช้ราคา API Standard</p></div></details>
+      <details id="media-tools" class="chapter"><summary>Image, video and audio models</summary><div class="report-body" lang="th"><p>ใช้รุ่นใน Master Matrix เขียนโจทย์และตรวจผล แล้วเลือกตัวสร้างสื่อให้เหมาะกับรูปแบบงาน ตัวเลขด้านล่างเป็นผลการโหวตของ Artificial Analysis ที่ตรวจเมื่อ 23 ธ.ค. 2026</p>
+<h3>สร้างภาพจากข้อความ · <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">AA-Image-T2I v2.1</a></h3>
+<div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>อันดับ</th><th>โมเดล</th><th>Elo ± ช่วง 95%</th><th>USD / 1,000 ภาพ</th></tr></thead><tbody><tr><td>1</td><td>GPT Image 2.6 Sunburst (Max)</td><td>1,265 ± 13</td><td>$210.72</td></tr>
+<tr><td>5</td><td>Nano Banana 3</td><td>1,213 ± 13</td><td>$33.60</td></tr>
+<tr><td>6</td><td>MAI-Image-2.7</td><td>1,206 ± 12</td><td>$34.82</td></tr>
+<tr><td>12</td><td>Nano Banana 2.1</td><td>1,170 ± 11</td><td>$33.60</td></tr></tbody></table></div></div>
+<h3>แก้ไขภาพตามคำสั่ง · <a href="https://artificialanalysis.ai/image/leaderboard/editing">AA-Image-Editing v2.1</a></h3>
+<div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>อันดับ</th><th>โมเดล</th><th>Elo ± ช่วง 95%</th><th>USD / 1,000 ภาพ</th></tr></thead><tbody><tr><td>1</td><td>MAI-Image-2.7</td><td>1,220 ± 13</td><td>$34.82</td></tr>
+<tr><td>2</td><td>GPT Image 2.6 Sunburst (Max)</td><td>1,213 ± 12</td><td>$210.72</td></tr>
+<tr><td>6</td><td>Nano Banana 3</td><td>1,190 ± 13</td><td>$33.60</td></tr>
+<tr><td>15</td><td>Nano Banana 2.1</td><td>1,150 ± 11</td><td>$33.60</td></tr></tbody></table></div></div>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano Banana 3</a> รองรับพื้นหลังโปร่งใสและการแก้เฉพาะจุด ราคาข้างต้นเป็นขนาดภาพที่ใช้ใน leaderboard ให้ดูราคาตามความละเอียดอีกครั้งก่อนคำนวณงบ</p>
+<p>วิดีโอให้เทียบ <a href="https://artificialanalysis.ai/video/leaderboard/text-to-video">สร้างจากข้อความ</a> กับ <a href="https://artificialanalysis.ai/video/leaderboard/image-to-video">สร้างจากภาพ</a> ตามชนิดของช็อตและราคาต่อนาที</p>
+<p>งานพากย์เทียบเสียงตัวอย่างที่ <a href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice?tab=Leaderboard">ตาราง TTS</a> แล้วฟังการออกเสียงภาษาไทยจากสคริปต์จริง ส่วนงานสนทนาหรือแปลสดดู <a href="https://aistudio.google.com/docs/changelog#12-02-2026">Gemini 4 Live และ Live Translate</a> ที่เปิดตัว 2 ธ.ค.</p></div></details>
+      <details id="claude-quick-pick" class="chapter"><summary>Claude quick pick</summary><div class="report-body" lang="th"><p>งานประจำวันเริ่มที่ Opus 5.6 Medium ถ้าอยากประหยัดลอง Opus 5.6 Low ก่อนเพราะคะแนนแทบเท่ากัน งานที่ต้องตอบเร็วหรือทำเยอะใช้ Sonnet 5.6 Low หรือ Medium งานสั้นที่มีรูปแบบชัดใช้ Haiku 5.5 Low โจทย์ยากขยับเป็น Opus 5.6 High แล้วค่อยลอง Max เมื่อ High ยังแก้ไม่ผ่าน</p><div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>โมเดล</th><th>Effort</th><th>Index</th><th>USD ต่องาน</th><th>นาทีต่องาน</th></tr></thead><tbody><tr><td><a href="https://artificialanalysis.ai/models/claude-haiku-5-5-low">Claude Haiku 5.5</a></td><td>Low</td><td>17.2</td><td>$0.18</td><td>2.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-low">Claude Sonnet 5.6</a></td><td>Low</td><td>45.9</td><td>$0.56</td><td>2.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-medium">Claude Sonnet 5.6</a></td><td>Medium</td><td>49.1</td><td>$0.74</td><td>3.4</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-sonnet-5-6-high">Claude Sonnet 5.6</a></td><td>High</td><td>54.2</td><td>$1.42</td><td>5.8</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-low">Claude Opus 5.6</a></td><td>Low</td><td>58.7</td><td>$1.44</td><td>4.2</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-medium">Claude Opus 5.6</a></td><td>Medium</td><td>58.9</td><td>$1.62</td><td>4.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-high">Claude Opus 5.6</a></td><td>High</td><td>61.2</td><td>$2.20</td><td>5.8</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6-xhigh">Claude Opus 5.6</a></td><td>Xhigh</td><td>62.0</td><td>$3.48</td><td>8.7</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6">Claude Opus 5.6</a></td><td>Max</td><td>64.8</td><td>$11.56</td><td>26.0</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2">Claude Fable 5.2</a></td><td>Max</td><td>61.6</td><td>$32.63</td><td>51.0</td></tr></tbody></table></div></div><p>Haiku 5.5 คิดราคาสูงขึ้น 5 เท่าเมื่อ input เกิน 100,000 โทเค็น ต้นทุนในชุดทดสอบที่มีงานยาวจึงสูงกว่างานสั้นทั่วไป</p><div id="claude-dev-workflow"><p>งานพัฒนาซอฟต์แวร์ให้แยกวางแผน ลงมือ และทดสอบ เริ่มที่ Opus Medium ระหว่างเขียนตามแผน เพิ่มเป็น High ตอนตัดสินใจเรื่องที่แก้กลับยาก แล้วใช้ชุดทดสอบของ repo ตรวจผล</p></div><p><a href="#decision">เปิด Quick Pick สำหรับทั้งสามค่าย</a> หรือ <a href="#matrix">ดูคำแนะนำรายงาน</a></p></div></details>
+      <details id="claude-ops" class="chapter"><summary>Cost per success, quotas, context and handoffs</summary><div class="report-body" lang="th"><div>
+<div>
+<span class="font-mono">Claude Code Ops</span>
+
+</div>
+<p>ส่วนนี้ตอบคำถามที่ตัวเลข benchmark ตอบไม่ได้: ทำไมรุ่นถูกกว่าบางทีแพงกว่า, แผงโควตาในแอปคิดยังไง, ควรย้ายเซสชันเมื่อไหร่ และจะแบ่งงานหลายเซสชันยังไง เครื่องคิดเลขทุกตัวปรับค่าได้และคำนวณสดในหน้านี้ (ราคาต่อโทเค็นจากตารางราคาทางการ ส่วนจำนวนโทเค็นต่อเทิร์นเป็นค่าประมาณที่ปรับได้)</p>
+<div>
+<span class="font-mono">เลือกค่าย:</span>
+<button class="ops-tab" data-provider="anthropic" type="button">Claude (Claude Code)</button>
+<button class="ops-tab" data-provider="openai" type="button">GPT (Codex)</button>
+<button class="ops-tab" data-provider="google" type="button">Gemini (Antigravity)</button>
+<span id="ops-tab-note"></span>
+</div>
+</div>
+<!-- ============ A. ต้นทุนต่องานที่เสร็จจริง ============ -->
+<div>
+<div>
+<span class="font-mono" id="ops-cost">A</span>
+<h3>"ถูกกว่าแต่ต้องสั่งซ้ำ" กับ "แพงกว่าแต่ผ่านทีเดียว" - เรียกว่าอะไร และคิดยังไง</h3>
+</div>
+<div class="grid">
+<div>
+<div>ชื่อเรียก</div>
+<p>ภาษาอังกฤษเรียกว่า <strong>Cost per Completed Task</strong> (ต้นทุนต่องานที่เสร็จจริง) คู่กับ <strong>First-Time-Right rate</strong> (อัตราผ่านครั้งแรก) การเลือกรุ่นถูกแล้วต้องแก้หลายรอบจนแพงกว่า เรียกว่า <strong>False Economy</strong> - ประหยัดผิดที่ ส่วนภาพรวมทั้งหมดคือ <strong>Quality-Cost-Latency trade-off</strong></p>
+</div>
+<div>
+<div>สูตร</div>
+<p class="font-mono">ต้นทุนต่องานที่เสร็จ = ราคาต่อรอบ ÷ อัตราผ่านครั้งแรก<br/>เวลาต่องานที่เสร็จ = (เวลาต่อรอบ + เวลาที่คุณอ่านและสั่งใหม่) ÷ อัตราผ่านครั้งแรก</p>
+<p>ตัวอย่างสมมติ ถ้าทดลองหนึ่งครั้งราคา $1 และผ่านครึ่งหนึ่ง ต้นทุนคาดหมายต่องานที่สำเร็จคือ $2</p>
+</div>
+<div>
+<div>จุดคุ้มทุน</div>
+<p>รุ่นถูกจะยังคุ้มก็ต่อเมื่อ <span class="font-mono">อัตราผ่านของรุ่นถูก ≥ อัตราผ่านของรุ่นแพง × (ราคารุ่นถูก ÷ ราคารุ่นแพง)</span> เช่น Opus 5.6 Medium ต้องผ่านครั้งแรกอย่างน้อย 0.9 × (1.62 ÷ 2.20) = <strong>66%</strong> ถึงจะถูกกว่า Opus 5.6 High ที่ผ่าน 90%</p>
+</div>
+</div>
+<!-- Calculator -->
+<div>
+<div>เครื่องคิดเลข: ต้นทุนต่องานที่เสร็จจริง (ปรับค่าได้)</div>
+<div class="grid">
+<div>
+<label>รุ่น A</label>
+<select aria-label="รุ่น A" class="ops-input" id="cpA"></select>
+<label><span>อัตราผ่านครั้งแรกของ A</span><span class="font-mono" id="cpA-p-val">90%</span></label>
+<input aria-label="อัตราผ่านครั้งแรกของรุ่น A" id="cpA-p" max="100" min="10" type="range" value="90"/>
+</div>
+<div>
+<label>รุ่น B</label>
+<select aria-label="รุ่น B" class="ops-input" id="cpB"></select>
+<label><span>อัตราผ่านครั้งแรกของ B</span><span class="font-mono" id="cpB-p-val">60%</span></label>
+<input aria-label="อัตราผ่านครั้งแรกของรุ่น B" id="cpB-p" max="100" min="10" type="range" value="60"/>
+</div>
+</div>
+<label><span>เวลาที่คุณใช้อ่านผลและสั่งใหม่ต่อรอบ (นาที)</span><span class="font-mono" id="cpR-val">5</span></label>
+<input aria-label="เวลาที่ใช้อ่านผลและสั่งใหม่ต่อรอบ (นาที)" id="cpR" max="30" min="0" type="range" value="5"/>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table class="font-mono">
+<thead><tr><th></th><th>คะแนน</th><th>$/รอบ</th><th>รอบเฉลี่ย</th><th>$/งานที่เสร็จ</th><th>นาที/งานที่เสร็จ</th></tr></thead>
+<tbody id="cp-body"></tbody>
+</table></div>
+</div>
+<div id="cp-verdict"></div>
+<p>คะแนน / $ / นาที ต่อรอบ มาจาก Artificial Analysis (งานเดี่ยว) ส่วน "อัตราผ่านครั้งแรก" ไม่มีใครวัดให้ได้นอกจากคุณ - ลองนับจากงาน 10 ชิ้นล่าสุดว่าต้องสั่งซ้ำกี่ชิ้น แล้วใส่ตัวเลขจริง</p>
+</div>
+</div>
+<!-- ============ B. แผงโควตา ============ -->
+<div>
+<div>
+<span class="font-mono" id="ops-quota">B</span>
+<h3>แผงโควตาของแต่ละแอปอ่านยังไง และอะไรทำให้บาร์ขึ้นเร็ว (สลับแท็บด้านบนเพื่อดูอีก 2 ค่าย)</h3>
+</div>
+<div class="grid">
+<!-- Mock panel (rendered per provider by JS) -->
+<div class="font-mono" id="mk-panel"></div>
+<!-- Callout explanations (rendered per provider by JS) -->
+<div id="mk-callouts"></div>
+</div>
+<!-- Factor table -->
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table>
+<thead><tr><th>อะไรทำให้บาร์ขึ้นเร็ว</th><th>ผลต่อโควตา</th><th>ทำไม</th><th>วิธีลด</th></tr></thead>
+<tbody>
+<tr><td>รุ่นที่เลือก</td><td>อิงราคา API</td><td>Fable 5.2 $8/$40, Opus 5.6 $4/$20 และ Sonnet 5.6 $2/$10 ต่อหนึ่งล้านโทเค็น input/output</td><td>เทียบในเครื่องจำลองตาม context และ Effort จริง</td></tr>
+<tr><td>ขนาด Context ต่อเทิร์น (โทเค็น)</td><td class="font-mono">ยิ่งใหญ่ยิ่งแพง</td><td>context ทั้งก้อนถูกอ่านซ้ำทุกเทิร์น 381k × ทุกครั้งที่กด Enter</td><td>/compact หรือเปิดเซสชันใหม่เมื่อเกิน ~150-200k</td></tr>
+<tr><td>Cache หลุด (เว้นว่างนาน)</td><td class="font-mono">×25 (Opus 5.6) - ×50 (Fable)</td><td>context ที่อ่านจาก cache จ่าย $0.20/1M (Opus 5.6) แต่ถ้า cache หมดอายุ (พักเกิน ~5 นาที-1 ชม.) เทิร์นถัดไปต้องเขียน cache ใหม่ที่ $5/1M - ที่ 381k คือ $0.08 กลายเป็นราว $1.90 ในเทิร์นเดียว</td><td>ทำงานต่อเนื่องเป็นช่วง ๆ หรือ compact ก่อนพัก</td></tr>
+<tr><td>ระดับ Effort</td><td class="font-mono">×1.5-3</td><td>High/xhigh คิดยาวขึ้นต่อเทิร์น โทเค็นส่วนคิดคิดราคา Output ($20/1M สำหรับ Opus 5.6, $40/1M สำหรับ Fable)</td><td>Medium เป็นค่าเริ่มต้น ขยับ High เฉพาะโจทย์ยาก</td></tr>
+<tr><td>Tool call / Subagent / Ultracode</td><td class="font-mono">×3-20</td><td>ทุก tool call คือ 1 เทิร์นย่อยที่อ่าน context ซ้ำ Subagent แต่ละตัวมี context ของตัวเอง Ultracode ปล่อยหลายตัวพร้อมกัน</td><td>ให้คำสั่งครบในครั้งเดียว ลดการค้นหาซ้ำ ปิด Ultracode ในงานปกติ</td></tr>
+<tr><td>รูปภาพ / PDF / ผล tool ก้อนใหญ่</td><td class="font-mono">สะสม</td><td>ทุกอย่างที่เข้ามาใน context จะถูกอ่านซ้ำทุกเทิร์นจนจบเซสชัน</td><td>อ่านเฉพาะส่วนที่ต้องใช้ ใช้ head/grep แทน cat ทั้งไฟล์</td></tr>
+<tr><td>สั่งซ้ำเพราะงานไม่ผ่าน</td><td class="font-mono">×รอบ</td><td>ทุกรอบที่สั่งใหม่จ่ายเต็มอีกครั้ง (ดูข้อ A)</td><td>ใช้รุ่นที่ผ่านครั้งแรกบ่อยกับงานที่ผิดแล้วแพง</td></tr>
+</tbody>
+</table></div>
+</div>
+<!-- Simulator -->
+<div>
+<div>เครื่องจำลอง: รุ่นไหนดันบาร์ 5 ชั่วโมงเร็วแค่ไหน</div>
+<div class="grid">
+<div>
+<label>รุ่นหลักที่ใช้</label>
+<select aria-label="รุ่นหลัก" class="ops-input" id="qm-model"></select>
+<label>Effort</label>
+<select aria-label="ระดับการคิด" class="ops-input" id="qm-effort"><option value="low">Low</option><option selected="" value="medium">Medium</option><option value="high">High</option><option value="xhigh">xhigh</option></select>
+</div>
+<div>
+<label><span>Context ต่อเทิร์น (โทเค็น)</span><span class="font-mono" id="qm-ctx-val">80k</span></label>
+<input aria-label="ขนาดบริบทต่อเทิร์น" id="qm-ctx" max="600" min="10" step="10" type="range" value="80"/>
+<label><span>สัดส่วน context ที่โดน cache</span><span class="font-mono" id="qm-cache-val">90%</span></label>
+<input aria-label="สัดส่วนแคช" id="qm-cache" max="100" min="0" step="5" type="range" value="90"/>
+</div>
+<div>
+<label><span>เทิร์นต่อชั่วโมง</span><span class="font-mono" id="qm-tph-val">15</span></label>
+<input aria-label="เทิร์นต่อชั่วโมง" id="qm-tph" max="60" min="2" type="range" value="15"/>
+<label><span>ทำงานต่อเนื่อง (ชั่วโมง)</span><span class="font-mono" id="qm-hrs-val">3</span></label>
+<input aria-label="ชั่วโมงใช้งาน" id="qm-hrs" max="5" min="1" step="0.5" type="range" value="3"/>
+</div>
+</div>
+<div class="grid">
+<div><div>ต้นทุนต่อเทิร์น (รุ่นที่เลือก)</div><div class="font-mono" id="qm-per-turn">-</div><div id="qm-per-turn-breakdown"></div></div>
+<div><div>ต้นทุนต่อชั่วโมง</div><div class="font-mono" id="qm-per-hour">-</div><div>= ต่อเทิร์น × เทิร์นต่อชั่วโมง</div></div>
+<div><div>ถ้า cache หลุด 1 เทิร์น</div><div class="font-mono" id="qm-cache-miss">-</div><div id="qm-miss-label">context ทั้งก้อนต้องเขียน cache ใหม่ (Opus 5.6 $5/1M)</div></div>
+</div>
+<div>
+<div>เทียบรุ่นในค่ายเดียวกันที่ค่าเดียวกัน (Effort, Context, เทิร์น เท่ากัน) - ความยาวบาร์ = โควตาที่ใช้ไปหลังทำงานครบชั่วโมงที่ตั้ง</div>
+<div id="qm-bars"></div>
+<p id="qm-bars-note"></p>
+</div>
+<details>
+<summary>ปรับเทียบกับโควตาจริงของคุณ (calibration)</summary>
+<div class="grid">
+<div><label>วันนี้ทำไปแล้วกี่เทิร์น (รุ่น/ค่าที่เลือกด้านบน)</label><input aria-label="วันนี้ทำไปแล้วกี่เทิร์น (รุ่น/ค่าที่เลือกด้านบน)" class="ops-input" id="qm-cal-turns" type="number" value="60"/></div>
+<div><label>แผง 5-hour แสดงกี่ %</label><input aria-label="แผง 5-hour แสดงกี่ %" class="ops-input" id="qm-cal-pct" type="number" value="27"/></div>
+<div><div>โควตา 5 ชม. ของคุณ ≈</div><div class="font-mono" id="qm-budget">$78</div></div>
+</div>
+<p>ค่าเริ่มต้นสมมติจากภาพตัวอย่าง (27%) ใส่ตัวเลขจริงของคุณแล้วบาร์ด้านบนจะกลายเป็น "เทิร์นที่เหลือ" ที่ใช้ได้จริง - Anthropic ไม่เปิดเผยสูตรโควตาเป็นตัวเลข นี่คือการประมาณย้อนกลับจากราคาโทเค็น</p>
+</details>
+<div><strong>วิธีคำนวณ:</strong> ต้นทุนต่อเทิร์น = (context × %cache × ราคา cache) + (context × (1−%cache) × ราคา input) + (input ใหม่ 3k × ราคา input) + (output ตาม effort × ราคา output) ÷ 1,000,000 - output ต่อเทิร์นตั้งไว้ Low 2.5k · Medium 4k · High 6k · xhigh 9k (ส่วนที่คิด + ส่วนที่ตอบ) ซึ่งเป็นค่าประมาณจากสัดส่วนของ Artificial Analysis ย่อลงระดับเทิร์น</div>
+</div>
+</div>
+<!-- ============ C. วิธีเลือกรุ่นและ Effort ในแต่ละแอป ============ -->
+<div>
+<div>
+<span class="font-mono" id="ops-picker">C</span>
+<h3>เลือกโมเดลและดูผลตาม Effort (สลับค่ายด้านบน)</h3>
+</div>
+<p>ทั้ง 3 แอปมีของ 2 อย่างให้ตั้งเสมอ: <strong>รุ่น</strong> (ฉลาดแค่ไหน ราคาต่อโทเค็นเท่าไหร่) และ <strong>Effort</strong> (ให้คิดนานแค่ไหนก่อนตอบ) หน้าตาต่างกันแต่ความหมายเดียวกัน: เลื่อนไปทาง "Smarter" = โทเค็นส่วนที่คิดเพิ่ม = แพงขึ้นและช้าลง แต่ผ่านครั้งแรกบ่อยขึ้น <strong>คลิกจุดบนแถบ Effort ในแผงจำลองด้านล่างเพื่อดูว่าแต่ละขั้นเปลี่ยนโทเค็น ราคา เวลา และคะแนนเท่าไหร่ (ตัวเลข Artificial Analysis)</strong></p>
+<div class="grid">
+<div id="pk-mock"></div>
+<div id="pk-steps"></div>
+</div>
+<div>
+<div>ผลของแต่ละระดับ Effort ของรุ่นที่เลือก <span id="pk-effort-title"></span></div>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table class="font-mono">
+<thead><tr><th>Effort</th><th>คะแนน</th><th>โทเค็น/งาน</th><th>$/งาน</th><th>นาที/งาน</th><th>ใช้เมื่อ</th></tr></thead>
+<tbody id="pk-effort-body"></tbody>
+</table></div>
+</div>
+<p>- = Artificial Analysis ไม่ได้วัดขั้นนั้น · ชื่อขั้นในแอปอาจต่างกัน (Codex มีขั้น "Light" ต่ำกว่า Low อีกขั้น แมปกับ AA Low) แต่แมปกับ 5 ขั้นของ AA ได้ตามตาราง</p>
+</div>
+<div class="grid">
+<div>
+<div>กฎง่าย ๆ ในการตั้ง Effort</div>
+<ul>
+<li><strong>Medium</strong> เป็นจุดเริ่มต้นสำหรับงานทั่วไป ลองกับงานจริงก่อนเพิ่ม Effort</li>
+<li><strong>High</strong> เมื่องานผิดแล้วแพง หรือ Medium ผ่านครั้งแรกต่ำกว่า ~60%</li>
+<li><strong>Xhigh / Max</strong> ใช้เมื่อต้องการวัดว่างานยากขึ้นได้ประโยชน์พอที่จะจ่ายหรือรอนานขึ้น</li>
+<li><strong>Low/Light</strong> กับงานที่ไม่ต้องคิด: จัดฟอร์แมต แปลง ตอบสั้น ทำซ้ำ</li>
+</ul>
+</div>
+<div>
+<div>กับดักที่เห็นในหน้าจอ</div>
+<ul>
+<li><strong>Claude Code "Fast mode"</strong> (สวิตช์ในเมนูรุ่น) ทำให้ตอบเร็วขึ้นสูงสุด 2.5 เท่า แต่ราคาเป็น 2 เท่า (Opus $8/$40) ณ 23 ธ.ค. Opus 5.6 ใช้ได้บน Google Cloud และ Anthropic แจ้งว่ากำลังจะเปิดบน Claude Platform ตรวจในเมนูก่อนว่ารุ่นที่เลือกรองรับหรือยัง</li>
+<li><strong>Antigravity</strong>: ระดับที่เลือกได้ขึ้นกับรุ่นและแผน เครื่องมือด้านบนแสดงระดับที่ Artificial Analysis มีข้อมูล</li>
+<li><strong>Codex "Default"</strong> = ให้ระบบเลือกรุ่นให้ ถ้าอยากคุมโควตาให้เลือกรุ่นเอง</li>
+<li>เปลี่ยน Effort กลางเซสชันได้ทันที ไม่ต้องเปิดเซสชันใหม่ - แต่เปลี่ยนรุ่นควรเปิดใหม่ (ดูข้อ D) · GPT-6 ใน API เปลี่ยน Effort ได้โดยแคชไม่หลุดแล้ว</li>
+</ul>
+</div>
+<div>
+<div>ตัวอย่างการตั้งค่าจริง 1 วัน (Claude Code)</div>
+<ul>
+<li>09:00 เขียน Blueprint ของโปรเจกต์ใหม่ → <span class="font-mono">/model opus</span> (Opus 5.6) + Effort <strong>xhigh</strong></li>
+<li>10:00 เขียนโค้ดตาม Blueprint → ลด Effort เป็น <strong>Medium</strong> ในเซสชันเดิม · 11:00 ติด race condition Medium แก้ไม่ผ่าน 2 รอบ → <span class="font-mono">/compact</span> แล้วขยับเป็น <strong>High</strong> เฉพาะโจทย์นี้</li>
+<li>14:00 กลับมาเขียนเทส/แก้ typo → ลดเป็น <strong>Low</strong></li>
+<li>16:00 รีวิว PR ทั้งหมด → Opus 5.6 <strong>Medium</strong> ในเซสชันกลาง</li>
+<li>ผล: ใช้รุ่นเดียวทั้งวัน ปรับแค่ Effort ไม่ต้องย้ายเซสชันเพื่อเปลี่ยนรุ่น และไม่แตะบาร์ Weekly · Fable เลย</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- ============ D. Context window & การย้ายเซสชัน ============ -->
+<div>
+<div>
+<span class="font-mono" id="ops-context">D</span>
+<h3>Context เท่าไหร่ควรย้ายเซสชัน และย้ายยังไง</h3>
+</div>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table>
+<thead><tr><th>Context</th><th>สถานะ</th><th>เกิดอะไรขึ้น</th><th>ควรทำ</th></tr></thead>
+<tbody>
+<tr><td class="font-mono">&lt; 100k</td><td>สบาย</td><td>ต้นทุนต่อเทิร์นต่ำ โมเดลจำรายละเอียดได้ครบ</td><td>ทำงานต่อ</td></tr>
+<tr><td class="font-mono">100k - 200k</td><td>เริ่มแพง</td><td>cache read อย่างเดียวก็ $0.02-0.04/เทิร์น (Opus 5.6) และถ้า cache หลุดจ่าย $0.50-1.00 ทันที (เขียน cache ใหม่ที่ $5/1M) ผลลัพธ์เริ่ม "ลืม" คำสั่งช่วงแรก</td><td>จบงานย่อยที่ทำอยู่ แล้ว <span class="font-mono">/compact</span> พร้อมบอกว่าให้เก็บอะไร</td></tr>
+<tr><td class="font-mono">&gt; 200k</td><td>ควรย้าย</td><td>ทุกเทิร์นลากของเก่าที่ไม่เกี่ยวมาด้วย คุณภาพคำตอบลดลง ต้นทุนต่อเทิร์นสูงกว่าตอนเริ่ม 3-5 เท่า (ในภาพตัวอย่าง 381k = 38%)</td><td>เขียน handoff แล้วเปิดเซสชันใหม่</td></tr>
+<tr><td class="font-mono">เปลี่ยนเรื่อง / เปลี่ยนรุ่น</td><td>ย้ายทันที</td><td>จะสลับรุ่น (เช่นไป GPT-6 ใน Codex) หรือเริ่ม feature ใหม่ ไม่มีเหตุผลที่ต้องแบก context เก่า</td><td>เซสชันใหม่ + handoff สั้น ๆ</td></tr>
+</tbody>
+</table></div>
+</div>
+<div class="grid">
+<div>
+<div>วิธี 1 · <span class="font-mono">/compact</span> (อยู่เซสชันเดิม)</div>
+<p>ให้ Claude สรุปประวัติแล้วแทนที่ context ด้วยสรุปนั้น เร็วและง่าย แต่เป็นการสรุปแบบมีการสูญเสีย รายละเอียดเล็ก ๆ อาจหาย</p>
+<p><strong>เหมาะเมื่อ:</strong> ยังทำงานเรื่องเดิม แค่ context บวม</p>
+<p><strong>เคล็ดลับ:</strong> ใส่คำสั่งต่อท้าย เช่น <span class="font-mono">/compact เก็บรายชื่อไฟล์ที่แก้ ผลเทสล่าสุด และ TODO ที่เหลือ</span> จะได้สรุปที่ตรงกับที่ต้องใช้</p>
+</div>
+<div>
+<div>วิธี 2 · Handoff file + เซสชันใหม่ (แนะนำ)</div>
+<p>ให้ Claude เขียนไฟล์ <span class="font-mono">HANDOFF.md</span> ในโปรเจกต์ แล้วเปิดเซสชันใหม่ด้วยคำสั่งสั้น ๆ ให้อ่านไฟล์นั้น ได้ context ที่สะอาดและมีหลักฐานเป็นไฟล์ ย้อนดูได้</p>
+<p><strong>เหมาะเมื่อ:</strong> context &gt; 200k, จะสลับรุ่น, หรือจะส่งต่อให้เซสชันอื่น/คนอื่น</p>
+<p><strong>ต้นทุน:</strong> 1 เทิร์นตอนเขียน + เซสชันใหม่เริ่มที่ ~5-10k แทน 381k</p>
+</div>
+<div>
+<div>วิธี 3 · ให้ AI ส่งข้อความเปิดเซสชันใหม่เอง</div>
+<p>ในแอป Claude Code เซสชันคุยกันได้ (SendMessage / ListAgents) เซสชันเก่าส่ง handoff ไปให้เซสชันใหม่โดยตรง เหมาะกับโครงสร้างหลายเซสชันในข้อ E</p>
+<p><strong>ข้อควรระวัง:</strong> ข้อความที่ส่งก็เข้า context ของผู้รับ ให้ส่ง "สรุป + path ของไฟล์" ไม่ใช่โยนประวัติทั้งหมด</p>
+</div>
+</div>
+<div>
+<div>
+<div>Prompt สำหรับสั่งให้เขียน Handoff (คัดลอกไปใช้ได้)</div>
+<button class="ops-btn" data-copy="handoff-prompt" type="button">คัดลอก</button>
+</div>
+<textarea aria-label="Prompt สำหรับสั่งให้เขียน Handoff (คัดลอกไปใช้ได้) คัดลอก เขียนไฟล์ HANDOFF" class="ops-input font-mono" id="handoff-prompt" readonly="" rows="16">เขียนไฟล์ HANDOFF.md ที่ root ของโปรเจกต์ สำหรับให้เซสชันใหม่ทำงานต่อโดยไม่ต้องอ่านประวัติแชทนี้ ให้มีหัวข้อต่อไปนี้ กระชับ ใช้ path จริง:
+
+1. เป้าหมายของงาน (1-2 ประโยค) และเกณฑ์ว่าเสร็จเมื่อไหร่
+2. สถานะตอนนี้: ทำอะไรเสร็จแล้ว (รายชื่อไฟล์ที่แก้ + สรุป 1 บรรทัดต่อไฟล์)
+3. สิ่งที่ยังไม่เสร็จ เรียงลำดับความสำคัญ พร้อมขั้นตอนถัดไปที่ชัดเจน
+4. การตัดสินใจสำคัญที่ตกลงไปแล้วและเหตุผล (เพื่อไม่ให้เซสชันใหม่รื้อใหม่)
+5. สิ่งที่ลองแล้วไม่ได้ผล และทำไม
+6. คำสั่งที่ใช้รัน/เทส/บิลด์ พร้อมผลล่าสุด
+7. ข้อควรระวัง ไฟล์ที่ห้ามแตะ และคำถามที่ยังค้าง
+
+ห้ามใส่เนื้อหาโค้ดยาว ๆ ให้อ้าง path:บรรทัด แทน ความยาวไม่เกิน 150 บรรทัด เขียนเสร็จแล้วบอกคำสั่งเริ่มเซสชันใหม่ให้ผมด้วย 1 บรรทัด</textarea>
+<div>จากนั้นเปิดเซสชันใหม่แล้วพิมพ์: <span class="font-mono">อ่าน HANDOFF.md แล้วทำข้อ 3 ต่อ เริ่มจากรายการแรก ถ้ามีอะไรไม่ชัดให้ถามก่อนแก้</span> - หรือถ้าเซสชันเก่ายังเปิดอยู่ สั่งว่า <span class="font-mono">ส่ง HANDOFF.md ไปให้เซสชันใหม่ด้วย SendMessage แล้วปิดงานของเซสชันนี้</span></div>
+</div>
+</div>
+<!-- ============ E. การแบ่งเซสชัน ============ -->
+<div>
+<div>
+<span class="font-mono" id="ops-sessions">E</span>
+<h3>แบ่งงานหลายเซสชัน: เซสชันกลางคุม PR + เซสชันลูกแยก worktree ดีไหม</h3>
+</div>
+<p>คำตอบสั้น: <strong>ดี - แต่เฉพาะเมื่องานแยกกันได้จริงและใหญ่พอ</strong> โครงสร้างที่แนะนำคือ 1 worktree = 1 เซสชัน = 1 branch = 1 PR โดยเซสชันกลาง "ไม่แตะโค้ด" ทำหน้าที่แจกงาน อ่านรายงาน และรีวิว PR เท่านั้น</p>
+<div>
+<div class="orchestration"><strong id="dg-orch"></strong><div><span id="dg-a"></span><span id="dg-b"></span><span id="dg-c"></span></div></div>
+</div>
+<div class="grid">
+<div>
+<div>ข้อดี</div>
+<ul>
+<li><strong>Context ไม่ปนกัน</strong> - worker แต่ละตัวเห็นแค่ไฟล์ของงานตัวเอง ทำงานแม่นกว่าเซสชันเดียวที่แบก 3 feature</li>
+<li><strong>ตั้ง Effort ต่องานได้</strong> - worker งานยากตั้ง Opus 5.6 High งานทั่วไป Opus 5.6 Medium งานซ้ำ Sonnet 5.6 Low ประหยัดกว่าตั้ง High ทุกตัว</li>
+<li><strong>ขนานได้จริง</strong> - 3 PR เดินพร้อมกันบน worktree แยก ไม่ชน branch กัน</li>
+<li><strong>เซสชันกลางเบา</strong> - อ่านแค่รายงานสั้น ๆ + diff ของ PR ไม่ต้องอ่านโค้ดทั้งหมด context อยู่ต่ำกว่า 100k ได้นาน</li>
+<li><strong>ตรวจสอบย้อนหลังได้</strong> - ทุกงานมี PR, REPORT.md และ CI เป็นหลักฐาน</li>
+</ul>
+</div>
+<div>
+<div>ข้อควรระวัง (ที่ทำให้หลายทีมล้มเหลว)</div>
+<ul>
+<li><strong>โควตาคูณ</strong> - 3 worker + 1 orchestrator = 4 เซสชันกินโควตาพร้อมกัน ไม่ได้ประหยัดกว่าเซสชันเดียว แค่ "เร็วกว่าและแม่นกว่า"</li>
+<li><strong>อย่าให้ลูกคุยกันเอง</strong> - ถ้า A ส่งหา B, B ส่งหา C ทุกตัว context บวมและตัดสินใจขัดกัน ให้ผ่านเซสชันกลางเสมอ</li>
+<li><strong>รายงานต้องสั้นและมีรูปแบบ</strong> - ข้อความที่ worker ส่งกลับเข้า context ของเซสชันกลางทุกครั้ง กำหนดเลย: ทำอะไร / ไฟล์ไหน / เทสผ่านไหม / ติดอะไร / ลิงก์ PR ไม่เกิน 15 บรรทัด</li>
+<li><strong>งานเล็กไม่คุ้ม</strong> - งานที่เสร็จใน 30 นาทีด้วยเซสชันเดียว การตั้ง worktree + 2 เซสชันแพงกว่าและช้ากว่า</li>
+<li><strong>Conflict ตอน merge</strong> - worktree แยกไม่ได้แปลว่าไม่ชน ให้เซสชันกลางแจกงานที่ไม่แตะไฟล์เดียวกัน และ merge ทีละ PR แล้ว rebase ตัวถัดไป</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<div>Prompt เริ่มเซสชันกลาง (คัดลอกไปใช้ได้)</div>
+<button class="ops-btn" data-copy="orch-prompt" type="button">คัดลอก</button>
+</div>
+<textarea aria-label="Prompt เริ่มเซสชันกลาง (คัดลอกไปใช้ได้) คัดลอก คุณคือเซสชันกลาง (orchestrat" class="ops-input font-mono" id="orch-prompt" readonly="" rows="14">คุณคือเซสชันกลาง (orchestrator) ของโปรเจกต์นี้ กฎ:
+- คุณไม่แก้โค้ดเอง หน้าที่คือแจกงาน อ่านรายงาน รีวิว PR และตัดสินใจ merge
+- แตกงานเป็นชิ้นที่ไม่แตะไฟล์เดียวกัน 1 ชิ้น = 1 worktree = 1 branch = 1 PR
+- สำหรับแต่ละชิ้น: สร้าง worktree (EnterWorktree) แล้วเปิด worker session พร้อมคำสั่งที่มี เป้าหมาย / ไฟล์ที่เกี่ยว / เกณฑ์เสร็จ / คำสั่งเทส / รูปแบบรายงาน
+- เลือกรุ่นต่องาน: ผิดแล้วแพง (สถาปัตยกรรม, security, การเงิน) = Opus 5.6 High · งานทั่วไป = Opus 5.6 Medium · งานซ้ำ ๆ/เทส = Sonnet 5.6 Low
+- worker ต้องจบงานด้วย REPORT.md ไม่เกิน 15 บรรทัด (ทำอะไร / ไฟล์ไหน / เทสผ่านไหม / ติดอะไร / ลิงก์ PR) แล้วส่งกลับหาคุณด้วย SendMessage
+- worker ห้ามคุยกันเอง ทุกอย่างผ่านคุณ
+- คุณ merge ทีละ PR หลัง CI ผ่าน แล้วสั่ง worker ถัดไป rebase
+- รักษา context ของคุณให้ต่ำกว่า 100k: อ่านแค่ REPORT.md และ diff ของ PR ไม่อ่านโค้ดทั้งไฟล์ ถ้าเกินให้ /compact โดยเก็บรายการ PR และสถานะของแต่ละ worker
+
+งานวันนี้: [ใส่รายการงาน]</textarea>
+</div>
+</div></div></details>
+      <details id="team-test" class="chapter"><summary>Team trial and first-pass success</summary><div class="report-body" lang="th"><div>
+<div>
+<span class="font-mono">Team Test</span>
+
+</div>
+<p>ตัวเลขของ Artificial Analysis วัดเป็นภาษาอังกฤษและเป็นงานทดสอบกลาง ส่วนนี้ใช้วัดกับงานจริงของทีม ผลที่ได้ส่งเข้าเครื่องคิดเลข "ต้นทุนต่องานที่เสร็จ" ในส่วน Claude Code Ops ได้ทันที ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+</div>
+<div class="grid">
+<div><div>1 · เลือกงาน 10 ชิ้น</div><p>หยิบงานจริงที่ทำบ่อยที่สุด 10 ชิ้น ครอบคลุมทั้งงานง่ายและงานยาก ถ้าเป็นงานภาษาไทย ให้เป็นภาษาไทยจริง เขียนเกณฑ์ "ผ่าน" ของแต่ละชิ้นไว้ก่อนเริ่ม</p></div>
+<div><div>2 · สั่งแบบเดียวกันทุกรุ่น</div><p>ใช้ prompt เดิมทุกคำ context เดิม ไม่ช่วยแก้ระหว่างทาง ให้คนตรวจที่ไม่รู้ว่ารุ่นไหนทำ (สลับลำดับก่อนส่งให้ตรวจ) จะได้ไม่ลำเอียง</p></div>
+<div><div>3 · ติ๊กผลแล้วส่งเข้าเครื่องคิดเลข</div><p>ติ๊กเฉพาะชิ้นที่ผ่านในรอบแรกโดยไม่ต้องสั่งแก้ อัตราผ่านที่ได้ใช้แทนค่าที่เดาไว้ในเครื่องคิดเลข และทำซ้ำเมื่อมีรุ่นใหม่ในรายการเฝ้าดู</p></div>
+</div>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table>
+<thead><tr><th>งาน</th><th><select aria-label="โมเดลทดสอบที่ 1" class="ops-input" id="tt-m0"></select></th><th><select aria-label="โมเดลทดสอบที่ 2" class="ops-input" id="tt-m1"></select></th><th><select aria-label="โมเดลทดสอบที่ 3" class="ops-input" id="tt-m2"></select></th></tr></thead>
+<tbody id="tt-body"></tbody>
+<tfoot><tr class="font-mono"><td>อัตราผ่านครั้งแรก</td><td id="tt-r0">-</td><td id="tt-r1">-</td><td id="tt-r2">-</td></tr></tfoot>
+</table></div>
+</div>
+<div>
+<button class="ops-btn" id="tt-send" type="button">ส่งรุ่นคอลัมน์ 1 และ 2 เข้าเครื่องคิดเลข</button>
+<button class="ops-tab" id="tt-reset" type="button">ล้างผลทั้งหมด</button>
+<span id="tt-msg"></span>
+</div></div></details>
+      <details id="plans" class="chapter"><summary>Monthly plans and team costs</summary><div class="report-body" lang="th"><div>
+<div>
+<span class="font-mono">Plans</span>
+
+</div>
+<p>เทียบราคา USD ต่อเดือนก่อนภาษี ตัวอย่างใช้แผนส่วนตัวหรือที่นั่งทีมตามประเภทที่เลือก โปรดดูแผนและราคาในภูมิภาคของบัญชีอีกครั้งที่ <a href="https://claude.com/pricing">Claude</a>, <a href="https://learn.chatgpt.com/docs/pricing">ChatGPT</a>, <a href="https://gemini.google/subscriptions/">Google AI</a> และ <a href="https://workspace.google.com/pricing/">Google Workspace</a></p>
+</div>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table>
+<thead><tr><th>ค่าย</th><th>แพ็กเกจ</th><th>ราคา/เดือน</th><th>ที่เกี่ยวกับงานโค้ด</th><th>โควตา</th></tr></thead>
+<tbody><tr><td>Claude</td><td>Pro</td><td class="font-mono">$20 ($17 รายปี)</td><td>Claude Code ได้ · Opus 5.6 ได้ · Fable ใช้เครดิตจ่ายเพิ่ม</td><td>5 เท่าของ Free ต่อ 5 ชม. + เพดานรายสัปดาห์</td></tr><tr><td>Claude</td><td>Max</td><td class="font-mono">$100 (รายเดือนเท่านั้น)</td><td>Claude Code · Fable ได้ถึง 50% ของโควตาสัปดาห์ · เครดิต API $100/เดือน</td><td>5 เท่าของ Pro</td></tr><tr><td>Claude</td><td>Ultra</td><td class="font-mono">$200 (รายเดือนเท่านั้น)</td><td>เหมือน Max · เครดิต API $200/เดือน</td><td>10 เท่าของ Pro ต่อสัปดาห์ ไม่มีเพดาน 5 ชม. สำหรับบัญชีที่ยืนยันตัวตน</td></tr><tr><td>Claude</td><td>Team Standard</td><td class="font-mono">$25/คน ($20 รายปี) · 2-150 คน</td><td>Claude Code · Fable ใช้เครดิต · ไม่นำข้อมูลไปเทรน</td><td>มากกว่า Pro</td></tr><tr><td>Claude</td><td>Team Premium</td><td class="font-mono">$125/คน ($100 รายปี)</td><td>Claude Code · Fable ได้ถึง 50% ของโควตาสัปดาห์</td><td>5 เท่าของ Standard</td></tr><tr><td>ChatGPT</td><td>Plus</td><td class="font-mono">$20 (รายเดือน)</td><td>Codex แบบขยาย · GPT-6.3 Astra, GPT-6.2 Sol และ GPT-6 Luna ใน Codex</td><td>ต่อ 5 ชม. ราว 18-150 ข้อความ (Astra 6.3) หรือ 17-180 (Sol 6.2)</td></tr><tr><td>ChatGPT</td><td>Pro $100</td><td class="font-mono">$100</td><td>ทุกอย่างใน Plus · Ultrafast ในบางระดับ</td><td>มากกว่า Plus ตอนนี้ไม่มีเพดาน 5 ชม.</td></tr><tr><td>ChatGPT</td><td>Pro $200</td><td class="font-mono">$200 (มีระดับ $500 ด้วย)</td><td>เหมือน Pro $100</td><td>มากกว่า Pro $100 ตอนนี้ไม่มีเพดาน 5 ชม.</td></tr><tr><td>ChatGPT</td><td>Business Standard</td><td class="font-mono">$25/คน ($20 รายปี) · ขั้นต่ำ 2 คน</td><td>ChatGPT, Work, Codex · ไม่นำข้อมูลไปเทรน</td><td>เท่า Plus ซื้อเครดิตเพิ่มได้</td></tr><tr><td>ChatGPT</td><td>Business Premium</td><td class="font-mono">$125/คน ($100 รายปี)</td><td>เหมือน Standard</td><td>5 เท่าของ Standard ไม่มีเพดาน 5 ชม.</td></tr><tr><td>Google</td><td>AI Pro</td><td class="font-mono">$19.99</td><td>Antigravity (โควตารีเซ็ตทุก 5 ชม.) · Jules · เครดิต Cloud $10</td><td>4 เท่าของ Free</td></tr><tr><td>Google</td><td>AI Ultra 5x</td><td class="font-mono">$99.99</td><td>Antigravity โควตาสูงขึ้น · Deep Think · เครดิต Cloud $40</td><td>5 เท่าของ AI Pro</td></tr><tr><td>Google</td><td>AI Ultra 20x</td><td class="font-mono">$199.99</td><td>Antigravity โควตาสูงสุด · ใช้รุ่นของค่ายอื่นได้</td><td>20 เท่าของ AI Pro</td></tr></tbody>
+</table></div>
+</div>
+<p>ช่วงวันหยุด Anthropic เพิ่มโควตาสูงสุด 2 เท่าให้แผน Pro, Max, Ultra, Team และ Enterprise แบบรายที่นั่งที่เข้าเงื่อนไข ถึงวันที่ 3 ม.ค. 2027 ส่วน OpenAI ให้ใช้ GPT-6.3 Astra ใน Plus, Pro และ Business ได้ 3 เท่าของ GPT-6.2 Astra</p>
+<div>
+<div>เครื่องคิดเลข: ทีมเราจ่ายเดือนละเท่าไหร่ (แพ็กเกจเทียบกับจ่ายตาม API)</div>
+<div class="grid">
+<div><label>ค่าย</label>
+<select aria-label="ผู้ให้บริการ" class="ops-input" id="pc-prov"><option value="claude">Claude (Opus 5.6 Medium)</option><option value="openai">ChatGPT (GPT-6.2 Sol)</option><option value="google">Google (Gemini Helium)</option></select>
+<label>คิดราคาแบบ</label>
+<select aria-label="รอบการชำระเงิน" class="ops-input" id="pc-bill"><option value="personal">แพ็กเกจส่วนตัว</option><option value="team">แพ็กเกจทีม รายเดือน</option><option value="team_annual">แพ็กเกจทีม รายปี</option></select>
+</div>
+<div><label><span>ใช้เบา (แชท เอกสาร)</span><span class="font-mono" id="pc-n0-v">3</span></label><input aria-label="ใช้เบา (แชท เอกสาร) 3 30 เทิร์น/วัน · context 20k" id="pc-n0" max="30" min="0" type="range" value="3"/>
+<div>30 เทิร์น/วัน · context 20k</div></div>
+<div><label><span>ใช้กลาง (Claude Code ครึ่งวัน)</span><span class="font-mono" id="pc-n1-v">2</span></label><input aria-label="ใช้กลาง (Claude Code ครึ่งวัน) 2 150 เทิร์น/วัน · context 80k" id="pc-n1" max="30" min="0" type="range" value="2"/>
+<div>150 เทิร์น/วัน · context 80k</div></div>
+<div><label><span>ใช้หนัก (Claude Code ทั้งวัน)</span><span class="font-mono" id="pc-n2-v">1</span></label><input aria-label="ใช้หนัก (Claude Code ทั้งวัน) 1 400 เทิร์น/วัน · context 150k" id="pc-n2" max="30" min="0" type="range" value="1"/>
+<div>400 เทิร์น/วัน · context 150k</div></div>
+</div>
+<div class="overflow-x-auto">
+<div class="data-scroll" tabindex="0"><table class="font-mono">
+<thead><tr><th>กลุ่ม</th><th>คน</th><th>แพ็กเกจที่แนะนำ</th><th>แพ็กเกจ/เดือน</th><th>ถ้าจ่ายตาม API/เดือน</th></tr></thead>
+<tbody id="pc-body"></tbody>
+</table></div>
+</div>
+<div id="pc-verdict"></div>
+<p>ตัวอย่าง API ใช้ 22 วันทำงาน ราคา Standard ของ Effort Medium, context ที่โดน cache 90%, input ใหม่ 3,000 และ output 4,000 โทเค็นต่อเทิร์น ใช้สูตรเดียวกับตัวจำลองต้นทุนด้านบน ตัวเลขนี้แยกจากโควตาและเครดิตที่รวมในแต่ละแพ็กเกจ</p>
+</div></div></details>
+      <details id="privacy" class="chapter"><summary>Access and data retention</summary><div class="report-body" lang="th"><p>เช็กเงื่อนไขของแผนและ API แยกกันก่อนส่งข้อมูลลูกค้า ตรวจการเก็บข้อมูลและการใช้ข้อมูลเพื่อปรับปรุงโมเดล รวมถึงข้อตกลงขององค์กร</p><p>Claude Opus 5.6 เก็บข้อมูล API 30 วันเป็นค่าเริ่มต้น เว้นแต่องค์กรได้รับสิทธิ์ไม่เก็บข้อมูล (ZDR) และทั้ง Opus 5.6 กับ Sonnet 5.6 อาจส่งคำขอบางเรื่อง เช่น การเข้ารหัสและความปลอดภัย ไปให้รุ่นก่อนหน้าตอบแทน</p><p><a href="https://platform.claude.com/docs/en/build-with-claude/zero-data-retention">Anthropic data retention</a> · <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a> · <a href="https://aistudio.google.com/docs/logs-policy">Gemini API logging</a></p></div></details>
+      <details id="deep-dive" class="chapter"><summary>Choosing a single provider</summary><div class="report-body" lang="th"><div class="grid"><div><h3>Claude</h3><p>Opus 5.6 เป็นตัวหลักตั้งแต่ Low ถึง High ใช้ Max กับโจทย์ที่ติดจริง Sonnet 5.6 สำหรับงานที่ต้องเร็วหรือทำจำนวนมาก Haiku 5.5 สำหรับงานสั้นที่มีแบบแผนชัด ส่วน Fable 5.2 ให้เทียบกับ Opus 5.6 ก่อน เพราะแพงกว่าและคะแนนในชุดนี้ไม่ได้นำแล้ว</p></div>
+<div><h3>OpenAI</h3><p>GPT-6.2 Sol เป็นตัวเริ่มต้นของงานทั่วไปและคุ้มที่สุดในช่วงต้นทุนราว $0.2-1 ต่องาน GPT-6.3 Astra สำหรับโจทย์ซับซ้อนหรืองานที่ต้องดูวิดีโอและฟังเสียง GPT-6.1 Terra Low สำหรับงานชุดใหญ่ที่ Luna ทำได้ไม่ดีพอ ส่วน GPT-6 Luna เหมาะกับงานง่ายมากปริมาณสูง</p></div>
+<div><h3>Gemini</h3><p>Helium เป็นตัวเริ่มต้นแทน Hydrogen ในราคาเดิม รับภาพ เสียง และวิดีโอได้ Neon สำหรับงานที่ต้องคิดหลายขั้นหรือกลัวการเดาผิด ส่วน Carbon ใช้เวลานานและแพงกว่า Neon High แต่คะแนนในชุดนี้ต่ำกว่า คำขอที่เรียก Gemini 4 Argon ถูกส่งไป Carbon ตั้งแต่ 15 ธ.ค. ให้ตรวจต้นทุนใหม่ถ้ายังใช้ชื่อเดิม</p></div></div></div></details>
+      <details id="watchlist" class="chapter"><summary>Other models to test</summary><div class="report-body" lang="th"><p>รุ่นที่เปิดตัวเดือน ธ.ค. และมีผลเทียบในชุดเดียวกัน ตารางนี้เป็นตัวเลือกเพิ่มเติมสำหรับการทดสอบกับงานของทีม</p><div class="overflow-x-auto"><div class="data-scroll" tabindex="0"><table><thead><tr><th>โมเดล</th><th>Effort</th><th>Index</th><th>USD ต่องาน</th><th>นาทีต่องาน</th></tr></thead><tbody><tr><td><a href="https://artificialanalysis.ai/models/minimax-m4">MiniMax-M4</a></td><td>Max</td><td>42.7</td><td>$1.91</td><td>32.0</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash 1214</a></td><td>Max</td><td>37.7</td><td>$0.97</td><td>17.6</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1">Muse Ember 1.1</a></td><td>Max</td><td>37.1</td><td>$0.088</td><td>6.3</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/mistral-5-0-flash">Mistral 5 Flash</a></td><td>Max</td><td>36.7</td><td>$0.99</td><td>15.9</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Qwen4 35B A3B</a></td><td>Xhigh</td><td>23.9</td><td>$0.71</td><td>46.1</td></tr></tbody></table></div></div><p>MiniMax-M4 สำหรับทดสอบงานหลายขั้น Muse Ember 1.1 สำหรับเทียบต้นทุนต่ำ ส่วน DeepSeek V4.1 Flash, Mistral 5 Flash และ Qwen4 35B A3B สำหรับงานที่ต้องการตัวเลือก open weights ค่าต้นทุนเป็นราคาตามผู้ให้บริการที่ Artificial Analysis วัด</p></div></details>
+      <details id="glossary" class="chapter"><summary>Glossary</summary><div class="report-body" lang="th"><div>
+<span class="font-mono">Glossary</span>
+
+</div>
+<dl class="grid">
+<div><dt>Intelligence Index</dt><dd>คะแนนรวม 0-100 ของ Artificial Analysis จากชุดทดสอบหลายตัว (ตรรกะ โค้ด งานเอกสาร ความรู้) ยิ่งสูงยิ่งแก้โจทย์ยากได้</dd></div>
+<div><dt>Effort (Reasoning Effort)</dt><dd>ระดับที่ให้โมเดลคิดก่อนตอบ Low → Medium → High → xhigh → Max ยิ่งสูงยิ่งใช้โทเค็นส่วนคิดมาก แพงขึ้น ช้าลง แต่ผ่านงานยากบ่อยขึ้น</dd></div>
+<div><dt>Tokens / งาน</dt><dd>จำนวนโทเค็นที่โมเดลเขียนออกมาต่อหนึ่งงานทดสอบ แยกเป็นส่วนคิด (Reasoning) กับส่วนตอบ (Answer)</dd></div>
+<div><dt>$ / งาน</dt><dd>ค่าใช้จ่ายจริงต่อหนึ่งงานทดสอบ รวม input, cache และ output ตามราคา API</dd></div>
+<div><dt>Pareto</dt><dd>เส้นของรุ่นที่ไม่มีใครดีกว่าในทั้งสองแกนพร้อมกัน เช่น ถูกกว่าและคะแนนสูงกว่า ถ้าอยู่นอกเส้นแปลว่ามีตัวที่คุ้มกว่า</dd></div>
+<div><dt>TTFT (Time to First Token)</dt><dd>เวลาตั้งแต่ส่งคำถามจนเริ่มเห็นคำตอบ สำคัญกับแชทสด ไม่เกี่ยวกับคุณภาพ</dd></div>
+<div><dt>Output speed</dt><dd>จำนวนโทเค็นที่ตอบได้ต่อวินาทีหลังเริ่มตอบแล้ว</dd></div>
+<div><dt>Cache hit</dt><dd>ส่วนของ prompt ที่ระบบนำกลับมาใช้ได้ อัตรา cache read ขึ้นกับรุ่นและเงื่อนไขของผู้ให้บริการ</dd></div>
+<div><dt>Fallback</dt><dd>เมื่อโมเดลส่งงานต่อให้รุ่นอื่นทำแทน เช่น Opus 5.6 ส่งคำถามด้านการเข้ารหัสบางส่วนไปให้ Opus 5.5</dd></div>
+<div><dt>Elo (Arena)</dt><dd>คะแนนจากการให้คนโหวตเลือกผลงานแบบไม่รู้ชื่อรุ่น ใช้กับภาพ วิดีโอ และเสียง ต่างกัน 100 แต้มคือชนะราว 64%</dd></div>
+<div><dt>Terminal-Bench 4.1</dt><dd>ชุดทดสอบงานโค้ดหลายขั้นตอนใน command line ใช้ดูงานเขียนโค้ดและ DevOps</dd></div>
+<div><dt>GDPval-AA</dt><dd>ชุดทดสอบงานเอกสารจริงจาก 44 อาชีพ วัดเป็น Elo ใช้ดูงานเอกสาร รายงาน และงานธุรกิจ</dd></div>
+<div><dt>เดาผิดเมื่อไม่รู้ (Hallucination rate)</dt><dd>จาก AA-Omniscience ซึ่งถามความรู้ยากโดยไม่ให้ค้นข้อมูล: ในข้อที่โมเดลตอบไม่ถูก นับว่ากี่ % ที่เดาคำตอบผิดออกมาแทนการบอกว่าไม่รู้ ยิ่งต่ำยิ่งดี แต่ไม่ได้บอกว่าตอบถูกบ่อยแค่ไหน และไม่ได้แปลว่าตั้งใจโกหก ดูคู่กับตารางในส่วน Methodology</dd></div>
+</dl></div></details>
     </section>
     <section class="methods">
       <h2>How to read the data</h2>

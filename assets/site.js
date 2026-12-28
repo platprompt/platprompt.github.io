@@ -21,18 +21,7 @@ for (const image of document.querySelectorAll(".cover img[data-backup]")) {
   recover();
 }
 
-window.addEventListener("load", async () => {
-  if (navigator.connection?.saveData) return;
-  const pending = [...document.querySelectorAll(".work-card img[loading=lazy]")];
-  while (pending.length) {
-    await Promise.allSettled(pending.splice(0, 5).map(image => {
-      image.fetchPriority = "low";
-      image.loading = "eager";
-      return image.decode();
-    }));
-  }
-}, { once: true });
-
+// Let native lazy loading request gallery images near the viewport.
 const canvas = document.querySelector(".hero-wave");
 if (canvas) drawHero(canvas);
 

@@ -145,7 +145,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Search Intent",
+        "Outline H2/H3",
+        "Skyscraper 3000w",
+        "ภาษาไทยธรรมชาติ"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "02",
@@ -157,7 +168,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Brief → Draft",
+        "1,500-3,000 คำ",
+        "FAQ",
+        "Internal Link"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "03",
@@ -169,7 +191,18 @@
         "astra-medium",
         "helium-medium"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "Thought Leadership",
+        "Case Study",
+        "Whitepaper",
+        "E-E-A-T"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "04",
@@ -181,7 +214,18 @@
         "sol-low",
         "helium-low"
       ],
-      "pick": "opus56-low"
+      "pick": "opus56-low",
+      "tags": [
+        "Content Refresh",
+        "Content Decay",
+        "อัปเดตตัวเลข",
+        "รวมหน้า"
+      ],
+      "notes": [
+        "Low ได้คะแนนแทบเท่า Medium ในชุดทดสอบ ใช้เริ่มก่อนได้เลย",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "05",
@@ -193,7 +237,18 @@
         "sol-medium",
         "neon-medium"
       ],
-      "pick": "neon-medium"
+      "pick": "neon-medium",
+      "tags": [
+        "พิสูจน์อักษร",
+        "Style Guide",
+        "Fact-check",
+        "Citation"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "เดาผิดเมื่อไม่รู้ราว 16% ต่ำกว่า Opus 5.6 Medium (35%) และ Sol Medium (61%) จึงเหมาะกับงานเช็กข้อเท็จจริง"
+      ]
     },
     {
       "id": "06",
@@ -205,7 +260,18 @@
         "terra-low",
         "helium-low"
       ],
-      "pick": "terra-low"
+      "pick": "terra-low",
+      "tags": [
+        "E-commerce",
+        "Product Feed",
+        "Bulk CSV",
+        "Template"
+      ],
+      "notes": [
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+      ]
     },
     {
       "id": "07",
@@ -217,7 +283,18 @@
         "sol-low",
         "helium-low"
       ],
-      "pick": "opus56-low"
+      "pick": "opus56-low",
+      "tags": [
+        "3s TikTok Hook",
+        "Meta Primary Text",
+        "Google 30/90 Chars",
+        "A/B Testing"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "08",
@@ -229,7 +306,18 @@
         "sol-low",
         "helium-medium"
       ],
-      "pick": "sonnet56-low"
+      "pick": "sonnet56-low",
+      "tags": [
+        "LinkedIn Carousels",
+        "Threads Hooks",
+        "Short Video Scripts",
+        "Content Pillars"
+      ],
+      "notes": [
+        "คะแนนสูงกว่าและถูกกว่า Helium Medium ในชุดทดสอบ",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "09",
@@ -241,7 +329,18 @@
         "sol-low",
         "helium-low"
       ],
-      "pick": "sol-low"
+      "pick": "sol-low",
+      "tags": [
+        "Personalization",
+        "Sequence",
+        "Subject A/B",
+        "Follow-up"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "10",
@@ -253,7 +352,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "Keyword Cluster",
+        "SERP Intent",
+        "Brief",
+        "Topical Map"
+      ],
+      "notes": [
+        "จัดกลุ่ม keyword และเขียน Brief ได้ละเอียด ต้องต่อ Web Search หรือไฟล์ข้อมูล keyword",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "11",
@@ -265,7 +375,18 @@
         "sol-medium",
         "neon-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "Crawl Audit",
+        "JSON-LD",
+        "llms.txt",
+        "AI Visibility"
+      ],
+      "notes": [
+        "อ่านผล crawl แล้วสรุปลำดับแก้ และเขียน JSON-LD ได้ถูกโครงสร้าง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "โยน HTML ทั้งหน้าเข้าไปตรวจได้ครบด้วยบริบท 1M"
+      ]
     },
     {
       "id": "12",
@@ -277,7 +398,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "helium-medium"
+      "pick": "helium-medium",
+      "tags": [
+        "Google Trends",
+        "ไวรัลโซเชียล",
+        "ข่าวกรองคู่แข่ง",
+        "Grounding"
+      ],
+      "notes": [
+        "วางเรื่องได้ไว แต่ต้องต่อ Web Search เพื่อดึงข้อมูลสด",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "13",
@@ -289,7 +421,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Pitching ลูกค้า",
+        "วิเคราะห์คู่แข่ง",
+        "Executive Summary",
+        "ข้อเสนอราคา"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "14",
@@ -301,7 +444,18 @@
         "terra-low",
         "helium-low"
       ],
-      "pick": "terra-low"
+      "pick": "terra-low",
+      "tags": [
+        "Lead Score",
+        "Dedupe",
+        "Enrichment",
+        "Tagging"
+      ],
+      "notes": [
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+      ]
     },
     {
       "id": "15",
@@ -313,7 +467,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Scene by Scene",
+        "Midjourney Prompts",
+        "Voiceover Script",
+        "Timecode"
+      ],
+      "notes": [
+        "คิดภาพ อารมณ์ของแต่ละฉาก และเขียนสคริปต์พากย์ได้กลมกลืน มีมิติแบบภาพยนตร์",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ดูวิดีโออ้างอิงแล้วถอดจังหวะภาพออกมาเป็น Prompt ต่อได้ เพราะรับวิดีโอเข้าได้ตรง"
+      ]
     },
     {
       "id": "16",
@@ -325,7 +490,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "helium-medium"
+      "pick": "helium-medium",
+      "tags": [
+        "ComfyUI",
+        "Flux",
+        "Prompt + QA",
+        "Batch Render"
+      ],
+      "notes": [
+        "เขียนโจทย์ภาพและรายการตรวจความสม่ำเสมอ ก่อนส่งไปตัวสร้างภาพ",
+        "เขียน prompt และตรวจผลจาก GPT Image 2.6 Sunburst ตามโจทย์",
+        "เขียน prompt ให้ Nano Banana 3 ตรวจขอบภาพ การแก้เฉพาะจุด และพื้นหลังโปร่งใส"
+      ]
     },
     {
       "id": "17",
@@ -337,7 +513,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "helium-medium"
+      "pick": "helium-medium",
+      "tags": [
+        "Shot List",
+        "Prompt",
+        "Image-to-Video",
+        "QA Loop"
+      ],
+      "notes": [
+        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ",
+        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ",
+        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ"
+      ]
     },
     {
       "id": "18",
@@ -349,7 +536,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "ffmpeg",
+        "Remotion",
+        "Subtitles",
+        "Auto Cut"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ดูวิดีโอต้นฉบับแล้วบอกจุดตัดและเวลาซับได้เลย เพราะรับวิดีโอเข้าได้ตรง"
+      ]
     },
     {
       "id": "19",
@@ -361,7 +559,18 @@
         "sol-low",
         "helium-medium"
       ],
-      "pick": "helium-medium"
+      "pick": "helium-medium",
+      "tags": [
+        "Script + SSML",
+        "ElevenLabs",
+        "Pronunciation",
+        "Batch Audio"
+      ],
+      "notes": [
+        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS",
+        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS",
+        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS"
+      ]
     },
     {
       "id": "20",
@@ -373,7 +582,18 @@
         "astra-medium",
         "helium-medium"
       ],
-      "pick": "astra-medium"
+      "pick": "astra-medium",
+      "tags": [
+        "Astro",
+        "Tailwind CSS",
+        "Core Web Vitals",
+        "Responsive"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "รับภาพหน้าจอได้ และจบงานเร็วกว่า Opus 5.6 Medium ในราคาที่ต่ำกว่า",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "21",
@@ -385,7 +605,18 @@
         "sol-medium",
         "neon-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Eye-Flow",
+        "Visual Hierarchy",
+        "CTA Friction",
+        "Mobile Form Drop"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "โยนภาพหน้าจอยาวทั้งหน้าเข้าไปแล้ววิเคราะห์จุดสะดุดบนมือถือได้"
+      ]
     },
     {
       "id": "22",
@@ -397,7 +628,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "WCAG Contrast",
+        "Color Tokens",
+        "Typography Scale",
+        "Tailwind Config"
+      ],
+      "notes": [
+        "เขียนบุคลิกแบรนด์ น้ำเสียง และคู่มือการสื่อสารได้ลึกและมีเอกลักษณ์",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "เรนเดอร์หน้า Style Guide และ UI Components ใน Antigravity ให้เห็นและคลิกทดลองได้ทันที"
+      ]
     },
     {
       "id": "23",
@@ -409,7 +651,18 @@
         "astra-medium",
         "neon-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Interactive Slide",
+        "Tailwind Deck",
+        "Animated Charts",
+        "Web Report"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ขึ้นตัวอย่างที่คลิกได้ทันทีใน Antigravity"
+      ]
     },
     {
       "id": "24",
@@ -421,7 +674,18 @@
         "astra-xhigh",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "Data Flow",
+        "ER Diagram",
+        "Microservices",
+        "API Contract"
+      ],
+      "notes": [
+        "คะแนนรวมสูงกว่า Astra Xhigh และใช้เงินต่องานน้อยกว่า ให้คนตรวจแบบก่อนลงมือ",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "25",
@@ -433,7 +697,18 @@
         "sol-high",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Next.js/React",
+        "Backend APIs",
+        "State Mgmt",
+        "OAuth2/Auth"
+      ],
+      "notes": [
+        "คะแนนงานโค้ด (FrontierCode) นำ Sol High ชัดเจน ถ้าเน้นงบให้ใช้ Sol High",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "26",
@@ -445,7 +720,18 @@
         "astra-high",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "JS -> TypeScript",
+        "Python 2 -> 3",
+        "XSS/SQLi Fix",
+        "Memory Leak"
+      ],
+      "notes": [
+        "คะแนนงานโค้ดและ Terminal-Bench นำอีกสองรุ่นในแถวนี้ ให้รันเทสต์ทุกครั้งก่อนรวมโค้ด",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "27",
@@ -457,7 +743,18 @@
         "astra-medium",
         "neon-medium"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "SKILL.md",
+        "MCP Servers",
+        "Multi-Agent Loop",
+        "Subagents"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "28",
@@ -469,7 +766,18 @@
         "sol-high",
         "helium-medium"
       ],
-      "pick": "sol-high"
+      "pick": "sol-high",
+      "tags": [
+        "EXPLAIN ANALYZE",
+        "Slow Query",
+        "Partitioning",
+        "Index Tuning"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "29",
@@ -481,7 +789,18 @@
         "sol-high",
         "neon-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Playwright",
+        "Cypress",
+        "Responsive Layout",
+        "Form Validation"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ตรวจโครงสร้างและสไตล์ HTML/CSS แล้วเทียบกับภาพหน้าจอได้"
+      ]
     },
     {
       "id": "30",
@@ -493,7 +812,18 @@
         "sol-medium",
         "neon-medium"
       ],
-      "pick": "neon-medium"
+      "pick": "neon-medium",
+      "tags": [
+        "BigQuery",
+        "GA4 / GSC",
+        "OAuth2 Flow",
+        "Webhook Ingestion"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ได้ราว 78% ใน AutomationBench และรับไฟล์ได้หลายชนิด Opus 5.6 Medium ได้ 82% ในราคาต่ำกว่า ให้เทียบถ้าข้อมูลเป็นข้อความล้วน"
+      ]
     },
     {
       "id": "31",
@@ -505,7 +835,18 @@
         "luna-low",
         "helium-low"
       ],
-      "pick": "luna-low"
+      "pick": "luna-low",
+      "tags": [
+        "WordPress REST API",
+        "Ghost CMS",
+        "Shopify Blog",
+        "Auto Tags"
+      ],
+      "notes": [
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+      ]
     },
     {
       "id": "32",
@@ -517,7 +858,18 @@
         "terra-low",
         "helium-low"
       ],
-      "pick": "terra-low"
+      "pick": "terra-low",
+      "tags": [
+        "Broken Links",
+        "OpenGraph",
+        "Core Web Vitals",
+        "Schema Org"
+      ],
+      "notes": [
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+      ]
     },
     {
       "id": "33",
@@ -529,7 +881,18 @@
         "luna-low",
         "helium-low"
       ],
-      "pick": "luna-low"
+      "pick": "luna-low",
+      "tags": [
+        "Queue Workers",
+        "Daily Digest",
+        "Bulk CSV Parsing",
+        "Heartbeat"
+      ],
+      "notes": [
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
+        "เหมาะถ้าระบบอยู่บน Google Cloud อยู่แล้ว ให้เทียบต้นทุนกับ Luna ก่อนรันชุดใหญ่"
+      ]
     },
     {
       "id": "34",
@@ -541,7 +904,18 @@
         "sol-low",
         "helium-low"
       ],
-      "pick": "sol-low"
+      "pick": "sol-low",
+      "tags": [
+        "Auto FAQ",
+        "Ticket Triage",
+        "Order Status",
+        "Zendesk/Line OA"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "35",
@@ -553,7 +927,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "RAG",
+        "Citations",
+        "Vector Search",
+        "Slack / LINE"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "36",
@@ -565,7 +950,18 @@
         "sol-high",
         "helium-medium"
       ],
-      "pick": "sol-high"
+      "pick": "sol-high",
+      "tags": [
+        "GitHub Actions",
+        "Docker",
+        "Terraform",
+        "Kubernetes"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "37",
@@ -577,7 +973,18 @@
         "astra-high",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "Log Triage",
+        "Root Cause",
+        "Runbook",
+        "Postmortem"
+      ],
+      "notes": [
+        "คะแนน Terminal-Bench สูงสุดในแถวนี้ และต้นทุนใกล้เคียง Astra High",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "38",
@@ -589,7 +996,18 @@
         "astra-xhigh",
         "neon-high"
       ],
-      "pick": "astra-xhigh"
+      "pick": "astra-xhigh",
+      "tags": [
+        "OWASP",
+        "Threat Model",
+        "Pentest Report",
+        "Hardening"
+      ],
+      "notes": [
+        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ได้ แต่คำขอที่เข้าข่ายเจาะระบบอาจถูกบล็อกหรือส่งต่อไปรุ่นก่อนหน้า",
+        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ไข พร้อมให้คนตรวจผลก่อนนำไปใช้",
+        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ไข พร้อมให้คนตรวจผลก่อนนำไปใช้"
+      ]
     },
     {
       "id": "39",
@@ -601,7 +1019,18 @@
         "sol-high",
         "helium-medium"
       ],
-      "pick": "sol-high"
+      "pick": "sol-high",
+      "tags": [
+        "Dependabot",
+        "CVE Patch",
+        "Secret Scan",
+        "Lockfile"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "สแกน lockfile และ log ของ CI ก้อนใหญ่ได้ในครั้งเดียว"
+      ]
     },
     {
       "id": "40",
@@ -613,7 +1042,18 @@
         "astra-high",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "Whitepaper 10+ ฉบับ",
+        "1M Context",
+        "สรุปวิจัยตลาด",
+        "Dossier"
+      ],
+      "notes": [
+        "ความรู้แม่นที่สุดในแถวนี้ (ตอบถูก 75%) ถ้ากลัวการเดาให้ใช้ Neon High ตรวจซ้ำ",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "41",
@@ -625,7 +1065,18 @@
         "astra-high",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "สัญญาจ้าง",
+        "NDA",
+        "Terms of Service",
+        "PDPA / GDPR"
+      ],
+      "notes": [
+        "Anthropic รายงานคะแนนงานกฎหมาย Harvey LAB 2.0 นำ Astra และ Neon เป็นผลที่ผู้พัฒนาเผยแพร่เอง ให้นักกฎหมายตรวจก่อนใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "42",
@@ -637,7 +1088,18 @@
         "astra-high",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "P&L Model",
+        "CAC / LTV",
+        "Cohort Retention",
+        "Bull/Bear Case"
+      ],
+      "notes": [
+        "คะแนนรวมสูงสุดในแถวนี้และถูกกว่าอีกสองรุ่น ให้ตรวจสูตรและสมมติฐานทุกครั้ง",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "43",
@@ -649,7 +1111,18 @@
         "astra-xhigh",
         "neon-high"
       ],
-      "pick": "opus56-high"
+      "pick": "opus56-high",
+      "tags": [
+        "Excel / Sheets",
+        "Pivot",
+        "pandas",
+        "What-if"
+      ],
+      "notes": [
+        "คะแนนรวมสูงสุดในแถวนี้และถูกกว่าอีกสองรุ่น ให้ตรวจสูตรและผลรวมกับข้อมูลต้นทาง",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
+        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+      ]
     },
     {
       "id": "44",
@@ -661,7 +1134,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "sol-medium"
+      "pick": "sol-medium",
+      "tags": [
+        "Looker Studio",
+        "Metabase",
+        "GA4",
+        "Scheduled Report"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ต่อ Looker Studio, BigQuery และ GA4 ได้ในค่ายเดียวกัน"
+      ]
     },
     {
       "id": "45",
@@ -673,7 +1157,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "DOCX / PPTX",
+        "SOP",
+        "Proposal Email",
+        "Executive Memo"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+      ]
     },
     {
       "id": "46",
@@ -685,7 +1180,18 @@
         "sol-low",
         "helium-medium"
       ],
-      "pick": "helium-medium"
+      "pick": "helium-medium",
+      "tags": [
+        "Audio Input",
+        "Action Items",
+        "Minutes",
+        "Follow-up"
+      ],
+      "notes": [
+        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ",
+        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ",
+        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ"
+      ]
     },
     {
       "id": "47",
@@ -697,7 +1203,18 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "TH / EN",
+        "Glossary",
+        "Tone of Voice",
+        "UI Strings"
+      ],
+      "notes": [
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "แปลเอกสารยาวได้ในครั้งเดียวด้วยบริบท 1M ควรตรวจคำศัพท์เฉพาะทางด้วย glossary"
+      ]
     },
     {
       "id": "48",
@@ -709,7 +1226,852 @@
         "sol-medium",
         "helium-medium"
       ],
-      "pick": "opus56-medium"
+      "pick": "opus56-medium",
+      "tags": [
+        "Handbook",
+        "SOP",
+        "FAQ",
+        "Training Quiz"
+      ],
+      "notes": [
+        "จัดความรู้กระจัดกระจายให้เป็นคู่มือที่อ่านง่าย เขียนแบบเอาเรื่องสำคัญขึ้นก่อน",
+        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
+        "ดึงความรู้จาก Drive และวิดีโออบรมเดิมมาสรุปได้ เพราะรับวิดีโอและเสียงได้ตรง"
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "opus56-low",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "level": "low",
+      "featured": true,
+      "index": 58.7071304407288,
+      "cost": 1.4431539012653907,
+      "minutes": 4.230125430151242,
+      "ttft_s": 8.26724863370526,
+      "output_tokens_per_s": 121.87254424579,
+      "answer": 20849.954525252524,
+      "reasoning": 10082.214393828393,
+      "tokens": 30932.16891908092,
+      "aa_slug": "claude-opus-5-6-low"
+    },
+    {
+      "id": "opus56-medium",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "level": "medium",
+      "featured": true,
+      "index": 58.9123694324357,
+      "cost": 1.6224370061720166,
+      "minutes": 4.56760352104961,
+      "ttft_s": 9.50492901167061,
+      "output_tokens_per_s": 125.619015028323,
+      "answer": 22694.389676134975,
+      "reasoning": 11732.281645114148,
+      "tokens": 34426.67132124912,
+      "aa_slug": "claude-opus-5-6-medium"
+    },
+    {
+      "id": "opus56-high",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "level": "high",
+      "featured": true,
+      "index": 61.2017898455013,
+      "cost": 2.198452817470491,
+      "minutes": 5.772969895230245,
+      "ttft_s": 14.9306996807709,
+      "output_tokens_per_s": 129.349358106508,
+      "answer": 27874.47904041514,
+      "reasoning": 16929.31797855848,
+      "tokens": 44803.79701897362,
+      "aa_slug": "claude-opus-5-6-high"
+    },
+    {
+      "id": "opus56-xhigh",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "level": "xhigh",
+      "featured": false,
+      "index": 61.9853089762242,
+      "cost": 3.4770609930777407,
+      "minutes": 8.745187894166577,
+      "ttft_s": 24.0683399813931,
+      "output_tokens_per_s": 129.989127241358,
+      "answer": 37881.6913561494,
+      "reasoning": 30325.069159314757,
+      "tokens": 68206.76051546415,
+      "aa_slug": "claude-opus-5-6-xhigh"
+    },
+    {
+      "id": "opus56-max",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "level": "max",
+      "featured": true,
+      "index": 64.8220829086377,
+      "cost": 11.557824559869363,
+      "minutes": 26.03634987011349,
+      "ttft_s": 131.60640891143,
+      "output_tokens_per_s": 127.639002025956,
+      "answer": 83783.02492409997,
+      "reasoning": 115612.19790509492,
+      "tokens": 199395.22282919488,
+      "aa_slug": "claude-opus-5-6"
+    },
+    {
+      "id": "sonnet56-low",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "level": "low",
+      "featured": true,
+      "index": 45.9235210984581,
+      "cost": 0.5561813470750244,
+      "minutes": 2.6254441488703506,
+      "ttft_s": 6.45947277118287,
+      "output_tokens_per_s": 156.292346591039,
+      "answer": 15531.917995482298,
+      "reasoning": 9088.291616757317,
+      "tokens": 24620.209612239614,
+      "aa_slug": "claude-sonnet-5-6-low"
+    },
+    {
+      "id": "sonnet56-medium",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "level": "medium",
+      "featured": true,
+      "index": 49.0657375386896,
+      "cost": 0.7409643101756117,
+      "minutes": 3.417265814106702,
+      "ttft_s": 8.65229159644444,
+      "output_tokens_per_s": 156.358312305779,
+      "answer": 19036.786685573687,
+      "reasoning": 13022.288238063788,
+      "tokens": 32059.074923637476,
+      "aa_slug": "claude-sonnet-5-6-medium"
+    },
+    {
+      "id": "sonnet56-high",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "level": "high",
+      "featured": true,
+      "index": 54.2498241094267,
+      "cost": 1.4245657091622699,
+      "minutes": 5.834130296965606,
+      "ttft_s": 16.4117487740816,
+      "output_tokens_per_s": 162.070763946525,
+      "answer": 29138.736756549006,
+      "reasoning": 27593.780495017945,
+      "tokens": 56732.517251566955,
+      "aa_slug": "claude-sonnet-5-6-high"
+    },
+    {
+      "id": "sonnet56-xhigh",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "level": "xhigh",
+      "featured": false,
+      "index": 57.3980468690018,
+      "cost": 2.829016964280915,
+      "minutes": 10.17057095188272,
+      "ttft_s": 39.7859541024653,
+      "output_tokens_per_s": 164.192270159233,
+      "answer": 43994.06268349983,
+      "reasoning": 56201.68532081068,
+      "tokens": 100195.7480043105,
+      "aa_slug": "claude-sonnet-5-6-xhigh"
+    },
+    {
+      "id": "sonnet56-max",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "level": "max",
+      "featured": false,
+      "index": 59.1400012794192,
+      "cost": 7.886194832494178,
+      "minutes": 21.74846801861648,
+      "ttft_s": 132.677170803419,
+      "output_tokens_per_s": 169.435768298979,
+      "answer": 83081.70602606836,
+      "reasoning": 138016.39725753505,
+      "tokens": 221098.1032836034,
+      "aa_slug": "claude-sonnet-5-6"
+    },
+    {
+      "id": "haiku55-low",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "level": "low",
+      "featured": true,
+      "index": 17.1695616775473,
+      "cost": 0.18442353256215013,
+      "minutes": 2.9129715224316017,
+      "ttft_s": 4.72743611971565,
+      "output_tokens_per_s": 227.861223176027,
+      "answer": 17220.495673100973,
+      "reasoning": 22604.699577590927,
+      "tokens": 39825.195250691904,
+      "aa_slug": "claude-haiku-5-5-low"
+    },
+    {
+      "id": "haiku55-medium",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "level": "medium",
+      "featured": false,
+      "index": 22.1049688065803,
+      "cost": 0.46256959898253514,
+      "minutes": 5.112411789335579,
+      "ttft_s": 9.55455639047274,
+      "output_tokens_per_s": 228.83192711481,
+      "answer": 27219.013228077478,
+      "reasoning": 42973.9692894106,
+      "tokens": 70192.98251748807,
+      "aa_slug": "claude-haiku-5-5-medium"
+    },
+    {
+      "id": "haiku55-high",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "level": "high",
+      "featured": true,
+      "index": 26.2634377735964,
+      "cost": 0.8364541133045714,
+      "minutes": 7.939063423142125,
+      "ttft_s": 18.4075108241896,
+      "output_tokens_per_s": 229.72494961545,
+      "answer": 38304.346057625706,
+      "reasoning": 71123.71063488549,
+      "tokens": 109428.05669251119,
+      "aa_slug": "claude-haiku-5-5-high"
+    },
+    {
+      "id": "haiku55-xhigh",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "level": "xhigh",
+      "featured": false,
+      "index": 31.206458614232,
+      "cost": 1.3288692979632148,
+      "minutes": 11.280326073148796,
+      "ttft_s": 44.668491813641,
+      "output_tokens_per_s": 242.441719092027,
+      "answer": 48814.36931762867,
+      "reasoning": 115274.92938793983,
+      "tokens": 164089.2987055685,
+      "aa_slug": "claude-haiku-5-5-xhigh"
+    },
+    {
+      "id": "haiku55-max",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "level": "max",
+      "featured": false,
+      "index": 34.0514162343535,
+      "cost": 2.2806311846579312,
+      "minutes": 18.24867233126731,
+      "ttft_s": 173.510339454904,
+      "output_tokens_per_s": 256.978706085096,
+      "answer": 69231.34429074073,
+      "reasoning": 212139.8679168572,
+      "tokens": 281371.2122075979,
+      "aa_slug": "claude-haiku-5-5"
+    },
+    {
+      "id": "fable-low",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "level": "low",
+      "featured": false,
+      "index": 50.6421645700685,
+      "cost": 3.740068716829696,
+      "minutes": 7.008291089206939,
+      "ttft_s": 10.4581011364386,
+      "output_tokens_per_s": 108.867385528216,
+      "answer": 25493.60051810042,
+      "reasoning": 20284.859156058756,
+      "tokens": 45778.459674159174,
+      "aa_slug": "claude-fable-5-2-low"
+    },
+    {
+      "id": "fable-medium",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "level": "medium",
+      "featured": false,
+      "index": 53.5376399869308,
+      "cost": 4.611611158657207,
+      "minutes": 8.66719262751779,
+      "ttft_s": 11.7803568559694,
+      "output_tokens_per_s": 105.872505880838,
+      "answer": 29747.074194118843,
+      "reasoning": 25309.96995151515,
+      "tokens": 55057.04414563399,
+      "aa_slug": "claude-fable-5-2-medium"
+    },
+    {
+      "id": "fable-high",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "level": "high",
+      "featured": true,
+      "index": 58.0533971742478,
+      "cost": 11.003059116911079,
+      "minutes": 18.796253860754007,
+      "ttft_s": 23.1635117794235,
+      "output_tokens_per_s": 107.842554748367,
+      "answer": 52618.174694246496,
+      "reasoning": 69003.9874683076,
+      "tokens": 121622.1621625541,
+      "aa_slug": "claude-fable-5-2-high"
+    },
+    {
+      "id": "fable-xhigh",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "level": "xhigh",
+      "featured": false,
+      "index": 58.9850085111108,
+      "cost": 18.259961335094822,
+      "minutes": 30.172863225080345,
+      "ttft_s": 59.7079818320509,
+      "output_tokens_per_s": 109.647901037162,
+      "answer": 74278.7331320846,
+      "reasoning": 124224.73412260148,
+      "tokens": 198503.46725468608,
+      "aa_slug": "claude-fable-5-2-xhigh"
+    },
+    {
+      "id": "fable-max",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "level": "max",
+      "featured": true,
+      "index": 61.6210085199667,
+      "cost": 32.62961090672733,
+      "minutes": 51.007193364323776,
+      "ttft_s": 243.66510035389,
+      "output_tokens_per_s": 108.956000704244,
+      "answer": 109449.31977748733,
+      "reasoning": 224003.0679899989,
+      "tokens": 333452.3877674862,
+      "aa_slug": "claude-fable-5-2"
+    },
+    {
+      "id": "astra-low",
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "level": "low",
+      "featured": true,
+      "index": 38.6282534911332,
+      "cost": 0.4077149403594932,
+      "minutes": 1.2388777799967052,
+      "ttft_s": 2.15316763336834,
+      "output_tokens_per_s": 52.7755616487995,
+      "answer": 3686.1965737447736,
+      "reasoning": 236.75166546786545,
+      "tokens": 3922.9482392126392,
+      "aa_slug": "gpt-6-3-astra-low"
+    },
+    {
+      "id": "astra-medium",
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "level": "medium",
+      "featured": true,
+      "index": 53.6787721354343,
+      "cost": 1.2046366794000396,
+      "minutes": 3.0130385116474874,
+      "ttft_s": 3.06857290225734,
+      "output_tokens_per_s": 54.4574947458958,
+      "answer": 8523.190226815777,
+      "reasoning": 1321.761508217708,
+      "tokens": 9844.951735033486,
+      "aa_slug": "gpt-6-3-astra-medium"
+    },
+    {
+      "id": "astra-high",
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "level": "high",
+      "featured": true,
+      "index": 57.6399601431962,
+      "cost": 2.391622841671564,
+      "minutes": 5.168046964747785,
+      "ttft_s": 13.6025581486147,
+      "output_tokens_per_s": 55.0213834645401,
+      "answer": 13208.883476947125,
+      "reasoning": 3852.3021516613017,
+      "tokens": 17061.185628608426,
+      "aa_slug": "gpt-6-3-astra-high"
+    },
+    {
+      "id": "astra-xhigh",
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "level": "xhigh",
+      "featured": true,
+      "index": 58.9294033955331,
+      "cost": 3.366666878696268,
+      "minutes": 7.642539457505293,
+      "ttft_s": 46.9016634361297,
+      "output_tokens_per_s": 52.1904855724542,
+      "answer": 16502.50261217301,
+      "reasoning": 7429.568105457507,
+      "tokens": 23932.07071763052,
+      "aa_slug": "gpt-6-3-astra-xhigh"
+    },
+    {
+      "id": "astra-max",
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "level": "max",
+      "featured": true,
+      "index": 61.4582919833131,
+      "cost": 8.064724848786053,
+      "minutes": 16.52849635433014,
+      "ttft_s": 167.528413675017,
+      "output_tokens_per_s": 53.0251118361437,
+      "answer": 26117.217941922896,
+      "reasoning": 26468.304118376065,
+      "tokens": 52585.52206029896,
+      "aa_slug": "gpt-6-3-astra"
+    },
+    {
+      "id": "sol-low",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "level": "low",
+      "featured": true,
+      "index": 35.9125644548588,
+      "cost": 0.22011754333939446,
+      "minutes": 2.0803454357142757,
+      "ttft_s": 1.73556875750247,
+      "output_tokens_per_s": 64.8273031796819,
+      "answer": 6381.205364607615,
+      "reasoning": 1710.5856921633922,
+      "tokens": 8091.791056771007,
+      "aa_slug": "gpt-6-2-sol-low"
+    },
+    {
+      "id": "sol-medium",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "level": "medium",
+      "featured": true,
+      "index": 47.8942122420326,
+      "cost": 0.47363610343910506,
+      "minutes": 4.156983507745356,
+      "ttft_s": 2.95245963876454,
+      "output_tokens_per_s": 67.4000613513479,
+      "answer": 11868.32557842528,
+      "reasoning": 4942.531029089429,
+      "tokens": 16810.85660751471,
+      "aa_slug": "gpt-6-2-sol-medium"
+    },
+    {
+      "id": "sol-high",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "level": "high",
+      "featured": true,
+      "index": 51.0594778465979,
+      "cost": 0.6483269773873895,
+      "minutes": 5.877983207704665,
+      "ttft_s": 12.0329407256726,
+      "output_tokens_per_s": 67.650833237196,
+      "answer": 15180.325854099605,
+      "reasoning": 8678.701851228401,
+      "tokens": 23859.027705328008,
+      "aa_slug": "gpt-6-2-sol-high"
+    },
+    {
+      "id": "sol-xhigh",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "level": "xhigh",
+      "featured": false,
+      "index": 51.7941421673906,
+      "cost": 0.7326194437725491,
+      "minutes": 6.844280251789622,
+      "ttft_s": 40.732983866417,
+      "output_tokens_per_s": 67.8817304234804,
+      "answer": 16510.55909062604,
+      "reasoning": 11365.536129057979,
+      "tokens": 27876.09521968402,
+      "aa_slug": "gpt-6-2-sol-xhigh"
+    },
+    {
+      "id": "sol-max",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "level": "max",
+      "featured": true,
+      "index": 53.8089402758824,
+      "cost": 1.142096342383229,
+      "minutes": 11.506628283244607,
+      "ttft_s": 94.8114752024772,
+      "output_tokens_per_s": 65.7276106864079,
+      "answer": 21858.851424283122,
+      "reasoning": 23519.33962257557,
+      "tokens": 45378.191046858694,
+      "aa_slug": "gpt-6-2-sol"
+    },
+    {
+      "id": "terra-low",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "level": "low",
+      "featured": true,
+      "index": 25.0242179884643,
+      "cost": 0.07827097824045087,
+      "minutes": 1.576997885949974,
+      "ttft_s": 3.71492690954962,
+      "output_tokens_per_s": 58.92560271047,
+      "answer": 4380.2455217634215,
+      "reasoning": 1195.2875324009324,
+      "tokens": 5575.533054164354,
+      "aa_slug": "gpt-6-1-terra-low"
+    },
+    {
+      "id": "terra-medium",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "level": "medium",
+      "featured": true,
+      "index": 33.6983098706993,
+      "cost": 0.20366863960818793,
+      "minutes": 3.7608090689329363,
+      "ttft_s": 5.3673373021245,
+      "output_tokens_per_s": 60.8132381950668,
+      "answer": 8788.052162567063,
+      "reasoning": 4934.3665003441,
+      "tokens": 13722.418662911163,
+      "aa_slug": "gpt-6-1-terra-medium"
+    },
+    {
+      "id": "terra-high",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "level": "high",
+      "featured": false,
+      "index": 37.9312786790921,
+      "cost": 0.31206547309018495,
+      "minutes": 5.60582004294671,
+      "ttft_s": 12.5394946656072,
+      "output_tokens_per_s": 60.8805696628886,
+      "answer": 11604.541152645503,
+      "reasoning": 8872.589905888555,
+      "tokens": 20477.131058534058,
+      "aa_slug": "gpt-6-1-terra-high"
+    },
+    {
+      "id": "terra-xhigh",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "level": "xhigh",
+      "featured": false,
+      "index": 41.0686596540158,
+      "cost": 0.459187080196894,
+      "minutes": 8.310135790122883,
+      "ttft_s": 39.5068633147382,
+      "output_tokens_per_s": 60.6032047638356,
+      "answer": 14824.871772803122,
+      "reasoning": 15392.379881442634,
+      "tokens": 30217.251654245756,
+      "aa_slug": "gpt-6-1-terra-xhigh"
+    },
+    {
+      "id": "terra-max",
+      "name": "GPT-6.1 Terra",
+      "provider": "openai",
+      "level": "max",
+      "featured": true,
+      "index": 46.9858536044553,
+      "cost": 1.0823609654084305,
+      "minutes": 17.28535559899109,
+      "ttft_s": 160.236050508413,
+      "output_tokens_per_s": 64.0274629479874,
+      "answer": 24833.16481168461,
+      "reasoning": 41571.0830977467,
+      "tokens": 66404.24790943132,
+      "aa_slug": "gpt-6-1-terra"
+    },
+    {
+      "id": "luna-low",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "level": "low",
+      "featured": true,
+      "index": 8.92492523894711,
+      "cost": 0.00483402428209745,
+      "minutes": 0.5058036083689603,
+      "ttft_s": 1.85016915077871,
+      "output_tokens_per_s": 116.479415823493,
+      "answer": 2917.201673951974,
+      "reasoning": 617.7408555019056,
+      "tokens": 3534.9425294538796,
+      "aa_slug": "gpt-6-luna-low"
+    },
+    {
+      "id": "luna-medium",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "level": "medium",
+      "featured": true,
+      "index": 16.2768997184439,
+      "cost": 0.052368066757022366,
+      "minutes": 3.049718651434864,
+      "ttft_s": 4.6400643169761,
+      "output_tokens_per_s": 128.689132457052,
+      "answer": 10591.75696290746,
+      "reasoning": 12956.181886567138,
+      "tokens": 23547.938849474598,
+      "aa_slug": "gpt-6-luna-medium"
+    },
+    {
+      "id": "luna-high",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "level": "high",
+      "featured": false,
+      "index": 18.7714935364878,
+      "cost": 0.10592468312255197,
+      "minutes": 5.15151193318826,
+      "ttft_s": 9.41231234933804,
+      "output_tokens_per_s": 131.642138347349,
+      "answer": 14728.478535027934,
+      "reasoning": 25960.88426137936,
+      "tokens": 40689.362796407295,
+      "aa_slug": "gpt-6-luna-high"
+    },
+    {
+      "id": "luna-xhigh",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "level": "xhigh",
+      "featured": false,
+      "index": 20.5705904258077,
+      "cost": 0.16002329633276635,
+      "minutes": 6.6538544952222765,
+      "ttft_s": 16.1659346652343,
+      "output_tokens_per_s": 132.012881389273,
+      "answer": 17299.070162193362,
+      "reasoning": 35404.60009336219,
+      "tokens": 52703.67025555555,
+      "aa_slug": "gpt-6-luna-xhigh"
+    },
+    {
+      "id": "luna-max",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "level": "max",
+      "featured": false,
+      "index": 24.3862418614957,
+      "cost": 0.26957120690112585,
+      "minutes": 10.499507479969822,
+      "ttft_s": 60.8595443268216,
+      "output_tokens_per_s": 142.034614530757,
+      "answer": 22810.997001221003,
+      "reasoning": 66666.61285959781,
+      "tokens": 89477.6098608188,
+      "aa_slug": "gpt-6-luna"
+    },
+    {
+      "id": "helium-minimal",
+      "name": "Gemini Helium",
+      "provider": "google",
+      "level": "minimal",
+      "featured": false,
+      "index": 20.878648602724,
+      "cost": 0.14992334719473382,
+      "minutes": 0.8666964854606124,
+      "ttft_s": 2.92941102846144,
+      "output_tokens_per_s": 208.416264952969,
+      "answer": 8118.422888222889,
+      "reasoning": 2719.595772631073,
+      "tokens": 10838.018660853963,
+      "aa_slug": "gemini-helium-minimal"
+    },
+    {
+      "id": "helium-low",
+      "name": "Gemini Helium",
+      "provider": "google",
+      "level": "low",
+      "featured": true,
+      "index": 25.1091515509855,
+      "cost": 0.2093064343202253,
+      "minutes": 1.0845033641170514,
+      "ttft_s": 3.39813865795418,
+      "output_tokens_per_s": 213.865345421651,
+      "answer": 10133.12470026455,
+      "reasoning": 3783.136494405595,
+      "tokens": 13916.261194670145,
+      "aa_slug": "gemini-helium-low"
+    },
+    {
+      "id": "helium-medium",
+      "name": "Gemini Helium",
+      "provider": "google",
+      "level": "medium",
+      "featured": true,
+      "index": 39.9245351842949,
+      "cost": 0.9090321491124984,
+      "minutes": 3.2586795590068065,
+      "ttft_s": 7.46176628471055,
+      "output_tokens_per_s": 226.454649271256,
+      "answer": 29361.147774540274,
+      "reasoning": 14915.440422797572,
+      "tokens": 44276.58819733784,
+      "aa_slug": "gemini-helium-medium"
+    },
+    {
+      "id": "helium-high",
+      "name": "Gemini Helium",
+      "provider": "google",
+      "level": "high",
+      "featured": true,
+      "index": 49.8110294411515,
+      "cost": 2.280243190094752,
+      "minutes": 6.805173497974471,
+      "ttft_s": 15.5855484280357,
+      "output_tokens_per_s": 237.533866216361,
+      "answer": 58886.65022546527,
+      "reasoning": 38100.90004935435,
+      "tokens": 96987.55027481963,
+      "aa_slug": "gemini-helium-high"
+    },
+    {
+      "id": "helium-xhigh",
+      "name": "Gemini Helium",
+      "provider": "google",
+      "level": "xhigh",
+      "featured": false,
+      "index": 54.7610961734445,
+      "cost": 3.7997387860125786,
+      "minutes": 11.765338083862487,
+      "ttft_s": 25.8536282603602,
+      "output_tokens_per_s": 234.906916186248,
+      "answer": 84165.71286975617,
+      "reasoning": 81659.84436036926,
+      "tokens": 165825.5572301254,
+      "aa_slug": "gemini-helium"
+    },
+    {
+      "id": "neon-low",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "level": "low",
+      "featured": false,
+      "index": 38.7964784032115,
+      "cost": 1.0164353217586686,
+      "minutes": 3.449358720175208,
+      "ttft_s": 13.7572164334844,
+      "output_tokens_per_s": 123.765534480083,
+      "answer": 16071.170087597588,
+      "reasoning": 9543.5334493636,
+      "tokens": 25614.703536961188,
+      "aa_slug": "gemini-4-neon-low"
+    },
+    {
+      "id": "neon-medium",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "level": "medium",
+      "featured": true,
+      "index": 50.5078511325897,
+      "cost": 2.1792960661412897,
+      "minutes": 7.309881551199596,
+      "ttft_s": 20.8786111341424,
+      "output_tokens_per_s": 130.030918231561,
+      "answer": 32279.47063161283,
+      "reasoning": 24751.165984373038,
+      "tokens": 57030.636615985866,
+      "aa_slug": "gemini-4-neon-medium"
+    },
+    {
+      "id": "neon-high",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "level": "high",
+      "featured": true,
+      "index": 56.8318463351923,
+      "cost": 4.38868099517253,
+      "minutes": 13.21719324078807,
+      "ttft_s": 27.2818427007273,
+      "output_tokens_per_s": 129.664721865742,
+      "answer": 55238.6210486125,
+      "reasoning": 47589.60007614052,
+      "tokens": 102828.22112475302,
+      "aa_slug": "gemini-4-neon-high"
+    },
+    {
+      "id": "neon-xhigh",
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "level": "xhigh",
+      "featured": true,
+      "index": 59.1047350754494,
+      "cost": 7.520994304010371,
+      "minutes": 19.93811484496343,
+      "ttft_s": 57.5169742586335,
+      "output_tokens_per_s": 132.001489966887,
+      "answer": 76709.20704337329,
+      "reasoning": 81202.44495659156,
+      "tokens": 157911.65199996484,
+      "aa_slug": "gemini-4-neon"
+    },
+    {
+      "id": "carbon-low",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "level": "low",
+      "featured": false,
+      "index": 50.217171956498,
+      "cost": 8.010827956072456,
+      "minutes": 19.1290335804027,
+      "ttft_s": 7.35240490575903,
+      "output_tokens_per_s": 79.864706591062,
+      "answer": 66071.24778625634,
+      "reasoning": 25592.831469909717,
+      "tokens": 91664.07925616606,
+      "aa_slug": "gemini-4-carbon-low"
+    },
+    {
+      "id": "carbon-medium",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "level": "medium",
+      "featured": false,
+      "index": 53.3946535244072,
+      "cost": 7.526251186771976,
+      "minutes": 20.430923490672438,
+      "ttft_s": 26.9490503978663,
+      "output_tokens_per_s": 93.5005997262451,
+      "answer": 56729.29640902061,
+      "reasoning": 57888.9195513135,
+      "tokens": 114618.21596033411,
+      "aa_slug": "gemini-4-carbon-medium"
+    },
+    {
+      "id": "carbon-high",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "level": "high",
+      "featured": true,
+      "index": 55.1224907887534,
+      "cost": 8.799811008672666,
+      "minutes": 23.710203397397716,
+      "ttft_s": 65.7499723494779,
+      "output_tokens_per_s": 94.0127578602712,
+      "answer": 61401.58852223703,
+      "reasoning": 72342.10812680284,
+      "tokens": 133743.69664903986,
+      "aa_slug": "gemini-4-carbon"
     }
   ]
 }
