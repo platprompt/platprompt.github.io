@@ -216,7 +216,7 @@ const edition = document.getElementById('edition');
 const brief = document.getElementById('brief');
 const plot = document.getElementById('plot');
 const params = new URLSearchParams(location.search);
-edition.value = params.get('articles') === 'en' ? 'en' : 'th';
+edition.value = ['en','th'].includes(params.get('articles')) ? params.get('articles') : document.documentElement.lang;
 brief.value = ['A','B','C','D'].includes(params.get('topic')) ? params.get('topic') : 'all';
 
 function draw() {
@@ -319,6 +319,23 @@ async function showDrafts() {
       const fragments = data[chosenBrief][name];
       // The local report extracts contain only text, headings, lists and tables.
       copy.innerHTML = part === 'full' ? fragments.join('') : fragments[Number(part)];
+      // The English SEO drafts cite a Thai word to demonstrate how to count characters.
+      if (lang === 'en' && chosenBrief === 'A') {
+        const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+        const quotes = [];
+        while (walker.nextNode()) {
+          if (/[ก-๙]/.test(walker.currentNode.data)) quotes.push(walker.currentNode);
+        }
+        for (const node of quotes) {
+          node.replaceWith(...node.data.split(/([ก-๙]+)/).map((text, i) => {
+            if (i % 2 === 0) return text;
+            const quote = document.createElement('span');
+            quote.lang = 'th';
+            quote.textContent = text;
+            return quote;
+          }));
+        }
+      }
       article.append(heading, copy);
       drafts.append(article);
     }
@@ -373,6 +390,12 @@ otherModel.addEventListener('change', () => {
   saveReader();
 });
 document.addEventListener('platprompt:language', () => {
+  edition.value = shelfLanguage.value = document.documentElement.lang;
+  const url = new URL(location.href);
+  url.searchParams.delete('articles');
+  history.replaceState(null, '', url);
+  draw();
+  filterShelf();
   readerOptions();
   showDrafts();
 });
@@ -381,6 +404,7 @@ showDrafts();
 
 // Filter the static index independently from the two excerpts in the reader.
 const shelfLanguage = document.querySelector('#shelf-lang');
+shelfLanguage.value = edition.value;
 const shelfTopic = document.querySelector('#shelf-topic');
 const shelfModel = document.querySelector('#shelf-model');
 function filterShelf() {

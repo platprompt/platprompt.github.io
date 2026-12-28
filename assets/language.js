@@ -1,4 +1,9 @@
 const thaiCopy = {
+  "Build a flower shop with same-day delivery.": "สร้างเว็บร้านดอกไม้ที่จัดส่งได้ภายในวันเดียว",
+  "Photo credits": "เครดิตภาพ",
+  "Language": "ภาษา",
+  "JabJor · Windows": "JabJor · สำหรับ Windows",
+  "PlatPrompt Research": "งานวิจัยของ PlatPrompt",
   "JabJor - Screen capture for Windows | PlatPrompt": "JabJor - โปรแกรมจับภาพหน้าจอ Windows | PlatPrompt",
   "Explore JabJor for Windows →": "รู้จัก JabJor สำหรับ Windows →",
   "Capture a whole web page, mark up a screenshot or record your screen with sound on Windows.": "จับภาพเว็บทั้งหน้า เขียนกำกับบนภาพ หรืออัดวิดีโอหน้าจอพร้อมเสียงบน Windows",
@@ -25,9 +30,9 @@ const thaiCopy = {
   "For everyday use. Install for your account without administrator rights. Search for JabJor Editor in the Start menu.": "เหมาะสำหรับใช้งานประจำ ติดตั้งเฉพาะบัญชีของคุณได้โดยไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ แล้วค้นหา JabJor Editor ในเมนู Start",
   "Portable ZIP": "แบบพกพา (ZIP)",
   "Use the same tools without installing them. Extract the ZIP to a folder before running JabJor.": "ใช้เครื่องมือได้ครบโดยไม่ต้องติดตั้ง แตกไฟล์ ZIP ลงในโฟลเดอร์ก่อนเปิด JabJor",
-  "Latest GitHub release ↗": "รุ่นล่าสุดบน GitHub ↗",
-  "Release notes and checksums ↗": "บันทึกประจำรุ่นและค่าตรวจสอบไฟล์ ↗",
-  "JabJor on GitHub ↗": "JabJor บน GitHub ↗",
+  "Latest GitHub release →": "รุ่นล่าสุดบน GitHub →",
+  "Release notes and checksums →": "บันทึกประจำรุ่นและค่าตรวจสอบไฟล์ →",
+  "JabJor on GitHub →": "JabJor บน GitHub →",
   "JabJor resources": "แหล่งข้อมูล JabJor",
   "Storefront": "ร้านค้า",
   "3D": "3D",
@@ -68,7 +73,7 @@ const thaiCopy = {
   "Use OpenWebX": "เริ่มใช้ OpenWebX",
   "Plain text prompts work without the plugin. For the full Web Studio workflow, choose the assistant you use.": "ใช้พรอมป์แบบข้อความได้ทันที หากต้องการใช้ Web Studio ให้เลือกผู้ช่วยที่คุณใช้งาน",
   "With Web Studio installed, paste this into Codex and adapt the brief. Use Create for an immersive 3D scene.": "เมื่อติดตั้ง Web Studio แล้ว วางตัวอย่างนี้ใน Codex แล้วปรับบรีฟตามต้องการ หากต้องการสร้างฉาก 3D ให้ใช้ Create",
-  "Open the plugin directory ↗": "เปิดโฟลเดอร์ปลั๊กอิน ↗",
+  "Open the plugin directory →": "เปิดโฟลเดอร์ปลั๊กอิน →",
   "Run these commands in your terminal to install the plugin.": "รันคำสั่งต่อไปนี้ในเทอร์มินัลเพื่อติดตั้งปลั๊กอิน",
   "Then send this brief in Claude Code.": "จากนั้นส่งบรีฟนี้ใน Claude Code",
   "All demos": "เดโมทั้งหมด",
@@ -104,12 +109,12 @@ const thaiCopy = {
   "Provider": "ผู้ให้บริการ",
   "All providers": "ทุกค่าย",
   "View data and benchmark sources": "ดูตัวเลขและแหล่งที่มาของผลทดสอบ",
-  "Task details and model notes (Thai)": "รายละเอียดงานและคำแนะนำรายโมเดล",
+  "Task details and model notes": "รายละเอียดงานและคำแนะนำรายโมเดล",
   "Search tasks or models": "ค้นหางานหรือโมเดล",
   "Recommended provider": "ค่ายที่แนะนำ",
   "All levels": "ทุกระดับ",
   "Reset filters": "ล้างตัวกรอง",
-  "Original Thai notes, tables and calculators from 23 December 2026. Prices, plans and model availability reflect that edition.": "คำอธิบาย ตาราง และเครื่องคำนวณจากรายงานต้นฉบับวันที่ 23 ธ.ค. 2569 ราคา แพ็กเกจ และรุ่นที่เปิดให้ใช้เป็นข้อมูล ณ วันนั้น",
+  "Notes, tables and calculators from 23 December 2026. Prices, plans and model availability reflect that edition.": "คำอธิบาย ตาราง และเครื่องคำนวณจากรายงานต้นฉบับวันที่ 23 ธ.ค. 2569 ราคา แพ็กเกจ และรุ่นที่เปิดให้ใช้เป็นข้อมูล ณ วันนั้น",
   "Model finder": "ช่วยเลือกโมเดล",
   "Cost per success": "ต้นทุนต่องานที่สำเร็จ",
   "Team trial": "ทดสอบกับทีม",
@@ -117,7 +122,7 @@ const thaiCopy = {
   "02 / Research": "02 / งานวิจัย",
   "Demo source files →": "ซอร์สโค้ดเดโม →",
   "All 32 drafts": "บทความทั้ง 32 ฉบับ",
-  "Four briefs, four models and two languages. Open any draft in full or compare it with a second model.": "เลือกอ่านบทความฉบับเต็มจาก 4 บรีฟ 4 โมเดล 2 ภาษา หรือเปิดเทียบกับอีกโมเดลได้ทันที",
+  "Each language has 16 drafts from four briefs and four models. Choose Both languages to browse all 32, or open a draft to compare two models.": "แต่ละภาษามี 16 ฉบับจาก 4 บรีฟและ 4 โมเดล เลือกทั้งสองภาษาเพื่อดูครบ 32 ฉบับ หรือเปิดบทความเพื่อเทียบสองโมเดล",
   "Both languages": "ทั้งสองภาษา",
   "All models": "ทุกโมเดล",
   "Compare two drafts ↓": "เทียบสองฉบับ ↓",
@@ -505,7 +510,7 @@ const thaiCopy = {
   "Group fitness": "คลาสออกกำลังกาย",
   "Home repairs": "บริการซ่อมบ้าน",
   "All work": "เดโมทั้งหมด",
-  "Read prompt": "อ่านพรอมป์",
+  "Read prompt": "อ่านพรอมป์ต้นฉบับภาษาอังกฤษ",
   "Try demo": "เปิดเดโม",
   "Start with the specification to design your own site. Change the brand, pages and features freely. No demo download is required. Choose original source files only to match the demo. Results vary by model and effort. We have not tested AI regeneration of all 80 sites.": "เริ่มจากสเปกเพื่อสร้างเว็บใหม่ เปลี่ยนแบรนด์ หน้าเว็บ และฟีเจอร์ได้อิสระโดยไม่ต้องดาวน์โหลดเดโม เลือกไฟล์ต้นฉบับเมื่อต้องการดีไซน์เดิม ผลลัพธ์ขึ้นกับโมเดลและระดับการคิด เรายังไม่ได้ทดสอบให้ AI สร้างซ้ำครบ 80 เว็บ",
   "Start from": "เริ่มจาก",
@@ -554,6 +559,7 @@ const thaiCopy = {
   "Explore seaside stays, pick travel dates, and try the reservation flow.": "สำรวจห้องพักริมทะเล เลือกวันเดินทาง แล้วลองจองห้อง"
 };
 (() => {
+  if (typeof reportCopy !== 'undefined') Object.assign(thaiCopy, reportCopy);
   const menu = document.querySelector('.languages');
   if (!menu) return;
   let lang = new URLSearchParams(location.search).get('lang');
@@ -565,18 +571,18 @@ const thaiCopy = {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (!node.parentElement.closest(dynamic + ',script,pre,.languages') && Object.hasOwn(thaiCopy, node.data.trim())) {
+    if (!node.parentElement.closest(dynamic + ',script,.prompt-content,.languages') && Object.hasOwn(thaiCopy, node.data.trim())) {
       originals.set(node, node.data);
     }
   }
   const altTexts = new Map(Array.from(document.querySelectorAll('img[alt]:not([alt=""])'), img => [img,img.alt]));
   for (const el of document.querySelectorAll('[aria-label]:not(.motion-toggle)')) {
-    labels.set(el, el.getAttribute('aria-label'));
+    labels.set(el, el.matches('.languages') ? 'Language' : el.getAttribute('aria-label'));
   }
   function translate(text) {
     if (lang !== 'th') return text;
     if (Object.hasOwn(thaiCopy, text)) return thaiCopy[text];
-    return text.replace(/^(\d+) projects?$/, '$1 โปรเจกต์').replace(/^Prompt for /,'พรอมป์ของ ');
+    return text.replace(/^(\d+) projects?$/, '$1 โปรเจกต์').replace(/^Prompt for /,'พรอมป์ของ ').replace(/^Project cover for /,'ภาพปกโปรเจกต์ ');
   }
   const title = document.title;
   function refresh(el) {
@@ -599,6 +605,7 @@ const thaiCopy = {
     document.title = translate(title);
     for (const [img,alt] of altTexts) img.alt = translate(alt);
     for (const [node, original] of originals) node.data=original.replace(original.trim(),translate(original.trim()));
+    for (const field of document.querySelectorAll('.report-body textarea[readonly]')) field.value = field.defaultValue;
     for (const [el, label] of labels) el.setAttribute('aria-label',translate(label));
     controls.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
     watched.forEach(refresh);

@@ -65,7 +65,7 @@ function initBenchmark(points, currentTask) {
     rows.forEach(p => {
       control.add(new Option(title(p),p.id));
       const tr = body.insertRow();
-      const link = cell('a', title(p)+' ↗');
+      const link = cell('a', title(p)+' →');
       link.href = 'https://artificialanalysis.ai/models/'+p.aa_slug;
       tr.insertCell().append(link);
       values(p).slice(1).forEach(v => tr.insertCell().textContent = v);

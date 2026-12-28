@@ -25,7 +25,7 @@ Content is constrained to 1240 CSS pixels. Work covers are paired at 3:2 on desk
 
 Use plain hyphens in titles and copy. Try demo opens a separate tab with an accessible label. OpenWebX previews and prompt text are served by the separate project site. Project pages prioritize the demo and use a native prompt disclosure with a direct text-file link. Type and industry filters are independent. Project links remain in the HTML so the gallery is browsable without scripting.
 
-The EN / ไทย switch sits beside navigation, above the links on smaller screens. Thai labels use normal tracking and generous line height. Navigation arrows point horizontally. The Vortex symbol uses concentric mint outlines and respects motion preferences.
+The EN / ไทย switch sits beside navigation, above the links on smaller screens. Thai labels use normal tracking and generous line height. Use → for links to another page or source, including external sites. Reserve vertical arrows for scrolling within the page and downloads. The Vortex symbol uses concentric mint outlines and respects motion preferences.
 
 The public landing page uses E (Veil), two overlapping layers of fine mint curves with soft edges. Use `/?wave=a` to see the original canvas or `/?wave=e` to preview Veil with the switcher. The optional preview controls switch between Original, Silk, Orbit, Tide and Veil. The URL preserves the selection. All use the same pause and reduced motion controls. Preview queries canonicalize to the home page.
 
@@ -37,6 +37,6 @@ The primary navigation links directly to AI Measured, SEO writing lab and Tools.
 
 The OpenWebX page at `/repos/openwebx/` introduces Web Studio and Create with three selectable examples. Keep the 80-item gallery and its filters on this page. Put setup and source links below the gallery, with in-page links from the introduction. Each work page links back to this gallery.
 
-AI Measured uses the site's mint for selection and answer tokens. Blue distinguishes reasoning tokens. On scatter plots, mint, blue and apricot represent Claude, OpenAI and Gemini. Include a provider key, focusable points, a model selector for overlapping points, and a data table. Keep the original Thai notes in labelled disclosures. Use horizontal scrolling inside dense data tables.
+AI Measured uses the site's mint for selection and answer tokens. Blue distinguishes reasoning tokens. On scatter plots, mint, blue and apricot represent Claude, OpenAI and Gemini. Include a provider key, focusable points, a model selector for overlapping points, and a data table. Translate the report, worksheet prompts, model notes and calculators together. Keep provider setting names unchanged and preserve selections when switching language. The writing shelf and reader follow the selected language unless a visitor explicitly chooses a different article language. Use horizontal scrolling inside dense data tables.
 
 The writing lab presents 32 linked excerpts grouped by brief. Keep language, model and quality scores visible. Selecting a title opens the full draft. Preserve section comparison and a route back to the library.
