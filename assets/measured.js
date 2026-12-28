@@ -32,7 +32,12 @@ function money(value) {
   });
 }
 
-function start({tasks, points}) {
+function start({tasks, points, settings}) {
+  const renderChart = initBenchmark(settings, () => selected.choices);
+  const search = document.querySelector('#task-search');
+  const provider = document.querySelector('#task-provider');
+  const level = document.querySelector('#task-level');
+  const info = document.querySelector('#task-info');
   const url = new URL(location.href);
   let selected = tasks.find(row => row.id === url.searchParams.get('task')) || tasks[0];
   let category = url.searchParams.get('group');
@@ -48,6 +53,17 @@ function start({tasks, points}) {
     const pick = points[selected.pick];
     document.querySelector('#task-name').textContent = selected[language()];
     document.querySelector('#recommendation').textContent = pick.name + ' · ' + pick.effort;
+    info.replaceChildren();
+    const tags = document.createElement('p');
+    tags.textContent = selected.tags.join(' · ');
+    info.append(tags);
+    selected.choices.forEach((id, index) => {
+      const note = document.createElement('p');
+      const label = document.createElement('strong');
+      label.textContent = points[id].name + ' · ' + points[id].effort + ' ';
+      note.append(label, selected.notes[index]);
+      info.append(note);
+    });
     const headings = [...document.querySelectorAll('.model-table th')].map(th => th.textContent);
     comparison.replaceChildren();
     for (const key of selected.choices) {
@@ -80,6 +96,7 @@ function start({tasks, points}) {
     for (const row of taskList.querySelectorAll('button')) {
       row.setAttribute('aria-pressed', String(row.value === id));
     }
+    renderChart();
     updateComparison();
     updateUrl();
   }
@@ -90,6 +107,22 @@ function start({tasks, points}) {
     const visible = tasks.filter(row => category === 'all' || row.group === category);
     task.replaceChildren(...visible.map(row => new Option(row[language()], row.id)));
     task.value = selected.id;
+    renderChart();
+    updateComparison();
+    renderList();
+  }
+
+  function renderList() {
+    const needle = search.value.toLowerCase().trim();
+    const visible = tasks.filter(row => {
+      const pick = settings.find(item => item.id === row.pick);
+      return (category === 'all' || row.group === category)
+        && (!provider.value || provider.value === pick.provider)
+        && (!level.value || level.value === pick.level)
+        && [row.id, row.th, row.en, ...row.tags, ...row.choices.map(id => points[id].name)]
+          .join(' ').toLowerCase().includes(needle);
+    });
+    document.querySelector('#task-total').value = visible.length + ' / ' + tasks.length;
     taskList.replaceChildren();
     let previousGroup;
     for (const row of visible) {
@@ -111,9 +144,18 @@ function start({tasks, points}) {
       }
       taskList.append(button);
     }
-    updateComparison();
+    if (!visible.length) taskList.textContent = language() === 'th' ? 'ไม่พบงานที่ตรงกับตัวกรอง' : 'No tasks match these filters.';
   }
 
+  search.addEventListener('input', renderList);
+  level.addEventListener('change', renderList);
+  provider.addEventListener('change', renderList);
+  document.querySelector('#reset-matrix').addEventListener('click', () => {
+    search.value = provider.value = level.value = '';
+    category = 'all';
+    render();
+    updateUrl();
+  });
   group.addEventListener('change', () => {
     category = group.value;
     if (category !== 'all' && category !== selected.group) {
@@ -136,14 +178,25 @@ function start({tasks, points}) {
   });
   document.addEventListener('platprompt:language', render);
   render();
+  initReportTools(tasks);
+  function revealChapter() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const chapter = target.closest('.chapter');
+    if (chapter) chapter.open = true;
+    target.scrollIntoView({block: 'start'});
+  }
+  if (location.hash) revealChapter();
+  window.addEventListener('hashchange', revealChapter);
 }
 
 async function loadMatrix() {
   try {
-    const response = await fetch('/research/ai-measured/matrix.json');
+    const response = await fetch('/research/ai-measured/matrix.json?v=studies2');
     if (!response.ok) throw new Error('Matrix unavailable');
     start(await response.json());
-  } catch {
+  } catch (error) {
+    console.error(error);
     statusLine.textContent = language() === 'th'
       ? 'โหลดตารางไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ' : 'Could not load the task matrix. Reload this page to retry.';
   }

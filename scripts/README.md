@@ -7,7 +7,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://12
 
 ## Gallery previews
 
-Run `python scripts/sync_previews.py ../openwebx/docs` against the reviewed release. The portfolio stores compact JPEG previews only. Full screenshots and demo code stay in OpenWebX. Each card and detail page has a fallback in the other format. [Photography credits](../PHOTOGRAPHY.md)
+Run `python scripts/sync_previews.py ../openwebx/docs` against the reviewed release. The canonical list of 80 gallery entries is in `repos/openwebx/index.html`. The sync also refreshes the featured images and the homepage preview. The portfolio stores compact JPEG previews only. Full screenshots and demo code stay in OpenWebX. Each card and detail page has a fallback in the other format. [Photography credits](../PHOTOGRAPHY.md)
 
 ## Check the project page controls
 

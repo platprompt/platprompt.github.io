@@ -30,3 +30,13 @@ The EN / ไทย switch sits beside navigation, above the links on smaller scr
 The public landing page uses E (Veil), two overlapping layers of fine mint curves with soft edges. Use `/?wave=a` to see the original canvas or `/?wave=e` to preview Veil with the switcher. The optional preview controls switch between Original, Silk, Orbit, Tide and Veil. The URL preserves the selection. All use the same pause and reduced motion controls. Preview queries canonicalize to the home page.
 
 Preview each real site in a 3:2 frame. Make business context visible even at card size. The portfolio references versioned OpenWebX covers and retries transient failures, retaining the project name if a preview stays unavailable.
+
+## Research
+
+The primary navigation links directly to AI Measured, SEO writing lab and Tools. Below the wave, show the same three Medium benchmark values and a real excerpt from the local studies. Give OpenWebX and JabJor equal space in Tools. JabJor opens its own overview with real screenshots, keyboard shortcuts, installer and portable downloads, and release notes.
+
+The OpenWebX page at `/repos/openwebx/` introduces Web Studio and Create with three selectable examples. Keep the 80-item gallery and its filters on this page. Put setup and source links below the gallery, with in-page links from the introduction. Each work page links back to this gallery.
+
+AI Measured uses the site's mint for selection and answer tokens. Blue distinguishes reasoning tokens. On scatter plots, mint, blue and apricot represent Claude, OpenAI and Gemini. Include a provider key, focusable points, a model selector for overlapping points, and a data table. Keep the original Thai notes in labelled disclosures. Use horizontal scrolling inside dense data tables.
+
+The writing lab presents 32 linked excerpts grouped by brief. Keep language, model and quality scores visible. Selecting a title opens the full draft. Preserve section comparison and a route back to the library.

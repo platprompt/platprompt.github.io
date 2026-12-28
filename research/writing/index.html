@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=wave3">
   <link rel="stylesheet" href="/assets/language.css">
   <link rel="stylesheet" href="/assets/writing.css">
-  <link rel="stylesheet" href="/assets/research.css">
+  <link rel="stylesheet" href="/assets/research.css?v=studies2">
   <script src="/assets/site.js?v=wave3" defer></script>
-  <script src="/assets/language.js?v=research1" defer></script>
-  <script src="/assets/writing.js?v=drafts1" defer></script>
+  <script src="/assets/language.js?v=portfolio3" defer></script>
+  <script src="/assets/writing.js?v=drafts2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="SEO writing lab - PlatPrompt">
   <meta property="og:description" content="Compare Thai and English SEO drafts from four models on the same four briefs.">
@@ -30,9 +30,9 @@
     <div class="wrap header-inner">
       <a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt=""><span>PlatPrompt</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/#work">Demos</a>
-        <a href="/repos/">Projects</a>
-        <a href="/research/" aria-current="location">Research</a>
+        <a href="/research/ai-measured/">AI Measured</a>
+        <a href="/research/writing/" aria-current="page">SEO writing lab</a>
+        <a href="/#tools">Tools</a>
       </nav>
       <div class="languages" role="group" aria-label="Language / ภาษา" hidden>
         <button type="button" lang="en" data-lang="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" lang="th" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
@@ -51,8 +51,220 @@
     </div>
     <div class="scale"><span>Writing quality</span><span>Automatic checks</span><span>Fact flags</span></div>
     <div id="plot" aria-live="polite"></div>
-    <section id="examples" class="reader" aria-labelledby="reader-title">
-      <h2 id="reader-title">Writing samples</h2>
+    <section id="examples" class="reader shelf" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">All 32 drafts</h2>
+      <p class="intro">Four briefs, four models and two languages. Open any draft in full or compare it with a second model.</p>
+      <div class="options shelf-tools">
+        <label><span>Article language</span><select id="shelf-lang"><option value="">Both languages</option><option value="en">English</option><option value="th">Thai</option></select></label>
+        <label><span>Writing brief</span><select id="shelf-topic"><option value="">All four briefs</option><option value="A">A · Teaching SEO</option><option value="B">B · Dental clinic</option><option value="C">C · Industrial compressors</option><option value="D">D · Local café</option></select></label>
+        <label><span>Model</span><select id="shelf-model"><option value="">All models</option><option>Gemini Helium</option><option>Claude Opus 5.6</option><option>GPT 6.2 Sol</option><option>GPT 6.3 Astra</option></select></label>
+        <output id="shelf-count">32 / 32</output>
+        <a class="text-link" href="#reader">Compare two drafts ↓</a>
+      </div>
+      <section class="brief-shelf" data-topic="A"><h3>A · Teaching SEO</h3><div class="sample-grid">
+        <article data-edition="th" data-model="Gemini Helium">
+          <div class="byline"><span>TH · Gemini Helium</span><span>3.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">วิธีเขียนบทความ SEO ทีละขั้นสำหรับเจ้าของธุรกิจเล็กและนักเขียนมือใหม่</a></h4>
+          <p lang="th">บทความ SEO คือ เนื้อหาบนเว็บไซต์ที่จัดโครงสร้างและเลือกใช้คำอย่างเป็นระบบ เพื่อให้ทั้งผู้อ่านและระบบค้นหาอย่าง Google เข้าใจได้ทันทีว่าหน้านั้นตอบเรื่องอะไร การรู้วิธีเขียนบทความ SEO ช่วยให้เจ้าของธุรกิจเล็กและนักเขียนมือใหม่วางงานเขียนได้เป็นระเบียบ อ่านสบายบนหน้าจอมือถือ และสื่อสารได้ตรงคำถามของคนที่เข้ามาอ่าน</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="Claude Opus 5.6">
+          <div class="byline"><span>TH · Claude Opus 5.6</span><span>4.67 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">วิธีเขียนบทความ SEO ภาษาไทยทีละขั้น ฉบับมือใหม่ลงมือทำตามได้</a></h4>
+          <p lang="th">บทความ SEO คือ บทความที่เขียนให้ตอบคำถามของคนอ่านได้ตรงจุด และจัดวางให้ระบบค้นหาเข้าใจว่าหน้านั้นพูดเรื่องอะไร ถ้าคุณทำธุรกิจเล็กหรือเพิ่งเริ่มเขียนเว็บ วิธีเขียนบทความ SEO ในหน้านี้ทำตามได้เลย ไม่ต้องมีพื้นฐานสายเทคนิค</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>TH · GPT 6.2 Sol</span><span>3.33 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">วิธีเขียนบทความ SEO ตั้งแต่ชื่อหน้าจนถึงคำตอบใน FAQ</a></h4>
+          <p lang="th">บทความ SEO คือบทความบนเว็บที่จัดชื่อหน้า เนื้อหา และคำตอบให้ตรงกับเรื่องที่ผู้อ่านค้นหา วิธีเขียนบทความ SEO เริ่มจากการรู้ว่าคนเปิดหน้านี้มาเพื่อหาคำตอบเรื่องอะไร แล้วทำให้เห็นคำตอบนั้นทั้งในชื่อที่อ่านก่อนเข้าหน้าและในเนื้อหาที่อ่านต่อได้ทันที</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>TH · GPT 6.3 Astra</span><span>4.00 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">วิธีเขียนบทความ SEO ภาษาไทย ลองเขียนไปพร้อมกับร้านขนมปังโฮมเมด</a></h4>
+          <p lang="th">บทความ SEO คือบทความบนเว็บที่ใช้คำที่คนค้นหามาจัดหัวข้อและเขียนคำตอบให้ผู้อ่านเข้าใจเรื่องที่อยากรู้ ถ้าคุณเพิ่งเริ่มเขียนเว็บให้ร้านของตัวเอง ลองฝึกวิธีเขียนบทความ SEO กับโจทย์ใกล้ตัวอย่างการเขียนหน้าแนะนำวิธีเลือกขนมปังโฮมเมดกันครับ</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Gemini Helium">
+          <div class="byline"><span>EN · Gemini Helium</span><span>3.67 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">How to Write an SEO Article: A Complete Step-by-Step Guide</a></h4>
+          <p lang="en">An SEO article is a web page written to answer a reader&#x27;s question clearly while helping search engines and AI search tools understand the topic. If you are a small business owner or a new content writer, learning how to write an SEO article does not require complex technical jargon. You only need a clear, repeatable workflow that works well for everyday readers browsing on a phone.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=A&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Claude Opus 5.6">
+          <div class="byline"><span>EN · Claude Opus 5.6</span><span>4.50 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">How to Write an SEO Article, Step by Step</a></h4>
+          <p lang="en">An SEO article is a web article written to answer a searcher&#x27;s question clearly, with a title, description and structure that help people and search engines understand it. If you run a small business or have just started writing content, learning how to write an SEO article comes down to a few habits you can practice on every page.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=A&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>EN · GPT 6.2 Sol</span><span>4.00 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">How to write an SEO article from title tag to FAQ</a></h4>
+          <p lang="en">An SEO article is a web article that uses its title, structure, and answers to address a topic people search for. If you are learning how to write an SEO article for a small business, begin by asking what your reader came to find out. The answer gives you a starting point for the page title and helps you decide what belongs at the top of the article.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=A&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>EN · GPT 6.3 Astra</span><span>4.17 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">How to write an SEO article using real questions from your customers</a></h4>
+          <p lang="en">An SEO article is a web page that answers a reader’s question using the words they search for. If you’re learning how to write an SEO article for your business, think back to a question you answered at work. What did the customer ask, and what did you say before you went into the details?</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=A&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+      </div></section>
+      <section class="brief-shelf" data-topic="B"><h3>B · Dental clinic</h3><div class="sample-grid">
+        <article data-edition="th" data-model="Gemini Helium">
+          <div class="byline"><span>TH · Gemini Helium</span><span>3.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">จัดฟันใส ขอนแก่น โดยทันตแพทย์เฉพาะทางทันตกรรมจัดฟัน</a></h4>
+          <p lang="th">จัดฟันใสคือการจัดฟันด้วยชุดถาดพลาสติกใสที่ทำเฉพาะบุคคล ถอดใส่เองได้ และแต่ละชุดจะขยับฟันทีละน้อยตามแผนของทันตแพทย์ สำหรับคนวัยทำงานที่กำลังมองหาบริการจัดฟันใส ขอนแก่น และอยากเข้าใจข้อมูลอย่างตรงไปตรงมาก่อนตัดสินใจ คลินิกทันตกรรมรากแก้วในอำเภอเมืองขอนแก่นจัดเตรียมรายละเอียดสำคัญไว้ครบถ้วนในหน้านี้</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="Claude Opus 5.6">
+          <div class="byline"><span>TH · Claude Opus 5.6</span><span>4.17 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">จัดฟันใส ขอนแก่น ที่คลินิกทันตกรรมรากแก้ว</a></h4>
+          <p lang="th">จัดฟันใสคือการจัดฟันด้วยชุดถาดพลาสติกใสที่ทำขึ้นเฉพาะบุคคล ถอดใส่เองได้ และแต่ละชุดจะขยับฟันทีละน้อยตามแผนของทันตแพทย์ สำหรับคนที่กำลังหาข้อมูลจัดฟันใส ขอนแก่น คลินิกทันตกรรมรากแก้วในอำเภอเมืองขอนแก่นให้บริการนี้โดยทันตแพทย์เฉพาะทางทันตกรรมจัดฟัน</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>TH · GPT 6.2 Sol</span><span>3.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">จัดฟันใส ขอนแก่น ขั้นตอนการรักษา ราคา และนัดประเมิน</a></h4>
+          <p lang="th">จัดฟันใสคือการจัดฟันด้วยชุดถาดพลาสติกใสที่ทำเฉพาะบุคคล ถอดใส่เองได้ และขยับฟันทีละน้อยตามแผนของทันตแพทย์ หากกำลังหาข้อมูลจัดฟันใส ขอนแก่น และอยากรู้ว่าถาดใสเข้ากับกิจวัตรในวันทำงานของคุณหรือไม่ ควรเริ่มจากทำความเข้าใจว่าต้องใส่ถาดอย่างไรและทันตแพทย์ใช้การตรวจอะไรในการประเมินความเหมาะสม</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>TH · GPT 6.3 Astra</span><span>2.67 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">จัดฟันใส ขอนแก่น รู้จักขั้นตอนการรักษา ค่าใช้จ่าย และวิธีนัดตรวจ</a></h4>
+          <p lang="th">จัดฟันใสคือการจัดฟันด้วยชุดถาดพลาสติกใสที่ทำขึ้นเฉพาะบุคคล คุณถอดและใส่ถาดเองได้ โดยถาดแต่ละชุดจะขยับฟันทีละน้อยตามแผนของทันตแพทย์ หากคุณกำลังมองหาบริการจัดฟันใส ขอนแก่น และกังวลว่าเวลาพูดคุยกับคนอื่นระหว่างทำงานจะเป็นอย่างไร ลองเริ่มจากทำความรู้จักถาดที่ต้องใส่ในแต่ละวันกันค่ะ</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Gemini Helium">
+          <div class="byline"><span>EN · Gemini Helium</span><span>3.17 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Clear Aligners in Khon Kaen at Rak Kaew Dental Clinic</a></h4>
+          <p lang="en">Clear aligners are a form of orthodontic treatment that uses a series of custom-made, removable clear plastic trays to move your teeth gradually according to a dentist&#x27;s plan. If you are considering clear aligners in Khon Kaen, Rak Kaew Dental Clinic offers care supervised by a specialist orthodontist at our single branch in Mueang Khon Kaen district.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=B&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Claude Opus 5.6">
+          <div class="byline"><span>EN · Claude Opus 5.6</span><span>4.83 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Clear Aligners in Khon Kaen at Rakkaew Dental Clinic</a></h4>
+          <p lang="en">Clear aligners are a set of custom-made, removable clear plastic trays that straighten teeth by moving them a little at a time, following a dentist&#x27;s plan.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=B&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>EN · GPT 6.2 Sol</span><span>3.33 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Clear aligners in Khon Kaen: Treatment, costs, and your first visit</a></h4>
+          <p lang="en">Clear aligners are custom-made, removable clear plastic trays that gradually move your teeth according to a plan set by your orthodontist. If you&#x27;re considering clear aligners in Khon Kaen, you may be weighing how the trays will look at work, how they will feel when you first put them in, and what you should budget. An examination is the starting point for finding out whether they suit your case.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=B&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>EN · GPT 6.3 Astra</span><span>4.33 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Clear aligners in Khon Kaen at Rak Kaew Dental Clinic</a></h4>
+          <p lang="en">Clear aligners are removable, custom-made trays of clear plastic that move your teeth a little at a time according to your orthodontist’s plan. If you’re looking into clear aligners in Khon Kaen, you probably want to know what wearing them will be like when you’re meeting clients, eating lunch with colleagues or heading back to work after an appointment.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=B&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+      </div></section>
+      <section class="brief-shelf" data-topic="C"><h3>C · Industrial compressors</h3><div class="sample-grid">
+        <article data-edition="th" data-model="Gemini Helium">
+          <div class="byline"><span>TH · Gemini Helium</span><span>3.17 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">ปั๊มลมอินเวอร์เตอร์ โรงงาน คุ้มค่าแค่ไหน พร้อมวิธีคำนวณ ROI และขั้นตอนจัดซื้อ</a></h4>
+          <p lang="th">ปั๊มลมอินเวอร์เตอร์คือปั๊มลมสกรูที่ควบคุมรอบมอเตอร์ด้วยระบบขับเคลื่อนปรับความเร็วรอบ (VSD, Variable Speed Drive) เพื่อให้ผลิตลมสอดคล้องกับปริมาณลมที่ใช้งานจริง การเลือกใช้ปั๊มลมอินเวอร์เตอร์ โรงงาน จึงเป็นหนึ่งในการตัดสินใจด้านงบลงทุนที่ผู้จัดการโรงงาน วิศวกรซ่อมบำรุง และฝ่ายจัดซื้อควรพิจารณาจากข้อมูลการใช้ลมจริงมากกว่าดูเพียงราคาซื้อเครื่อง</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="Claude Opus 5.6">
+          <div class="byline"><span>TH · Claude Opus 5.6</span><span>4.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">ปั๊มลมอินเวอร์เตอร์สำหรับโรงงาน คุ้มเมื่อไร และคำนวณระยะคืนทุนอย่างไร</a></h4>
+          <p lang="th">ปั๊มลมอินเวอร์เตอร์ คือปั๊มลมที่ปรับรอบมอเตอร์ตามปริมาณลมที่โรงงานใช้จริง แทนการเดินเต็มรอบตลอดเวลา จึงใช้ไฟสอดคล้องกับความต้องการลมในแต่ละช่วง</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>TH · GPT 6.2 Sol</span><span>3.17 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">ปั๊มลมอินเวอร์เตอร์ โรงงานแบบไหนคุ้ม และคำนวณระยะคืนทุนอย่างไร</a></h4>
+          <p lang="th">ปั๊มลมอินเวอร์เตอร์คือปั๊มลมที่ปรับรอบมอเตอร์ตามปริมาณลมที่โรงงานใช้จริง การประเมินปั๊มลมอินเวอร์เตอร์ โรงงานควรเริ่มจากดูว่าความต้องการลมขึ้นลงตามกะหรือตามเครื่องจักร หรืออยู่ที่ระดับเต็มกำลังเกือบตลอดเวลา รูปแบบการใช้ลมเป็นข้อมูลที่ช่วยตัดสินใจว่าส่วนต่างราคาเครื่องมีโอกาสคุ้มจากค่าไฟที่ลดลงหรือไม่</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>TH · GPT 6.3 Astra</span><span>4.00 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">ปั๊มลมอินเวอร์เตอร์ โรงงานแบบไหนคุ้มกับส่วนต่างราคา และคิดคืนทุนอย่างไร</a></h4>
+          <p lang="th">ปั๊มลมอินเวอร์เตอร์คือปั๊มลมที่ปรับรอบมอเตอร์ตามปริมาณลมที่โรงงานใช้จริง ก่อนอนุมัติงบซื้อปั๊มลมอินเวอร์เตอร์ โรงงานควรตรวจดูว่าความต้องการลมขึ้นลงตามกะและเครื่องจักรมากน้อยเพียงใด เพราะโรงงานที่ใช้ลมเต็มกำลังเกือบตลอดเวลาอาจประหยัดค่าไฟได้ไม่คุ้มกับราคาเครื่องที่เพิ่มขึ้น</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Gemini Helium">
+          <div class="byline"><span>EN · Gemini Helium</span><span>3.67 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">VSD Air Compressors for Factories: Costs, ROI, and Procurement Guide</a></h4>
+          <p lang="en">A VSD air compressor (Variable Speed Drive) is an industrial air compressor that adjusts its motor speed to match the exact volume of compressed air a facility uses. Choosing VSD air compressors for factories requires real operating numbers rather than sales promises, so decision-makers can defend capital budgets in management meetings.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=C&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Claude Opus 5.6">
+          <div class="byline"><span>EN · Claude Opus 5.6</span><span>4.83 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">VSD Air Compressors for Factories: When the Investment Pays Back</a></h4>
+          <p lang="en">A VSD air compressor is an air compressor with a variable speed drive that adjusts motor speed to match the amount of air a factory is actually using. VSD air compressors for factories cost more to buy than fixed-speed models of the same size, so the decision rests on one question: will the electricity savings cover the price difference soon enough?</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=C&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>EN · GPT 6.2 Sol</span><span>3.83 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">VSD air compressors for factories: When they pay off and how to calculate it</a></h4>
+          <p lang="en">VSD air compressors are compressors that adjust their motor speed to match the amount of compressed air a factory actually uses. When evaluating VSD air compressors for factories, start with the demand profile. A plant whose air use rises and falls across shifts has a different investment case from a plant that needs full output almost all the time.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=C&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>EN · GPT 6.3 Astra</span><span>3.83 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">VSD air compressors for factories: When do electricity savings justify the price?</a></h4>
+          <p lang="en">A VSD air compressor is a compressor that adjusts its motor speed to match actual demand for compressed air. The case for buying VSD air compressors for factories depends on what happens when demand falls. If a plant uses nearly full capacity throughout production, the savings may be too small to justify paying extra.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=C&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+      </div></section>
+      <section class="brief-shelf" data-topic="D"><h3>D · Local café</h3><div class="sample-grid">
+        <article data-edition="th" data-model="Gemini Helium">
+          <div class="byline"><span>TH · Gemini Helium</span><span>3.67 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">ร้านกาแฟสลักไม้ ร้านกาแฟ วัวลาย เชียงใหม่ สำหรับคอกาแฟและคนทำงาน</a></h4>
+          <p lang="th">ร้านกาแฟสลักไม้คือร้านกาแฟท้องถิ่นขนาดกะทัดรัดที่ตั้งอยู่ในซอยย่านวัวลาย จังหวัดเชียงใหม่ และเปิดต้อนรับทั้งนักท่องเที่ยวไทย คนทำงานอิสระ รวมถึงคนในพื้นที่ที่กำลังมองหาร้านกาแฟ วัวลาย ไว้แวะพักหรือนั่งทำงานสบาย ๆ</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="Claude Opus 5.6">
+          <div class="byline"><span>TH · Claude Opus 5.6</span><span>4.17 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">ร้านกาแฟสลักไม้ ร้านกาแฟคั่วเองในซอยย่านวัวลาย เชียงใหม่</a></h4>
+          <p lang="th">ร้านกาแฟสลักไม้คือร้านกาแฟคั่วเองขนาด 24 ที่นั่ง ในซอยย่านวัวลาย เชียงใหม่ ใครกำลังมองหาร้านกาแฟ วัวลาย ไว้แวะพักระหว่างเที่ยว หรือหาโต๊ะนั่งทำงานสักวัน ลองทำความรู้จักร้านนี้ไว้ก่อนได้เลย</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>TH · GPT 6.2 Sol</span><span>3.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">ร้านกาแฟ วัวลาย เชียงใหม่ แวะดื่มกาแฟคั่วเองที่ร้านกาแฟสลักไม้</a></h4>
+          <p lang="th">ร้านกาแฟสลักไม้คือร้านกาแฟคั่วเองในซอยย่านวัวลาย เชียงใหม่ ที่มีทั้งเครื่องดื่มให้แวะสั่งและโซนเงียบสำหรับนั่งทำงาน ถ้ากำลังหาร้านกาแฟ วัวลาย ไว้แวะระหว่างเที่ยว หรืออยากเปลี่ยนที่นั่งทำงานสักวัน ลองเช็กวันเปิดและช่วงเวลาที่ตั้งใจมาก่อนเลือกว่าจะเผื่อเวลาไว้ที่ร้านเท่าไร</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="th" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>TH · GPT 6.3 Astra</span><span>3.50 / 5</span></div>
+          <h4 lang="th"><a href="?articles=th&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">ร้านกาแฟ วัวลาย เชียงใหม่ แวะดื่มกาแฟคั่วเองที่ร้านกาแฟสลักไม้</a></h4>
+          <p lang="th">ร้านกาแฟสลักไม้คือร้านกาแฟที่คั่วเมล็ดเองในซอยย่านวัวลาย เชียงใหม่ ถ้ากำลังหาร้านกาแฟ วัวลาย ไว้แวะกินครัวซองต์ตอนเช้า หรืออยากพกงานมานั่งทำด้วย ที่นี่เปิดตั้งแต่ 07:30 น. และมีโซนเงียบอยู่ชั้นบน</p>
+          <div class="sample-links"><a href="?articles=th&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=th&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Gemini Helium">
+          <div class="byline"><span>EN · Gemini Helium</span><span>3.00 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Salak Mai Coffee: In-House Roastery and Cafe in Wua Lai</a></h4>
+          <p lang="en">Salak Mai Coffee is a small, locally run neighborhood cafe tucked inside a lane in the Wua Lai area of Chiang Mai. Whether you are visiting the city, looking for a relaxed corner to get some work done, or simply craving a fresh cup from a cozy coffee shop in Wua Lai, this guide gives you every detail you need before you walk in.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=D&amp;read=Gemini+Helium&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="Claude Opus 5.6">
+          <div class="byline"><span>EN · Claude Opus 5.6</span><span>4.67 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Salak Mai Coffee: A House-Roasting Coffee Shop in Wua Lai, Chiang Mai</a></h4>
+          <p lang="en">Salak Mai Coffee is a neighborhood coffee shop in Wua Lai, Chiang Mai, that roasts its own beans and sits in one of the area&#x27;s small lanes. It suits a slow cup on a day out, a few hours with a laptop, or a regular morning coffee if you live nearby.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=D&amp;read=Claude+Opus+5.6&amp;section=full&amp;compare=GPT+6.3+Astra#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.2 Sol">
+          <div class="byline"><span>EN · GPT 6.2 Sol</span><span>3.67 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Salak Mai Coffee Shop in Wua Lai, Chiang Mai</a></h4>
+          <p lang="en">Salak Mai Coffee Shop is a café that roasts its own beans on a side lane in the Wua Lai neighborhood of Chiang Mai. If you&#x27;re looking for a coffee shop in Wua Lai, you can stop here for a longan honey latte or bring your laptop and work in the quiet upstairs area. Pets are welcome in the outdoor area downstairs.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=D&amp;read=GPT+6.2+Sol&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+        <article data-edition="en" data-model="GPT 6.3 Astra">
+          <div class="byline"><span>EN · GPT 6.3 Astra</span><span>3.83 / 5</span></div>
+          <h4 lang="en"><a href="?articles=en&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Salak Mai, a coffee shop in Wua Lai that roasts Chiang Mai beans</a></h4>
+          <p lang="en">Salak Mai is a coffee shop in Wua Lai, Chiang Mai, tucked down a side street where we roast our own beans. You can come by for a morning croissant, take your work upstairs or meet a friend outside with your pet.</p>
+          <div class="sample-links"><a href="?articles=en&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=#reader">Read full draft →</a><a href="?articles=en&amp;topic=D&amp;read=GPT+6.3+Astra&amp;section=full&amp;compare=Claude+Opus+5.6#reader">Compare →</a></div>
+        </article>
+      </div></section>
+    </section>
+    <section id="reader" class="reader" aria-labelledby="reader-title">
+      <h2 id="reader-title">Draft reader</h2>
+      <a class="text-link" href="#examples">↑ All 32 drafts</a>
       <p class="intro">These are unedited drafts for fictional briefs. Check factual claims before using them, especially in the dental examples.</p>
       <div class="options">
         <label><span>Article language</span><select id="reader-edition"></select></label>
@@ -63,6 +275,7 @@
       </div>
       <div class="reading-status" role="status"></div>
       <div class="drafts"></div>
+      <a class="text-link" href="#examples">↑ All 32 drafts</a>
     </section>
     <section class="methods">
       <h2>How to read the scores</h2>

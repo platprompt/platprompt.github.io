@@ -13,8 +13,9 @@ PATTERN = re.compile(r'<img (?:data-backup="[^"]+" )?src="(?:https://platprompt\
 def sync(docs):
     folder = ROOT / 'covers/gallery'
     folder.mkdir(exist_ok=True, parents=True)
-    landing = ROOT / 'index.html'
-    slugs = PATTERN.findall(landing.read_text(encoding='utf8'))
+    landing = ROOT / 'repos/openwebx/index.html'
+    home = ROOT / 'index.html'
+    slugs = re.findall(r'class="work-card" href="/work/([a-z0-9-]+)/"', landing.read_text(encoding='utf8'))
     if not slugs or len(slugs) != len(set(slugs)):
         raise ValueError('Missing or duplicate work cards')
     paths = {}
@@ -27,14 +28,17 @@ def sync(docs):
         paths[slug] = ('/covers/gallery/'+name, ORIGIN+slug+'.webp?v='+digest)
     for thumb, _ in paths.values():
         shutil.copyfile(docs/'previews'/Path(thumb).name, folder/Path(thumb).name)
-    for path in [landing] + [ROOT/'work'/s/'index.html' for s in slugs]:
+    for path in [home, landing] + [ROOT/'work'/s/'index.html' for s in slugs]:
         def image(match):
             small, large = paths[match[1]]
-            primary, backup = (small, large) if path == landing else (large, small)
+            primary, backup = (small, large) if path in (home, landing) else (large, small)
             return f'<img data-backup="{backup}" src="{primary}"'
         text = path.read_text(encoding='utf8')
         text, count = PATTERN.subn(image, text)
-        if count != (len(slugs) if path == landing else 1):
+        if path == landing:
+            if set(PATTERN.findall(text)) != set(slugs):
+                raise ValueError(path)
+        elif count != 1:
             raise ValueError(path)
         path.write_text(text.replace('site.js?v=covers80', 'site.js?v=preview2'), encoding='utf8')
     print(f'Checked {len(paths)} cards and their detail pages')
