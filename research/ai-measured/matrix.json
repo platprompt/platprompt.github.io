@@ -150,12 +150,12 @@
         "Search Intent",
         "Outline H2/H3",
         "Skyscraper 3000w",
-        "ภาษาไทยธรรมชาติ"
+        "Natural Thai"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -171,14 +171,14 @@
       "pick": "opus56-medium",
       "tags": [
         "Brief → Draft",
-        "1,500-3,000 คำ",
+        "1,500-3,000 words",
         "FAQ",
         "Internal Link"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -199,9 +199,9 @@
         "E-E-A-T"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -218,13 +218,13 @@
       "tags": [
         "Content Refresh",
         "Content Decay",
-        "อัปเดตตัวเลข",
-        "รวมหน้า"
+        "Update figures",
+        "Consolidate pages"
       ],
       "notes": [
-        "Low ได้คะแนนแทบเท่า Medium ในชุดทดสอบ ใช้เริ่มก่อนได้เลย",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Low scores almost as well as Medium in the benchmark. Try it first.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -239,15 +239,15 @@
       ],
       "pick": "neon-medium",
       "tags": [
-        "พิสูจน์อักษร",
+        "Proofreading",
         "Style Guide",
         "Fact-check",
         "Citation"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "เดาผิดเมื่อไม่รู้ราว 16% ต่ำกว่า Opus 5.6 Medium (35%) และ Sol Medium (61%) จึงเหมาะกับงานเช็กข้อเท็จจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "It guesses incorrectly about 16% of the time when uncertain, compared with Opus 5.6 Medium (35%) and Sol Medium (61%). Try it for fact-checking."
       ]
     },
     {
@@ -268,9 +268,9 @@
         "Template"
       ],
       "notes": [
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch."
       ]
     },
     {
@@ -291,9 +291,9 @@
         "A/B Testing"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -314,9 +314,9 @@
         "Content Pillars"
       ],
       "notes": [
-        "คะแนนสูงกว่าและถูกกว่า Helium Medium ในชุดทดสอบ",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Scores higher and costs less than Helium Medium in this benchmark.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -337,9 +337,9 @@
         "Follow-up"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -360,9 +360,9 @@
         "Topical Map"
       ],
       "notes": [
-        "จัดกลุ่ม keyword และเขียน Brief ได้ละเอียด ต้องต่อ Web Search หรือไฟล์ข้อมูล keyword",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Clusters keywords and writes detailed briefs. Connect web search or provide keyword data.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -383,9 +383,9 @@
         "AI Visibility"
       ],
       "notes": [
-        "อ่านผล crawl แล้วสรุปลำดับแก้ และเขียน JSON-LD ได้ถูกโครงสร้าง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "โยน HTML ทั้งหน้าเข้าไปตรวจได้ครบด้วยบริบท 1M"
+        "Prioritizes fixes from crawl results and writes structured JSON-LD.",
+        "Start at this effort level and test on real examples.",
+        "The 1M context window can accommodate an entire HTML page for review."
       ]
     },
     {
@@ -401,14 +401,14 @@
       "pick": "helium-medium",
       "tags": [
         "Google Trends",
-        "ไวรัลโซเชียล",
-        "ข่าวกรองคู่แข่ง",
+        "Viral social content",
+        "Competitive intelligence",
         "Grounding"
       ],
       "notes": [
-        "วางเรื่องได้ไว แต่ต้องต่อ Web Search เพื่อดึงข้อมูลสด",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Outlines stories quickly. Connect web search for current information.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -423,15 +423,15 @@
       ],
       "pick": "opus56-medium",
       "tags": [
-        "Pitching ลูกค้า",
-        "วิเคราะห์คู่แข่ง",
+        "Client pitches",
+        "Competitor analysis",
         "Executive Summary",
-        "ข้อเสนอราคา"
+        "Price proposals"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -452,9 +452,9 @@
         "Tagging"
       ],
       "notes": [
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch."
       ]
     },
     {
@@ -475,9 +475,9 @@
         "Timecode"
       ],
       "notes": [
-        "คิดภาพ อารมณ์ของแต่ละฉาก และเขียนสคริปต์พากย์ได้กลมกลืน มีมิติแบบภาพยนตร์",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ดูวิดีโออ้างอิงแล้วถอดจังหวะภาพออกมาเป็น Prompt ต่อได้ เพราะรับวิดีโอเข้าได้ตรง"
+        "Plans the visuals and mood of each scene and writes voiceover scripts with a cinematic rhythm.",
+        "Start at this effort level and test on real examples.",
+        "Accepts reference videos directly and translates their visual pacing into prompts."
       ]
     },
     {
@@ -498,9 +498,9 @@
         "Batch Render"
       ],
       "notes": [
-        "เขียนโจทย์ภาพและรายการตรวจความสม่ำเสมอ ก่อนส่งไปตัวสร้างภาพ",
-        "เขียน prompt และตรวจผลจาก GPT Image 2.6 Sunburst ตามโจทย์",
-        "เขียน prompt ให้ Nano Banana 3 ตรวจขอบภาพ การแก้เฉพาะจุด และพื้นหลังโปร่งใส"
+        "Write an image brief and a consistency checklist before sending it to the image generator.",
+        "Write a prompt and check GPT Image 2.6 Sunburst output against the brief.",
+        "Prompt Nano Banana 3 and check edges, local edits and transparency."
       ]
     },
     {
@@ -521,9 +521,9 @@
         "QA Loop"
       ],
       "notes": [
-        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ",
-        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ",
-        "ทำ shot list และ prompt ทีละฉาก แล้วเทียบตัวสร้างวิดีโอในส่วนสื่อ"
+        "Make a shot list and a prompt per scene, then compare video generators in the media section.",
+        "Make a shot list and a prompt per scene, then compare video generators in the media section.",
+        "Make a shot list and a prompt per scene, then compare video generators in the media section."
       ]
     },
     {
@@ -544,9 +544,9 @@
         "Auto Cut"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ดูวิดีโอต้นฉบับแล้วบอกจุดตัดและเวลาซับได้เลย เพราะรับวิดีโอเข้าได้ตรง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Accepts source video directly to identify cuts and subtitle timings."
       ]
     },
     {
@@ -567,9 +567,9 @@
         "Batch Audio"
       ],
       "notes": [
-        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS",
-        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS",
-        "เกลาบท อ่านออกเสียง และลองตัวอย่างเสียงภาษาไทยก่อนเลือก TTS"
+        "Polish the script, read it aloud and audition Thai samples before choosing a TTS voice.",
+        "Polish the script, read it aloud and audition Thai samples before choosing a TTS voice.",
+        "Polish the script, read it aloud and audition Thai samples before choosing a TTS voice."
       ]
     },
     {
@@ -590,9 +590,9 @@
         "Responsive"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "รับภาพหน้าจอได้ และจบงานเร็วกว่า Opus 5.6 Medium ในราคาที่ต่ำกว่า",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Accepts screenshots and finishes faster than Opus 5.6 Medium at a lower price.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -613,9 +613,9 @@
         "Mobile Form Drop"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "โยนภาพหน้าจอยาวทั้งหน้าเข้าไปแล้ววิเคราะห์จุดสะดุดบนมือถือได้"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Review a full-page screenshot for mobile usability issues."
       ]
     },
     {
@@ -636,9 +636,9 @@
         "Tailwind Config"
       ],
       "notes": [
-        "เขียนบุคลิกแบรนด์ น้ำเสียง และคู่มือการสื่อสารได้ลึกและมีเอกลักษณ์",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "เรนเดอร์หน้า Style Guide และ UI Components ใน Antigravity ให้เห็นและคลิกทดลองได้ทันที"
+        "Develops a distinctive brand personality, tone and communication guide.",
+        "Start at this effort level and test on real examples.",
+        "Render a style guide and interactive UI components in Antigravity for immediate testing."
       ]
     },
     {
@@ -659,9 +659,9 @@
         "Web Report"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ขึ้นตัวอย่างที่คลิกได้ทันทีใน Antigravity"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Build a clickable prototype in Antigravity."
       ]
     },
     {
@@ -682,9 +682,9 @@
         "API Contract"
       ],
       "notes": [
-        "คะแนนรวมสูงกว่า Astra Xhigh และใช้เงินต่องานน้อยกว่า ให้คนตรวจแบบก่อนลงมือ",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Scores higher overall than Astra Xhigh at a lower cost per task. Have someone review the design before implementation.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -705,9 +705,9 @@
         "OAuth2/Auth"
       ],
       "notes": [
-        "คะแนนงานโค้ด (FrontierCode) นำ Sol High ชัดเจน ถ้าเน้นงบให้ใช้ Sol High",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Leads Sol High on FrontierCode. Choose Sol High on a tight budget.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -728,9 +728,9 @@
         "Memory Leak"
       ],
       "notes": [
-        "คะแนนงานโค้ดและ Terminal-Bench นำอีกสองรุ่นในแถวนี้ ให้รันเทสต์ทุกครั้งก่อนรวมโค้ด",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Leads the other two options on coding and Terminal-Bench. Run tests before every merge.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -751,9 +751,9 @@
         "Subagents"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -774,9 +774,9 @@
         "Index Tuning"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -797,9 +797,9 @@
         "Form Validation"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ตรวจโครงสร้างและสไตล์ HTML/CSS แล้วเทียบกับภาพหน้าจอได้"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Review HTML and CSS structure and styling against screenshots."
       ]
     },
     {
@@ -820,9 +820,9 @@
         "Webhook Ingestion"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ได้ราว 78% ใน AutomationBench และรับไฟล์ได้หลายชนิด Opus 5.6 Medium ได้ 82% ในราคาต่ำกว่า ให้เทียบถ้าข้อมูลเป็นข้อความล้วน"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Scores about 78% on AutomationBench and accepts several file types. Compare Opus 5.6 Medium for text-only inputs. It scores 82% at a lower cost."
       ]
     },
     {
@@ -843,9 +843,9 @@
         "Auto Tags"
       ],
       "notes": [
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch."
       ]
     },
     {
@@ -866,9 +866,9 @@
         "Schema Org"
       ],
       "notes": [
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด"
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch."
       ]
     },
     {
@@ -889,9 +889,9 @@
         "Heartbeat"
       ],
       "notes": [
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เริ่มจากงานที่มีรูปแบบชัด แล้วสุ่มตรวจผลก่อนรันทั้งชุด",
-        "เหมาะถ้าระบบอยู่บน Google Cloud อยู่แล้ว ให้เทียบต้นทุนกับ Luna ก่อนรันชุดใหญ่"
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "Start with structured tasks and spot-check results before running a full batch.",
+        "A good fit for existing Google Cloud systems. Compare costs with Luna before large runs."
       ]
     },
     {
@@ -912,9 +912,9 @@
         "Zendesk/Line OA"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -935,9 +935,9 @@
         "Slack / LINE"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -958,9 +958,9 @@
         "Kubernetes"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -981,9 +981,9 @@
         "Postmortem"
       ],
       "notes": [
-        "คะแนน Terminal-Bench สูงสุดในแถวนี้ และต้นทุนใกล้เคียง Astra High",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Highest Terminal-Bench score in this row at a cost close to Astra High.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -1004,9 +1004,9 @@
         "Hardening"
       ],
       "notes": [
-        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ได้ แต่คำขอที่เข้าข่ายเจาะระบบอาจถูกบล็อกหรือส่งต่อไปรุ่นก่อนหน้า",
-        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ไข พร้อมให้คนตรวจผลก่อนนำไปใช้",
-        "ใช้ตรวจโค้ดและสรุปแนวทางแก้ไข พร้อมให้คนตรวจผลก่อนนำไปใช้"
+        "Reviews code and suggests fixes. Requests involving intrusion may be blocked or routed to an earlier model.",
+        "Review code and summarize fixes, then have a person check the results before applying them.",
+        "Review code and summarize fixes, then have a person check the results before applying them."
       ]
     },
     {
@@ -1027,9 +1027,9 @@
         "Lockfile"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "สแกน lockfile และ log ของ CI ก้อนใหญ่ได้ในครั้งเดียว"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Scans large lockfiles and CI logs in a single pass."
       ]
     },
     {
@@ -1044,15 +1044,15 @@
       ],
       "pick": "opus56-high",
       "tags": [
-        "Whitepaper 10+ ฉบับ",
+        "10+ white papers",
         "1M Context",
-        "สรุปวิจัยตลาด",
+        "Market research summary",
         "Dossier"
       ],
       "notes": [
-        "ความรู้แม่นที่สุดในแถวนี้ (ตอบถูก 75%) ถ้ากลัวการเดาให้ใช้ Neon High ตรวจซ้ำ",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Highest factual accuracy in this row (75% correct). Cross-check with Neon High when guessing is a concern.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -1067,15 +1067,15 @@
       ],
       "pick": "opus56-high",
       "tags": [
-        "สัญญาจ้าง",
+        "Employment contracts",
         "NDA",
         "Terms of Service",
         "PDPA / GDPR"
       ],
       "notes": [
-        "Anthropic รายงานคะแนนงานกฎหมาย Harvey LAB 2.0 นำ Astra และ Neon เป็นผลที่ผู้พัฒนาเผยแพร่เอง ให้นักกฎหมายตรวจก่อนใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Anthropic reports higher Harvey LAB 2.0 legal scores than Astra and Neon. These are vendor results. Ask a lawyer to review the output.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -1096,9 +1096,9 @@
         "Bull/Bear Case"
       ],
       "notes": [
-        "คะแนนรวมสูงสุดในแถวนี้และถูกกว่าอีกสองรุ่น ให้ตรวจสูตรและสมมติฐานทุกครั้ง",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Highest overall score in this row at a lower cost than either alternative. Always check formulas and assumptions.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -1119,9 +1119,9 @@
         "What-if"
       ],
       "notes": [
-        "คะแนนรวมสูงสุดในแถวนี้และถูกกว่าอีกสองรุ่น ให้ตรวจสูตรและผลรวมกับข้อมูลต้นทาง",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้",
-        "ให้ทำทีละขั้นและตรวจทานกับข้อมูลต้นทางก่อนนำไปใช้"
+        "Highest overall score in this row at a lower cost than either alternative. Verify formulas and totals against the source.",
+        "Work in steps and verify results against the source before use.",
+        "Work in steps and verify results against the source before use."
       ]
     },
     {
@@ -1142,9 +1142,9 @@
         "Scheduled Report"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ต่อ Looker Studio, BigQuery และ GA4 ได้ในค่ายเดียวกัน"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Connect Looker Studio, BigQuery and GA4 within one ecosystem."
       ]
     },
     {
@@ -1165,9 +1165,9 @@
         "Executive Memo"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples."
       ]
     },
     {
@@ -1188,9 +1188,9 @@
         "Follow-up"
       ],
       "notes": [
-        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ",
-        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ",
-        "สรุปจากข้อความที่ถอดแล้ว และตรวจชื่อคน ตัวเลข กับรายการที่ต้องทำ"
+        "Summarize the transcript and check names, figures and action items.",
+        "Summarize the transcript and check names, figures and action items.",
+        "Summarize the transcript and check names, figures and action items."
       ]
     },
     {
@@ -1211,9 +1211,9 @@
         "UI Strings"
       ],
       "notes": [
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "แปลเอกสารยาวได้ในครั้งเดียวด้วยบริบท 1M ควรตรวจคำศัพท์เฉพาะทางด้วย glossary"
+        "Start at this effort level and test on real examples.",
+        "Start at this effort level and test on real examples.",
+        "The 1M context window supports long documents in one pass. Check specialist terms against a glossary."
       ]
     },
     {
@@ -1234,9 +1234,9 @@
         "Training Quiz"
       ],
       "notes": [
-        "จัดความรู้กระจัดกระจายให้เป็นคู่มือที่อ่านง่าย เขียนแบบเอาเรื่องสำคัญขึ้นก่อน",
-        "ใช้ Effort นี้เป็นจุดเริ่มต้น แล้วทดสอบกับตัวอย่างงานจริง",
-        "ดึงความรู้จาก Drive และวิดีโออบรมเดิมมาสรุปได้ เพราะรับวิดีโอและเสียงได้ตรง"
+        "Organize scattered knowledge into a readable guide with the key points first.",
+        "Start at this effort level and test on real examples.",
+        "Summarize Drive materials and existing training videos using direct video and audio input."
       ]
     }
   ],

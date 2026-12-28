@@ -33,6 +33,7 @@ function money(value) {
 }
 
 function start({tasks, points, settings}) {
+  const localize = text => language() === 'th' ? thaiCopy[text] ?? text : text;
   const renderChart = initBenchmark(settings, () => selected.choices);
   const search = document.querySelector('#task-search');
   const provider = document.querySelector('#task-provider');
@@ -55,13 +56,13 @@ function start({tasks, points, settings}) {
     document.querySelector('#recommendation').textContent = pick.name + ' · ' + pick.effort;
     info.replaceChildren();
     const tags = document.createElement('p');
-    tags.textContent = selected.tags.join(' · ');
+    tags.textContent = selected.tags.map(localize).join(' · ');
     info.append(tags);
     selected.choices.forEach((id, index) => {
       const note = document.createElement('p');
       const label = document.createElement('strong');
       label.textContent = points[id].name + ' · ' + points[id].effort + ' ';
-      note.append(label, selected.notes[index]);
+      note.append(label, localize(selected.notes[index]));
       info.append(note);
     });
     const headings = [...document.querySelectorAll('.model-table th')].map(th => th.textContent);
@@ -119,7 +120,7 @@ function start({tasks, points, settings}) {
       return (category === 'all' || row.group === category)
         && (!provider.value || provider.value === pick.provider)
         && (!level.value || level.value === pick.level)
-        && [row.id, row.th, row.en, ...row.tags, ...row.choices.map(id => points[id].name)]
+        && [row.id, row.th, row.en, ...row.tags, ...row.tags.map(localize), ...row.choices.map(id => points[id].name)]
           .join(' ').toLowerCase().includes(needle);
     });
     document.querySelector('#task-total').value = visible.length + ' / ' + tasks.length;
@@ -192,7 +193,7 @@ function start({tasks, points, settings}) {
 
 async function loadMatrix() {
   try {
-    const response = await fetch('/research/ai-measured/matrix.json?v=studies2');
+    const response = await fetch('/research/ai-measured/matrix.json?v=studies3');
     if (!response.ok) throw new Error('Matrix unavailable');
     start(await response.json());
   } catch (error) {
